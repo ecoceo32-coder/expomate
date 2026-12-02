@@ -1325,6 +1325,17 @@ input[type="range"]::-moz-range-thumb {
 .refund-line strong { color: var(--ink); }
 .form-note { margin-top: 12px; font-size: .78rem; color: var(--muted); text-align: center; line-height: 1.6; }
 .form-note.is-error { color: #be123c; font-weight: 600; }
+.form-fallback {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-alt);
+  text-align: center;
+}
+.form-fallback[hidden] { display: none; }
+.form-fallback p { font-size: .8rem; color: var(--slate); line-height: 1.6; }
+.form-fallback-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 

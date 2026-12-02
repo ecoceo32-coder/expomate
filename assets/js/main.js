@@ -390,31 +390,153 @@
   }
 
   if (form && submitBtn) {
+    var FS_AJAX = "https://formsubmit.co/ajax/ecoceo32@gmail.com";
+    var SEND_TIMEOUT = 45000;
+    var NOTE_DEFAULT = "접수 후 1영업일 이내에 연락드립니다. 신청만으로 결제되지 않습니다.";
+    var NOTE_SENDING = "신청서를 보내는 중입니다. 창을 닫지 말아 주세요.";
+    var NOTE_SLOW = "전송이 평소보다 오래 걸리고 있습니다. 잠시만 더 기다려 주세요.";
+    var NOTE_ERROR = "전송이 확인되지 않았습니다. 다시 한 번 눌러 주세요. 계속 안 되면 아래 카카오톡 상담이나 이메일로 보내 주세요.";
+    var NOTE_NATIVE = "다른 경로로 보내는 중입니다. 페이지가 바뀔 때까지 기다려 주세요.";
+    var SUBMIT_LABEL = submitBtn.textContent;
+    var formFallback = $("#form-fallback");
+    var fallbackMail = $("#fallback-mail");
+    var replyTo = $("#f-replyto");
+    var emailInput = $("#f-email");
+    var submitting = false;
+    var nativeFallback = false;
+    var slowTimer = null;
+
+    function showNote(text, isError) {
+      if (!formNote) return;
+      formNote.textContent = text;
+      formNote.classList.toggle("is-error", !!isError);
+    }
+
+    function setSending(on) {
+      submitBtn.disabled = !!on;
+      submitBtn.textContent = on ? "전송 중…" : SUBMIT_LABEL;
+      if (on) submitBtn.setAttribute("aria-busy", "true");
+      else submitBtn.removeAttribute("aria-busy");
+    }
+
+    // 폼에 실제로 담길 값을 그대로 모은다(체크 안 된 항목·제어용 필드는 제외)
+    function fieldPairs() {
+      var pairs = [];
+      $$("input[name], select[name], textarea[name]", form).forEach(function (el) {
+        if (el.type === "checkbox" && !el.checked) return;
+        if (el.name === "_honey" || el.name === "_next") return;
+        pairs.push([el.name, el.value]);
+      });
+      return pairs;
+    }
+
+    function mailtoHref(pairs) {
+      var company = $("#f-company");
+      var subject = "[엑스포메이트] 대리참관 신청" + (company && company.value ? " - " + company.value : "");
+      var body = pairs.map(function (p) { return p[0] + ": " + p[1]; }).join("\n");
+      return "mailto:ecoceo32@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    }
+
+    function goThanks() {
+      if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
+      window.location.replace("thanks.html");
+    }
+
+    function submitFailed() {
+      submitting = false;
+      nativeFallback = true;
+      if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
+      setSending(false);
+      showNote(NOTE_ERROR, true);
+      if (formFallback) {
+        if (fallbackMail) fallbackMail.href = mailtoHref(fieldPairs());
+        formFallback.hidden = false;
+      }
+    }
+
+    function submitByAjax() {
+      submitting = true;
+      setSending(true);
+      showNote(NOTE_SENDING, false);
+      if (formFallback) formFallback.hidden = true;
+      slowTimer = setTimeout(function () { showNote(NOTE_SLOW, false); }, 8000);
+
+      var opts = {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        headers: {
+          // 두 헤더 모두 CORS 단순 요청 목록에 있어 preflight가 발생하지 않는다
+          "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+          "Accept": "application/json"
+        },
+        body: new URLSearchParams(fieldPairs()).toString()
+      };
+      var controller = (typeof AbortController === "function") ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, SEND_TIMEOUT);
+      if (controller) opts.signal = controller.signal;
+
+      fetch(FS_AJAX, opts).then(function (res) {
+        return res.text().then(function (text) {
+          var data = null;
+          try { data = JSON.parse(text); } catch (err) { data = null; }
+          if (res.ok && data && String(data.success) === "true") return true;
+          throw new Error("submit_failed");
+        });
+      }).then(function () {
+        clearTimeout(timer);
+        goThanks();
+      }).catch(function () {
+        clearTimeout(timer);
+        submitFailed();
+      });
+    }
+
+    // 폼을 실제로 보내기 직전 상태로 되돌린다(뒤로가기·bfcache 복귀 포함)
+    function resetFormState() {
+      submitting = false;
+      nativeFallback = false;
+      if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
+      setSending(false);
+      showNote(NOTE_DEFAULT, false);
+      if (formFallback) formFallback.hidden = true;
+    }
+
     form.addEventListener("submit", function (e) {
       checkPhone();
       if (!form.checkValidity()) {
         e.preventDefault();
         form.reportValidity();
-        if (formNote) {
-          formNote.textContent = "필수 항목을 확인해 주세요.";
-          formNote.classList.add("is-error");
-        }
+        showNote("필수 항목을 확인해 주세요.", true);
         return;
       }
-      if (formNote) {
-        formNote.classList.remove("is-error");
-        formNote.textContent = "신청서를 보내는 중입니다. 창을 닫지 말아 주세요.";
+      if (replyTo && emailInput) replyTo.value = emailInput.value.trim();
+
+      // 두 번째 시도는 브라우저 기본 전송(POST → thanks.html)으로 경로를 바꾼다
+      if (nativeFallback) {
+        if (submitting) { e.preventDefault(); return; }
+        submitting = true;
+        setSending(true);
+        showNote(NOTE_NATIVE, false);
+        return;
       }
-      submitBtn.disabled = true;
-      submitBtn.textContent = "전송 중…";
+
+      e.preventDefault();
+      if (submitting) return;
+      submitByAjax();
     });
 
     // 입력을 고치면 안내 문구를 되돌린다
     form.addEventListener("input", function () {
+      if (submitting) return;
       if (formNote && formNote.classList.contains("is-error")) {
-        formNote.classList.remove("is-error");
-        formNote.textContent = "접수 후 1영업일 이내에 연락드립니다. 신청만으로 결제되지 않습니다.";
+        showNote(NOTE_DEFAULT, false);
+        if (formFallback) formFallback.hidden = true;
       }
+    });
+
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) resetFormState();
     });
   }
 
