@@ -391,12 +391,11 @@
 
   if (form && submitBtn) {
     var FS_AJAX = "https://formsubmit.co/ajax/ecoceo32@gmail.com";
-    var SEND_TIMEOUT = 45000;
+    var SEND_TIMEOUT = 60000;
     var NOTE_DEFAULT = "접수 후 1영업일 이내에 연락드립니다. 신청만으로 결제되지 않습니다.";
     var NOTE_SENDING = "신청서를 보내는 중입니다. 창을 닫지 말아 주세요.";
     var NOTE_SLOW = "전송이 평소보다 오래 걸리고 있습니다. 잠시만 더 기다려 주세요.";
-    var NOTE_ERROR = "전송이 확인되지 않았습니다. 다시 한 번 눌러 주세요. 계속 안 되면 아래 카카오톡 상담이나 이메일로 보내 주세요.";
-    var NOTE_NATIVE = "다른 경로로 보내는 중입니다. 페이지가 바뀔 때까지 기다려 주세요.";
+    var NOTE_NATIVE = "전송 확인이 늦어져 다른 경로로 다시 보내고 있습니다. 페이지가 바뀔 때까지 기다려 주세요.";
     var SUBMIT_LABEL = submitBtn.textContent;
     var formFallback = $("#form-fallback");
     var fallbackMail = $("#fallback-mail");
@@ -447,12 +446,14 @@
       submitting = false;
       nativeFallback = true;
       if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
-      setSending(false);
-      showNote(NOTE_ERROR, true);
       if (formFallback) {
         if (fallbackMail) fallbackMail.href = mailtoHref(fieldPairs());
         formFallback.hidden = false;
       }
+      // 확인이 안 되면 브라우저 기본 전송(폼 POST → thanks.html)으로 자동 재시도한다
+      setSending(true);
+      showNote(NOTE_NATIVE, false);
+      window.setTimeout(function () { form.submit(); }, 500);
     }
 
     function submitByAjax() {
