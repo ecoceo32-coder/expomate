@@ -401,6 +401,7 @@
     var formFallback = $("#form-fallback");
     var fallbackMail = $("#fallback-mail");
     var replyTo = $("#f-replyto");
+    var emailCopy = $("#f-email-copy");
     var emailInput = $("#f-email");
     var submitting = false;
     var nativeFallback = false;
@@ -511,6 +512,8 @@
         return;
       }
       if (replyTo && emailInput) replyTo.value = emailInput.value.trim();
+      // FormSubmit 자동회신(_autoresponse)은 name="email" 필드의 주소로 발송된다
+      if (emailCopy && emailInput) emailCopy.value = emailInput.value.trim();
 
       // 두 번째 시도는 브라우저 기본 전송(POST → thanks.html)으로 경로를 바꾼다
       if (nativeFallback) {
