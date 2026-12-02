@@ -1,0 +1,90 @@
+# 엑스포메이트 (ExpoMate) 홈페이지
+
+전시회 대리참관 서비스 **엑스포메이트**의 단독 홈페이지입니다. 운영사는 (주)에이비비입니다.
+
+- 슬로건: 바쁜 대표님 대신, 전시장을 뜁니다
+- 보조 문구: 직원 한 명 보내는 비용보다 싸게, 전시회 성과는 더 확실하게
+
+## 구성
+
+```
+index.html                     메인 랜딩 (소개·패키지·견적 계산기·전시회·리포트·FAQ·신청)
+thanks.html                    신청 완료 페이지 (FormSubmit _next)
+blog/index.html                블로그 목록
+blog/exhibition-proxy-guide/   칼럼 1 — 전시회 대리참관 완전 가이드
+blog/ces-2027-remote-scouting/ 칼럼 2 — CES 2027 대리참관 준비
+blog/b2b-exhibition-roi-cost/  칼럼 3 — 직원 출장 vs 대리참관 비용·성과
+assets/css/style.css           메인·공통 스타일
+assets/css/blog.css            블로그·아티클 스타일
+assets/js/main.js              내비게이션·견적 계산기·전시회 필터·모달·폼 검증
+assets/*.jpg                   히어로/부스/상담/보고서 이미지 (1200px, ≤130KB)
+robots.txt, sitemap.xml        검색엔진용
+verify.py, shots.py            로컬 검증·스크린샷 스크립트
+SEARCH-REGISTRATION.md         검색 등록 절차와 현재 상태
+```
+
+## 로컬에서 보기
+
+```bash
+cd work/expomate
+python3 -m http.server 8080
+# http://127.0.0.1:8080/
+```
+
+정적 사이트라 빌드 과정이 없습니다. 파일을 고치면 바로 반영됩니다.
+
+## 주요 동작
+
+- **견적 계산기**: 패키지(기본/골드/프리미엄/해외) + 희망 업체 수(1~30) → VAT 별도·포함 금액 자동 계산.
+  - 기본 30만 / 골드 50만 / 프리미엄 100만원, 10곳 포함, 초과 5곳당 10만원(올림), VAT 10%.
+- **전시회 카드**: 업종 필터 + 카드 클릭 시 신청서의 전시회명 자동 입력(CES는 해외 패키지로 전환).
+- **모달**: 샘플 보고서 3종(기본 엑셀/골드/프리미엄), 개인정보, 환불 규정. ESC·배경 클릭으로 닫힘.
+- **신청 폼**: FormSubmit(`https://formsubmit.co/ecoceo32@gmail.com`) POST.
+  - `_next`는 `https://expomate.co.kr/thanks.html` — **도메인이 바뀌면 이 값도 바꿔야 합니다.**
+  - FormSubmit은 첫 제출 후 수신 메일함에서 **활성화 링크를 한 번 눌러야** 이후 발송됩니다.
+
+## 수정할 때
+
+- **가격·문구**: `index.html`의 `.price-grid`와 견적 계산기(`data-package`)를 함께 고칩니다. `assets/js/main.js`의 `PKG` 객체와 `PKG_OPTION`도 같은 값이어야 합니다.
+- **전시회 추가**: `index.html`의 `.expo-grid`에 카드 복사 → `data-cat`(it/mfg/battery/display/global)과 `data-expo`(신청서에 들어갈 이름) 수정. `#expo-list`(datalist)에도 추가.
+- **블로그 글 추가**: `blog/` 아래 새 폴더에 `index.html` 작성 → `blog/index.html`의 카드 주석 위치에 복사 → `sitemap.xml`에 URL 추가. 아티클의 `Article`·`FAQPage` JSON-LD와 canonical·og URL도 새 주소로 바꿉니다.
+- **이미지 교체**: `assets/`에 같은 파일명으로 넣으면 됩니다. 1200px 이하 JPG(q82) 권장.
+
+## 배포 (GitHub Pages 기준)
+
+현재 저장소는 만들지 않았습니다(2026-12-02, `gh` 토큰이 유효하지 않아 push 불가). 사용자가 저장소 생성을 승인하면 아래 순서로 진행합니다.
+
+```bash
+cd work/expomate
+git init -b main
+git add .
+git commit -m "ExpoMate website + blog"
+gh repo create expomate-site --public --source=. --push
+# GitHub → Settings → Pages → Source: Deploy from a branch → main / (root)
+```
+
+- `.nojekyll` 포함되어 있어 `_next` 같은 파일도 그대로 배포됩니다.
+- 임시 주소는 `https://<계정>.github.io/expomate-site/`가 되므로, 그대로 쓸 경우 `sitemap.xml`·canonical·`_next`의 `expomate.co.kr`을 임시 주소로 일괄 치환해야 합니다. **도메인 연결 시 다시 원래 값으로 되돌립니다.**
+- 도메인 연결: GitHub Pages Custom domain에 `expomate.co.kr` 입력 → DNS에 A 레코드(185.199.108.153 등) 또는 CNAME 설정 → Enforce HTTPS.
+- Netlify/Vercel을 쓸 경우 루트 디렉터리를 그대로 올리면 됩니다(`netlify.toml` 불필요).
+
+## 확정이 필요한 값 (기획서·상담에서 정할 것)
+
+| 항목 | 현재 사이트에 쓴 값 | 비고 |
+|---|---|---|
+| 도메인 | `expomate.co.kr` | DNS 조회 결과 레코드 없음(2026-12-02). 미등록/미연결. 키프리스 상표 확인 필요 |
+| 초과 요금 | 5곳당 10만원(올림) | 기획서 안(案) 그대로. 확정 시 `PKG` 로직·문구 수정 |
+| 결과물 전달 | 종료 후 2영업일 이내 | 사이트용으로 정한 운영 기준. 실제 SLA 확인 필요 |
+| 환불 | 7일 전 전액, 7일 이내 공제 후 환불, 당일 환불 불가 | 기획서 예시 기준으로 작성. 세부 기준은 계약서 확정 필요 |
+| 사업자 정보 | (주)에이비비 / 817-86-02211 / 서초구 강남대로 365, 17층 | CEO투데이·블록체인투데이 푸터의 공개 정보 기준 |
+| 프리미엄 인력 | 경험자 또는 기자 | 기획서 결정 사항 미확정 |
+
+## 검증
+
+```bash
+python3 verify.py    # 기능·SEO 검사 (로컬 서버를 스크립트가 직접 띄움)
+python3 shots.py     # 데스크톱 1280 / 모바일 390 스크린샷
+```
+
+- `verify.py`는 Chromium 실행을 위해 `LD_LIBRARY_PATH=/workspace/.cache/cd/root/usr/lib/x86_64-linux-gnu`를 사용합니다.
+- 결과: `verify_report.json`, 스크린샷: `downloads/expomate_desktop.png`, `downloads/expomate_mobile.png`.

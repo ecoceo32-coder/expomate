@@ -1,0 +1,377 @@
+[
+ {
+  "check": "sitemap well-formed",
+  "ok": true,
+  "detail": "5 urls"
+ },
+ {
+  "check": "sitemap has 5 urls",
+  "ok": true,
+  "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/']"
+ },
+ {
+  "check": "sitemap urls match pages",
+  "ok": true,
+  "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/']"
+ },
+ {
+  "check": "robots allows all + sitemap",
+  "ok": true,
+  "detail": "User-agent: * Allow: /  Sitemap: https://expomate.co.kr/sitemap.xml "
+ },
+ {
+  "check": "index.html: title length",
+  "ok": true,
+  "detail": "43 / 엑스포메이트 | 전시회 대리참관 서비스 — 바쁜 대표님 대신, 전시장을 뜁니다"
+ },
+ {
+  "check": "index.html: description",
+  "ok": true,
+  "detail": "120"
+ },
+ {
+  "check": "index.html: canonical",
+  "ok": true,
+  "detail": "https://expomate.co.kr/"
+ },
+ {
+  "check": "index.html: og",
+  "ok": true,
+  "detail": "True/True"
+ },
+ {
+  "check": "index.html: single h1",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "index.html: unique ids",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "index.html: JSON-LD",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "index.html: JSON-LD #1 parses",
+  "ok": true,
+  "detail": "['Organization', 'Service', 'FAQPage']"
+ },
+ {
+  "check": "index.html: internal links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "thanks.html: title length",
+  "ok": true,
+  "detail": "20 / 신청이 접수되었습니다 | 엑스포메이트"
+ },
+ {
+  "check": "thanks.html: noindex",
+  "ok": true,
+  "detail": "thanks"
+ },
+ {
+  "check": "thanks.html: unique ids",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "thanks.html: internal links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/index.html: title length",
+  "ok": true,
+  "detail": "28 / 엑스포메이트 블로그 | 전시회 대리참관 실무 가이드"
+ },
+ {
+  "check": "blog/index.html: description",
+  "ok": true,
+  "detail": "81"
+ },
+ {
+  "check": "blog/index.html: canonical",
+  "ok": true,
+  "detail": "https://expomate.co.kr/blog/"
+ },
+ {
+  "check": "blog/index.html: og",
+  "ok": true,
+  "detail": "True/True"
+ },
+ {
+  "check": "blog/index.html: single h1",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "blog/index.html: unique ids",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/index.html: JSON-LD",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "blog/index.html: JSON-LD #1 parses",
+  "ok": true,
+  "detail": "['Blog']"
+ },
+ {
+  "check": "blog/index.html: internal links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: title length",
+  "ok": true,
+  "detail": "42 / 전시회 대리참관 완전 가이드 — 신청 전에 알아야 할 7가지 | 엑스포메이트"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: description",
+  "ok": true,
+  "detail": "90"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: canonical",
+  "ok": true,
+  "detail": "https://expomate.co.kr/blog/exhibition-proxy-guide/"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: og",
+  "ok": true,
+  "detail": "True/True"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: single h1",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: unique ids",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: JSON-LD",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: JSON-LD #1 parses",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: internal links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: title length",
+  "ok": true,
+  "detail": "45 / CES 2027 대리참관 준비 — 라스베이거스에서 무엇을 확인할까 | 엑스포메이트"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: description",
+  "ok": true,
+  "detail": "114"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: canonical",
+  "ok": true,
+  "detail": "https://expomate.co.kr/blog/ces-2027-remote-scouting/"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: og",
+  "ok": true,
+  "detail": "True/True"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: single h1",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: unique ids",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: JSON-LD",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: JSON-LD #1 parses",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: internal links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: title length",
+  "ok": true,
+  "detail": "50 / 직원 출장 vs 전시회 대리참관 — 41만원과 30만원, 무엇이 더 남을까 | 엑스포메이트"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: description",
+  "ok": true,
+  "detail": "92"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: canonical",
+  "ok": true,
+  "detail": "https://expomate.co.kr/blog/b2b-exhibition-roi-cost/"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: og",
+  "ok": true,
+  "detail": "True/True"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: single h1",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: unique ids",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: JSON-LD",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: JSON-LD #1 parses",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: internal links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "home nav has blog last before CTA",
+  "ok": true,
+  "detail": "['소개', '패키지·가격', '전시회 일정', '현장 리포트', 'FAQ', '블로그', '대리참관 신청']"
+ },
+ {
+  "check": "home nav order",
+  "ok": true,
+  "detail": "['소개', '패키지·가격', '전시회 일정', '현장 리포트', 'FAQ', '블로그', '대리참관 신청']"
+ },
+ {
+  "check": "home visible FAQ = 6",
+  "ok": true,
+  "detail": "6"
+ },
+ {
+  "check": "home FAQPage schema = 6",
+  "ok": true,
+  "detail": "6"
+ },
+ {
+  "check": "calculator packages",
+  "ok": true,
+  "detail": "['기본', '골드', '프리미엄', '해외']"
+ },
+ {
+  "check": "blog has 3 post cards",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "check": "blog card links",
+  "ok": true,
+  "detail": "['exhibition-proxy-guide/', 'ces-2027-remote-scouting/', 'b2b-exhibition-roi-cost/']"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: Article schema",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: FAQPage schema",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: FAQ count 3",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: has CTA",
+  "ok": true,
+  "detail": "../../index.html#apply"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: has table",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: Article schema",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: FAQPage schema",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: FAQ count 3",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: has CTA",
+  "ok": true,
+  "detail": "../../index.html#apply"
+ },
+ {
+  "check": "blog/ces-2027-remote-scouting/index.html: has table",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: Article schema",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: FAQPage schema",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: FAQ count 3",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: has CTA",
+  "ok": true,
+  "detail": "../../index.html#calculator"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: has table",
+  "ok": true,
+  "detail": "2"
+ }
+]

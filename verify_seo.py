@@ -1,0 +1,166 @@
+"""ExpoMate — 정적 SEO/링크/구조 검사 (서버 불필요)."""
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse, unquote
+
+from bs4 import BeautifulSoup
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PAGES = [
+    "index.html",
+    "thanks.html",
+    "blog/index.html",
+    "blog/exhibition-proxy-guide/index.html",
+    "blog/ces-2027-remote-scouting/index.html",
+    "blog/b2b-exhibition-roi-cost/index.html",
+]
+INDEXABLE = PAGES[:1] + PAGES[2:]
+
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append({"check": name, "ok": bool(ok), "detail": str(detail)[:400]})
+    print(("PASS " if ok else "FAIL ") + name + (" | " + str(detail)[:200] if detail else ""))
+
+
+def soup_of(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return BeautifulSoup(f.read(), "lxml")
+
+
+# ---------- sitemap ----------
+sm_path = os.path.join(ROOT, "sitemap.xml")
+tree = ET.parse(sm_path)
+ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+locs = [u.find("s:loc", ns).text for u in tree.getroot().findall("s:url", ns)]
+check("sitemap well-formed", True, f"{len(locs)} urls")
+check("sitemap has 5 urls", len(locs) == 5, locs)
+expected = {
+    "https://expomate.co.kr/": "index.html",
+    "https://expomate.co.kr/blog/": "blog/index.html",
+    "https://expomate.co.kr/blog/exhibition-proxy-guide/": "blog/exhibition-proxy-guide/index.html",
+    "https://expomate.co.kr/blog/ces-2027-remote-scouting/": "blog/ces-2027-remote-scouting/index.html",
+    "https://expomate.co.kr/blog/b2b-exhibition-roi-cost/": "blog/b2b-exhibition-roi-cost/index.html",
+}
+check("sitemap urls match pages", set(locs) == set(expected), locs)
+
+robots = open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read()
+check("robots allows all + sitemap", "Allow: /" in robots and "sitemap.xml" in robots, robots.replace("\n", " "))
+
+# ---------- per page ----------
+for rel in PAGES:
+    page = soup_of(rel)
+    is_indexable = rel in INDEXABLE
+    title = page.title.get_text(strip=True) if page.title else ""
+    desc = page.find("meta", attrs={"name": "description"})
+    canonical = page.find("link", attrs={"rel": "canonical"})
+    og_title = page.find("meta", attrs={"property": "og:title"})
+    og_image = page.find("meta", attrs={"property": "og:image"})
+    h1s = page.find_all("h1")
+
+    check(f"{rel}: title length", 10 <= len(title) <= 70, f"{len(title)} / {title[:60]}")
+    if is_indexable:
+        check(f"{rel}: description", bool(desc) and 50 <= len(desc.get("content", "")) <= 200, len(desc.get("content", "")) if desc else 0)
+    if is_indexable:
+        check(f"{rel}: canonical", bool(canonical) and canonical.get("href", "").startswith("https://expomate.co.kr/"), canonical.get("href") if canonical else None)
+        check(f"{rel}: og", bool(og_title) and bool(og_image), f"{bool(og_title)}/{bool(og_image)}")
+        check(f"{rel}: single h1", len(h1s) == 1, len(h1s))
+    else:
+        check(f"{rel}: noindex", bool(page.find("meta", attrs={"name": "robots", "content": re.compile("noindex")})), "thanks")
+
+    # duplicate ids
+    ids = [el.get("id") for el in page.find_all(id=True)]
+    dups = sorted({i for i in ids if ids.count(i) > 1})
+    check(f"{rel}: unique ids", not dups, dups)
+
+    # JSON-LD
+    blocks = page.find_all("script", attrs={"type": "application/ld+json"})
+    if is_indexable:
+        check(f"{rel}: JSON-LD", len(blocks) >= 1, len(blocks))
+    for i, b in enumerate(blocks):
+        try:
+            data = json.loads(b.string)
+            types = []
+            if "@graph" in data:
+                types = [n.get("@type") for n in data["@graph"]]
+            else:
+                types = [data.get("@type")]
+            check(f"{rel}: JSON-LD #{i+1} parses", True, types)
+        except Exception as e:
+            check(f"{rel}: JSON-LD #{i+1} parses", False, str(e))
+
+    # links
+    broken = []
+    for a in page.find_all("a", href=True):
+        href = a["href"].strip()
+        if not href or href.startswith(("http://", "https://", "mailto:", "tel:")):
+            continue
+        path, _, frag = href.partition("#")
+        base = os.path.dirname(os.path.join(ROOT, rel))
+        if path in ("", "./"):
+            target = os.path.join(base, "index.html") if rel.startswith("blog") else os.path.join(ROOT, "index.html")
+        elif path.endswith("/"):
+            target = os.path.normpath(os.path.join(base, path, "index.html"))
+        else:
+            target = os.path.normpath(os.path.join(base, path))
+        if not os.path.exists(target):
+            broken.append(href)
+            continue
+        if frag and os.path.isfile(target):
+            tpage = BeautifulSoup(open(target, encoding="utf-8").read(), "lxml")
+            if not tpage.find(id=frag):
+                broken.append(href + " (anchor missing)")
+    check(f"{rel}: internal links", not broken, broken[:8])
+
+# ---------- home specifics ----------
+home = soup_of("index.html")
+nav_links = [a.get_text(strip=True) for a in home.select("#main-nav a")]
+check("home nav has blog last before CTA", nav_links[:6] == ["소개", "패키지·가격", "전시회 일정", "현장 리포트", "FAQ", "블로그"], nav_links)
+check("home nav order", nav_links[6:] == ["대리참관 신청"] or nav_links[-1] == "대리참관 신청", nav_links)
+
+faq_items = home.select(".faq-item")
+faq_schema = None
+for b in home.find_all("script", attrs={"type": "application/ld+json"}):
+    data = json.loads(b.string)
+    for node in data.get("@graph", []):
+        if node.get("@type") == "FAQPage":
+            faq_schema = node
+check("home visible FAQ = 6", len(faq_items) == 6, len(faq_items))
+check("home FAQPage schema = 6", faq_schema and len(faq_schema["mainEntity"]) == 6, len(faq_schema["mainEntity"]) if faq_schema else None)
+
+calc_btns = [b.get("data-package") for b in home.select(".seg-btn")]
+check("calculator packages", calc_btns == ["기본", "골드", "프리미엄", "해외"], calc_btns)
+
+# ---------- blog ----------
+blog = soup_of("blog/index.html")
+cards = blog.select(".post-grid .post-card")
+check("blog has 3 post cards", len(cards) == 3, len(cards))
+card_links = [c.select_one("h2 a")["href"] for c in cards]
+check("blog card links", all(l.endswith("/") for l in card_links), card_links)
+
+for rel, qcount in [
+    ("blog/exhibition-proxy-guide/index.html", 3),
+    ("blog/ces-2027-remote-scouting/index.html", 3),
+    ("blog/b2b-exhibition-roi-cost/index.html", 3),
+]:
+    page = soup_of(rel)
+    graphs = []
+    for b in page.find_all("script", attrs={"type": "application/ld+json"}):
+        graphs += json.loads(b.string).get("@graph", [])
+    types = [g.get("@type") for g in graphs]
+    check(f"{rel}: Article schema", "Article" in types, types)
+    check(f"{rel}: FAQPage schema", "FAQPage" in types, types)
+    fp = [g for g in graphs if g.get("@type") == "FAQPage"][0]
+    check(f"{rel}: FAQ count {qcount}", len(fp["mainEntity"]) == qcount, len(fp["mainEntity"]))
+    check(f"{rel}: has CTA", bool(page.select_one(".article-cta a")), page.select_one(".article-cta a").get("href") if page.select_one(".article-cta a") else None)
+    check(f"{rel}: has table", bool(page.select(".table-wrap table")), len(page.select(".table-wrap table")))
+
+fails = [r for r in results if not r["ok"]]
+print(f"\n{len(results) - len(fails)}/{len(results)} passed")
+with open(os.path.join(ROOT, "verify_seo_report.json"), "w", encoding="utf-8") as f:
+    json.dump(results, f, ensure_ascii=False, indent=1)
+sys.exit(0 if not fails else 1)

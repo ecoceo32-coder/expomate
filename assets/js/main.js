@@ -1,0 +1,424 @@
+/* ExpoMate — main.js */
+(function () {
+  "use strict";
+
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  /* ---------------- Header ---------------- */
+  var header = $("#header");
+  function onScroll() {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------- Mobile nav ---------------- */
+  var navToggle = $("#nav-toggle");
+  var nav = $("#main-nav");
+  function closeNav() {
+    if (!nav || !navToggle) return;
+    nav.classList.remove("is-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "메뉴 열기");
+  }
+  if (navToggle && nav) {
+    navToggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      navToggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    });
+    $$("a", nav).forEach(function (a) { a.addEventListener("click", closeNav); });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 960) closeNav();
+    });
+  }
+
+  /* ---------------- Reveal on scroll ---------------- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var targets = $$(".section-head, .pain-card, .step, .price-card, .cost-card, .expo-card, .media-card, .trust-list li, .apply-card, .calc, .overseas-note, .what-visual, .what-copy, .report-visual, .media-list");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    targets.forEach(function (el, i) {
+      el.classList.add("reveal");
+      el.style.transitionDelay = (i % 4) * 55 + "ms";
+      io.observe(el);
+    });
+  }
+
+  /* ---------------- Quote calculator ---------------- */
+  var PKG = {
+    "기본": { price: 300000, label: "기본" },
+    "골드": { price: 500000, label: "골드" },
+    "프리미엄": { price: 1000000, label: "프리미엄" },
+    "해외": { price: null, label: "해외" }
+  };
+  var PKG_OPTION = {
+    "기본": "기본 (30만원)",
+    "골드": "골드 (50만원)",
+    "프리미엄": "프리미엄 (100만원)",
+    "해외": "해외 (별도 견적)"
+  };
+
+  var calc = {
+    pkg: "기본",
+    count: 10
+  };
+  var segBtns = $$(".seg-btn");
+  var countInput = $("#expo-count");
+  var countRange = $("#expo-range");
+  var resultLabel = $("#result-label");
+  var resultAmount = $("#result-amount");
+  var resultBreakdown = $("#result-breakdown");
+  var resultNote = $("#result-note");
+  var calcCta = $("#calc-cta");
+  var vatLine = $("#result-vat-line");
+
+  function fmt(n) { return n.toLocaleString("ko-KR"); }
+
+  function extraFor(n) {
+    if (n <= 10) return { blocks: 0, amount: 0 };
+    var blocks = Math.ceil((n - 10) / 5);
+    return { blocks: blocks, amount: blocks * 100000 };
+  }
+
+  function renderCalc() {
+    if (!resultAmount) return;
+    countInput.value = calc.count;
+    countRange.value = calc.count;
+    var pct = ((calc.count - 1) / 29) * 100;
+    countRange.style.setProperty("--p", pct + "%");
+
+    segBtns.forEach(function (b) {
+      var on = b.getAttribute("data-package") === calc.pkg;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    var p = PKG[calc.pkg];
+    if (!p.price) {
+      resultLabel.innerHTML = '예상 금액 <span>별도 견적</span>';
+      resultAmount.innerHTML = "별도 견적";
+      resultAmount.classList.add("is-quote");
+      if (vatLine) vatLine.textContent = "항공·숙박·입장료 실비 별도";
+      resultBreakdown.textContent = "국내 패키지 기준 + 항공·숙박·입장료 실비";
+      resultNote.textContent = "글로벌번역 통역 네트워크로 외국 부스 상담도 가능합니다. 일정과 도시를 알려 주시면 견적을 냅니다.";
+      calcCta.textContent = "해외 견적 문의하기";
+      return;
+    }
+
+    resultAmount.classList.remove("is-quote");
+    var extra = extraFor(calc.count);
+    var total = p.price + extra.amount;
+    var vat = Math.round(total * 1.1);
+
+    resultLabel.innerHTML = '예상 금액 <span>VAT 별도</span>';
+    resultAmount.innerHTML = fmt(total) + "<span>원</span>";
+    if (vatLine) vatLine.innerHTML = 'VAT 포함 <strong id="result-vat">' + fmt(vat) + "원</strong>";
+
+    var breakdown = p.label + " " + fmt(p.price) + "원";
+    if (extra.amount > 0) {
+      breakdown += " + 초과 " + (calc.count - 10) + "곳 " + fmt(extra.amount) + "원 (5곳당 10만원)";
+    } else {
+      breakdown += " · 희망 업체 " + calc.count + "곳 포함";
+    }
+    resultBreakdown.textContent = breakdown;
+
+    if (calc.pkg === "프리미엄") {
+      resultNote.textContent = "프리미엄 상담은 하루 15곳 안팎이 한계이므로 상담에서 최종 확정합니다.";
+    } else if (calc.count > 10) {
+      resultNote.textContent = "초과분은 5곳 단위로 계산됩니다. 실제 방문 가능 수는 상담에서 확인합니다.";
+    } else {
+      resultNote.textContent = "10곳까지 기본 포함. VAT 별도 금액이며, 결제는 조건 확정 후 진행됩니다.";
+    }
+    calcCta.textContent = "이 조건으로 신청하기";
+  }
+
+  function setCount(n) {
+    n = Math.max(1, Math.min(30, parseInt(n, 10) || 1));
+    calc.count = n;
+    renderCalc();
+  }
+
+  segBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      calc.pkg = btn.getAttribute("data-package");
+      // 신청서 패키지도 함께 맞춰 둔다
+      var fPackage = $("#f-package");
+      if (fPackage) fPackage.value = PKG_OPTION[calc.pkg];
+      renderCalc();
+    });
+  });
+
+  if (calcCta) {
+    calcCta.addEventListener("click", function () {
+      var fPackage = $("#f-package");
+      if (fPackage) fPackage.value = PKG_OPTION[calc.pkg];
+      var fCount = $("#f-count");
+      if (fCount) {
+        fCount.value = calc.count;
+        flash(fCount);
+      }
+    });
+  }
+
+  if (countRange) {
+    countRange.addEventListener("input", function () { setCount(countRange.value); });
+  }
+  if (countInput) {
+    countInput.addEventListener("input", function () {
+      var v = parseInt(countInput.value, 10);
+      if (v >= 1 && v <= 30) setCount(v);
+    });
+    countInput.addEventListener("blur", function () { setCount(countInput.value); });
+  }
+  renderCalc();
+
+  /* ---------------- Package quick-select ---------------- */
+  $$("[data-select-package]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var pkg = a.getAttribute("data-select-package");
+      var fPackage = $("#f-package");
+      if (fPackage) fPackage.value = PKG_OPTION[pkg] || pkg;
+      if (PKG[pkg]) {
+        calc.pkg = pkg;
+        renderCalc();
+      }
+    });
+  });
+
+  /* ---------------- Exhibition filters ---------------- */
+  var chips = $$(".chip");
+  var expoCards = $$(".expo-card");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var filter = chip.getAttribute("data-filter");
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle("is-active", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      expoCards.forEach(function (card) {
+        var cats = (card.getAttribute("data-cat") || "").split(/\s+/);
+        var show = filter === "all" || cats.indexOf(filter) !== -1;
+        card.classList.toggle("is-hidden", !show);
+      });
+    });
+  });
+
+  /* ---------------- Exhibition -> form ---------------- */
+  function flash(el) {
+    if (!el) return;
+    el.classList.add("is-flash");
+    setTimeout(function () { el.classList.remove("is-flash"); }, 1600);
+  }
+
+  function setFormPackage(pkg) {
+    var f = $("#f-package");
+    if (f && PKG_OPTION[pkg]) f.value = PKG_OPTION[pkg];
+    if (PKG[pkg]) { calc.pkg = pkg; renderCalc(); }
+  }
+
+  $$(".expo-cta").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var name = btn.getAttribute("data-expo") || "";
+      var fExpo = $("#f-expo");
+      if (fExpo) {
+        fExpo.value = name;
+        flash(fExpo);
+      }
+      if (name.indexOf("CES") === 0) setFormPackage("해외");
+
+      var apply = $("#apply");
+      if (apply) apply.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      setTimeout(function () {
+        if (fExpo) fExpo.focus({ preventScroll: true });
+      }, reduceMotion ? 0 : 520);
+    });
+  });
+
+  /* ---------------- Modals ---------------- */
+  var openModalEl = null;
+  var lastFocus = null;
+
+  function getFocusable(container) {
+    return $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])', container)
+      .filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+  }
+
+  function activateTab(modal, tab) {
+    if (!tab) return;
+    var tabBtn = $('.sample-tab[data-tab="' + tab + '"]', modal);
+    if (!tabBtn) return;
+    $$(".sample-tab", modal).forEach(function (b) {
+      var on = b === tabBtn;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $$(".sample-panel", modal).forEach(function (panel) {
+      var on = panel.getAttribute("data-panel") === tab;
+      panel.classList.toggle("is-active", on);
+      panel.hidden = !on;
+    });
+  }
+
+  function openModal(selector, tab) {
+    var modal = document.querySelector(selector);
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    openModalEl = modal;
+    activateTab(modal, tab);
+    var closeBtn = $(".modal-close", modal);
+    setTimeout(function () {
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }, 30);
+  }
+
+  function closeModal(modal) {
+    if (!modal) return;
+    modal.hidden = true;
+    openModalEl = null;
+    if (!$$(".modal:not([hidden])").length) document.body.classList.remove("modal-open");
+    if (lastFocus && document.contains(lastFocus)) {
+      lastFocus.focus({ preventScroll: true });
+    }
+    lastFocus = null;
+  }
+
+  document.addEventListener("click", function (e) {
+    var opener = e.target.closest("[data-modal-open]");
+    if (opener) {
+      e.preventDefault();
+      openModal(opener.getAttribute("data-modal-open"), opener.getAttribute("data-tab"));
+      return;
+    }
+    var closer = e.target.closest("[data-close]");
+    if (closer) {
+      var m = closer.closest(".modal");
+      if (m) {
+        if (closer.tagName === "A" && closer.getAttribute("href") === "#apply") {
+          e.preventDefault();
+          closeModal(m);
+          var apply = $("#apply");
+          if (apply) apply.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          setTimeout(function () { var f = $("#f-company"); if (f) f.focus({ preventScroll: true }); }, reduceMotion ? 0 : 500);
+        } else {
+          closeModal(m);
+        }
+      }
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!openModalEl) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeModal(openModalEl);
+      return;
+    }
+    if (e.key === "Tab") {
+      var focusable = getFocusable(openModalEl);
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // sample tabs
+  $$(".sample-tab").forEach(function (tabBtn) {
+    tabBtn.addEventListener("click", function () {
+      var modal = tabBtn.closest(".modal");
+      activateTab(modal, tabBtn.getAttribute("data-tab"));
+    });
+  });
+
+  /* ---------------- FAQ accordion ---------------- */
+  $$(".faq-item").forEach(function (item) {
+    item.addEventListener("toggle", function () {
+      if (!item.open) return;
+      $$(".faq-item").forEach(function (other) {
+        if (other !== item) other.open = false;
+      });
+    });
+  });
+
+  /* ---------------- UTM source ---------------- */
+  var params = new URLSearchParams(window.location.search);
+  var source = params.get("utm_source");
+  var sourceField = $("#f-source");
+  if (source && sourceField) {
+    var label = { ceotoday: "CEO투데이", aitoday: "AI투데이", blockchaintoday: "블록체인투데이" }[source.toLowerCase()] || source;
+    sourceField.value = label;
+  }
+
+  /* ---------------- Form ---------------- */
+  var form = $("#apply-form");
+  var submitBtn = $("#submit-btn");
+  var formNote = $("#form-note");
+  var phoneInput = $("#f-phone");
+  function checkPhone() {
+    if (!phoneInput) return true;
+    var digits = phoneInput.value.replace(/[^0-9]/g, "");
+    if (phoneInput.value.trim() && digits.length < 8) {
+      phoneInput.setCustomValidity("연락처를 확인해 주세요. 숫자 8자리 이상이어야 합니다.");
+      return false;
+    }
+    phoneInput.setCustomValidity("");
+    return true;
+  }
+  if (phoneInput) {
+    phoneInput.addEventListener("input", function () {
+      phoneInput.setCustomValidity("");
+    });
+  }
+
+  if (form && submitBtn) {
+    form.addEventListener("submit", function (e) {
+      checkPhone();
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        form.reportValidity();
+        if (formNote) {
+          formNote.textContent = "필수 항목을 확인해 주세요.";
+          formNote.classList.add("is-error");
+        }
+        return;
+      }
+      if (formNote) {
+        formNote.classList.remove("is-error");
+        formNote.textContent = "신청서를 보내는 중입니다. 창을 닫지 말아 주세요.";
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "전송 중…";
+    });
+
+    // 입력을 고치면 안내 문구를 되돌린다
+    form.addEventListener("input", function () {
+      if (formNote && formNote.classList.contains("is-error")) {
+        formNote.classList.remove("is-error");
+        formNote.textContent = "접수 후 1영업일 이내에 연락드립니다. 신청만으로 결제되지 않습니다.";
+      }
+    });
+  }
+
+  /* ---------------- Year ---------------- */
+  var yearEl = $("#year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
