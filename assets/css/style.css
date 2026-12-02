@@ -155,36 +155,33 @@ fieldset { border: 0; margin: 0; padding: 0; }
   gap: 32px;
 }
 
+/* 로고 — Expo(네이비) + Mate(오렌지) + 하단 태그라인 */
 .brand {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.06rem;
-  letter-spacing: -0.04em;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
   flex-shrink: 0;
+  --logo-fs: 32px;
 }
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: linear-gradient(145deg, #3b82f6, #1d4ed8);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.brand-word {
+  display: flex;
+  align-items: baseline;
+  font-size: var(--logo-fs);
   font-weight: 800;
-  font-size: 1rem;
-  letter-spacing: -0.06em;
-  box-shadow: 0 6px 14px rgba(29, 78, 216, .28);
+  line-height: .9;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
 }
-.brand-text { display: inline-flex; align-items: baseline; gap: 6px; }
-.brand-en {
-  font-size: .7rem;
-  font-weight: 700;
-  color: var(--muted);
-  letter-spacing: 0;
-  text-transform: uppercase;
+.brand-word .bw-expo { color: #162647; }
+.brand-word .bw-mate { color: #e25b21; }
+.brand-tag {
+  font-size: calc(var(--logo-fs) * .29);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #5c6a88;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
 }
 
 .main-nav {
@@ -1339,10 +1336,9 @@ input[type="range"]::-moz-range-thumb {
   gap: 32px;
   align-items: start;
 }
-.footer-brand { display: flex; gap: 12px; align-items: flex-start; }
-.footer-brand strong { display: block; font-size: 1rem; font-weight: 800; letter-spacing: -0.03em; }
-.footer-brand strong span { font-size: .68rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-left: 4px; }
-.footer-brand p { font-size: .8rem; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.footer-brand .brand { --logo-fs: 36px; }
+.footer-blurb { font-size: .82rem; color: var(--muted); line-height: 1.6; }
 .footer-info p { font-size: .78rem; color: var(--muted); line-height: 1.75; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: flex-end; }
 .footer-links a { font-size: .82rem; color: var(--slate); font-weight: 600; }
@@ -1622,6 +1618,7 @@ input[type="range"]::-moz-range-thumb {
   .main-nav .nav-cta-mobile { display: inline-flex; margin-top: 8px; justify-content: center; }
   .nav-toggle { display: flex; margin-left: auto; }
   .header-cta { display: none; }
+  .brand { --logo-fs: 30px; }
 
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .hero-copy { max-width: 640px; }
@@ -1733,7 +1730,7 @@ input[type="range"]::-moz-range-thumb {
   .hero-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .hero-facts li:last-child { grid-column: 1 / -1; }
   .trust-list { grid-template-columns: 1fr; }
-  .brand-en { display: none; }
+  .brand { --logo-fs: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
