@@ -523,7 +523,8 @@
   "견적 안내와 상담, 대리참관 수행, 결과물 전달. 현장에서 확보한 명함 정보는 신청하신 고객사에 전달하는 목적으로만 사용합니다.": "Quotes and consultation, carrying out the visit, and delivering results. Business card details collected on site are used only to deliver them to the client who requested the visit.",
   "후 지체 없이 파기합니다. 관련 법령에 보존 의무가 있는 경우 해당 기간 동안 보관합니다.": " and delete it without delay 6 months after collection, or keep it for the period required by law.",
   "통역·코디 지원": "Interpreters & coordinators",
-  "전시회 구분": "Exhibition type"
+  "전시회 구분": "Exhibition type",
+  "엑스포메이트(expomate.co.kr)는 코엑스·킨텍스 등 국내외 전시회 현장을 대신 방문해 희망 업체의 부스 사진·명함·보고서·상담 결과를 전달하는 B2B 전시회 대리참관 서비스입니다.": "ExpoMate (expomate.co.kr) is a B2B exhibition visiting service that attends trade shows in Korea and abroad, including COEX and KINTEX, on your behalf and delivers booth photos, business cards, reports and meeting results for the companies you choose."
  },
  "zh": {
   "엑스포메이트 | 전시회 대리참관 서비스 — 바쁜 대표님 대신, 전시장을 뜁니다": "ExpoMate | 展会代参观服务 — 替忙碌的老板跑展馆",
@@ -1041,7 +1042,8 @@
   "견적 안내와 상담, 대리참관 수행, 결과물 전달. 현장에서 확보한 명함 정보는 신청하신 고객사에 전달하는 목적으로만 사용합니다.": "报价与咨询、执行代参观、交付成果。现场获取的名片信息仅用于交付给提出申请的客户公司。",
   "후 지체 없이 파기합니다. 관련 법령에 보존 의무가 있는 경우 해당 기간 동안 보관합니다.": "，自收集日起 6 个月后立即销毁；法律法规要求保存的，按规定期间保存。",
   "통역·코디 지원": "翻译·协调支持",
-  "전시회 구분": "展会类别"
+  "전시회 구분": "展会类别",
+  "엑스포메이트(expomate.co.kr)는 코엑스·킨텍스 등 국내외 전시회 현장을 대신 방문해 희망 업체의 부스 사진·명함·보고서·상담 결과를 전달하는 B2B 전시회 대리참관 서비스입니다.": "ExpoMate（expomate.co.kr）是B2B展会代观服务，代替客户前往COEX、KINTEX等国内外展会现场，为您选定的企业展位拍摄照片、收集名片、整理报告与洽谈结果。"
  },
  "ja": {
   "엑스포메이트 | 전시회 대리참관 서비스 — 바쁜 대표님 대신, 전시장을 뜁니다": "ExpoMate | 展示会代理視察サービス — 忙しい代表に代わって会場を走ります",
@@ -1559,7 +1561,8 @@
   "견적 안내와 상담, 대리참관 수행, 결과물 전달. 현장에서 확보한 명함 정보는 신청하신 고객사에 전달하는 목적으로만 사용합니다.": "お見積りとご相談、代理視察の実施、成果物のお届け。会場で取得した名刺情報は、お申し込みいただいた顧客企業へのお渡しの目的にのみ使用します。",
   "후 지체 없이 파기합니다. 관련 법령에 보존 의무가 있는 경우 해당 기간 동안 보관합니다.": "、収集日から6か月後に遅滞なく破棄します。法令上保存義務がある場合は当該期間保管します。",
   "통역·코디 지원": "通訳・コーディネーター",
-  "전시회 구분": "展示会の区分"
+  "전시회 구분": "展示会の区分",
+  "엑스포메이트(expomate.co.kr)는 코엑스·킨텍스 등 국내외 전시회 현장을 대신 방문해 희망 업체의 부스 사진·명함·보고서·상담 결과를 전달하는 B2B 전시회 대리참관 서비스입니다.": "ExpoMate（expomate.co.kr）は、COEX・KINTEXなど国内外の展示会場に代わりに足を運び、ご指定の企業ブースの写真・名刺・レポート・商談結果をお届けするB2B展示会代行サービスです。"
  },
  "vi": {
   "엑스포메이트 | 전시회 대리참관 서비스 — 바쁜 대표님 대신, 전시장을 뜁니다": "ExpoMate | Dịch vụ tham quan triển lãm thay — Chúng tôi chạy khắp sàn thay lãnh đạo bận rộn",
@@ -2077,7 +2080,8 @@
   "견적 안내와 상담, 대리참관 수행, 결과물 전달. 현장에서 확보한 명함 정보는 신청하신 고객사에 전달하는 목적으로만 사용합니다.": "Báo giá và tư vấn, thực hiện tham quan hộ, giao kết quả. Thông tin danh thiếp thu thập tại hội chợ chỉ dùng để giao cho doanh nghiệp đã đăng ký.",
   "후 지체 없이 파기합니다. 관련 법령에 보존 의무가 있는 경우 해당 기간 동안 보관합니다.": " và xóa ngay sau 6 tháng kể từ ngày thu thập; trường hợp pháp luật yêu cầu lưu trữ thì giữ trong thời hạn đó.",
   "통역·코디 지원": "Phiên dịch & điều phối",
-  "전시회 구분": "Loại triển lãm"
+  "전시회 구분": "Loại triển lãm",
+  "엑스포메이트(expomate.co.kr)는 코엑스·킨텍스 등 국내외 전시회 현장을 대신 방문해 희망 업체의 부스 사진·명함·보고서·상담 결과를 전달하는 B2B 전시회 대리참관 서비스입니다.": "ExpoMate (expomate.co.kr) là dịch vụ tham quan triển lãm thay cho doanh nghiệp (B2B), đến hội chợ trong và ngoài nước như COEX, KINTEX thay bạn và gửi lại ảnh gian hàng, danh thiếp, báo cáo cùng kết quả trao đổi của những doanh nghiệp bạn chọn."
  }
 };
   var BLOCK = {
