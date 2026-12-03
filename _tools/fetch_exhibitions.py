@@ -309,6 +309,14 @@ def main():
     months = args.months
     domestic, overseas = [], []
 
+    # --only 로 한쪽만 받을 때는 기존 파일의 다른 쪽을 그대로 살린다
+    prev = {}
+    if args.only and os.path.exists(args.out):
+        try:
+            prev = json.load(open(args.out, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            prev = {}
+
     if args.only != "overseas":
         log("· 국내 전시회 (한국전시산업진흥회 AKEI)")
         domestic = collect_domestic(today, 1 if args.quick else months)
@@ -317,6 +325,11 @@ def main():
         log("· 해외 전시회 (KOTRA GEP)")
         overseas = collect_overseas(today, months, quick=args.quick)
         log(f"  → {len(overseas)}건")
+
+    if args.only == "domestic":
+        overseas = prev.get("overseas", [])
+    elif args.only == "overseas":
+        domestic = prev.get("domestic", [])
 
     payload = {
         "updated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds"),

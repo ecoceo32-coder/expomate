@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T12:23:46+09:00",
+ "updated_at": "2026-12-03T12:33:28+09:00",
  "period": {
   "from": "2026-12-03",
   "to": "2027-12-01"
@@ -265,6 +265,36 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104227"
+  },
+  {
+   "id": "AKEI-104781",
+   "name": "새해 준비상점 N.27",
+   "name_en": "New Year Prep Store N.27",
+   "name_short": "New Year Prep Store N.27",
+   "start": "2026-12-04",
+   "end": "2026-12-06",
+   "venue": "킨텍스(KINTEX)",
+   "host": "킨텍스",
+   "field": "문화/예술",
+   "homepage": "http://newyear-store.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104781"
+  },
+  {
+   "id": "AKEI-104104",
+   "name": "제22회 더골프쇼 광주 with 파크골프 시즌2",
+   "name_en": "The 22nd The Golf Show Gwangju with Park Golf Season 2",
+   "name_short": "The 22nd The Golf Show Gwangju with Park Golf Season 2",
+   "start": "2026-12-04",
+   "end": "2026-12-06",
+   "venue": "김대중컨벤션센터 (KDJ Center)",
+   "host": "(주)이엑스스포테인먼트",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://www.thegolfshow.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104104"
   },
   {
    "id": "AKEI-105218",
@@ -597,21 +627,6 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104180"
   },
   {
-   "id": "AKEI-104294",
-   "name": "2026 부산핸드메이드페어 윈터",
-   "name_en": "2026 Busan Handmade Fair WINTER",
-   "name_short": "부핸페",
-   "start": "2026-12-11",
-   "end": "2026-12-13",
-   "venue": "벡스코(BEXCO)",
-   "host": "(주)마루컨벤션",
-   "field": "문화/예술",
-   "homepage": "http://handmadefair.co.kr/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104294"
-  },
-  {
    "id": "AKEI-104085",
    "name": "2026 수원 일러스트코리아 (하)",
    "name_en": "2026 Suwon Illustration Korea season2",
@@ -867,19 +882,19 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105302"
   },
   {
-   "id": "AKEI-104945",
-   "name": "2026 공예트렌드페어",
-   "name_en": "Craft Trend Fair 2026",
-   "name_short": "공트페(CTF)",
+   "id": "AKEI-104251",
+   "name": "2026 수원베이비페어(하)",
+   "name_en": "Suwon Babyfair 2026",
+   "name_short": "Suwon Babyfair 2026",
    "start": "2026-12-17",
    "end": "2026-12-20",
-   "venue": "코엑스(COEX)",
-   "host": "문화체육관광부",
-   "field": "문화/예술",
-   "homepage": "http://kcdf.or.kr/cms/content/view/221",
+   "venue": "수원컨벤션센터(SCC)",
+   "host": "(주)메세코리아",
+   "field": "임신/출산/육아",
+   "homepage": "http://swbaby.co.kr/?main=0",
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104945"
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104251"
   },
   {
    "id": "AKEI-104597",
@@ -1375,21 +1390,6 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105006"
-  },
-  {
-   "id": "AKEI-105039",
-   "name": "카페디저트페어",
-   "name_en": "CafeDessertFair",
-   "name_short": "CafeDessertFair",
-   "start": "2027-01-21",
-   "end": "2027-01-24",
-   "venue": "킨텍스(KINTEX)",
-   "host": "유아림",
-   "field": "농수축산/식음료",
-   "homepage": "http://www.cafedessertfair.com/main",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105039"
   },
   {
    "id": "AKEI-105001",
@@ -3027,21 +3027,6 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105288"
   },
   {
-   "id": "AKEI-105127",
-   "name": "2027 뉴에너지 페어 오송",
-   "name_en": "New Energy Fair OSONG 2027",
-   "name_short": "NEO 2027",
-   "start": "2027-06-23",
-   "end": "2027-06-25",
-   "venue": "청주오스코(OSCO)",
-   "host": "충청북도, 청주시",
-   "field": "에너지/환경",
-   "homepage": "http://neofair.co.kr/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105127"
-  },
-  {
    "id": "AKEI-105126",
    "name": "2027 뉴에너지 페어 오송",
    "name_en": "New Energy Fair OSONG 2027",
@@ -3055,6 +3040,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105126"
+  },
+  {
+   "id": "AKEI-105127",
+   "name": "2027 뉴에너지 페어 오송",
+   "name_en": "New Energy Fair OSONG 2027",
+   "name_short": "NEO 2027",
+   "start": "2027-06-23",
+   "end": "2027-06-25",
+   "venue": "청주오스코(OSCO)",
+   "host": "충청북도, 청주시",
+   "field": "에너지/환경",
+   "homepage": "http://neofair.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105127"
   },
   {
    "id": "AKEI-105003",
