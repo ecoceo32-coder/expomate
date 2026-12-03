@@ -522,7 +522,8 @@
   "회사명, 담당자명, 연락처, 이메일, 전시회명, 패키지, 희망 업체 수, 요청사항. 전시회 현장에서 확보한 명함 정보(담당자명·소속·연락처)가 포함됩니다.": "Company name, contact name, phone, email, exhibition name, package, number of booths requested and notes. Business card details collected at the venue (name, company, contact) are included.",
   "견적 안내와 상담, 대리참관 수행, 결과물 전달. 현장에서 확보한 명함 정보는 신청하신 고객사에 전달하는 목적으로만 사용합니다.": "Quotes and consultation, carrying out the visit, and delivering results. Business card details collected on site are used only to deliver them to the client who requested the visit.",
   "후 지체 없이 파기합니다. 관련 법령에 보존 의무가 있는 경우 해당 기간 동안 보관합니다.": " and delete it without delay 6 months after collection, or keep it for the period required by law.",
-  "통역·코디 지원": "Interpreters & coordinators"
+  "통역·코디 지원": "Interpreters & coordinators",
+  "전시회 구분": "Exhibition type"
  },
  "zh": {
   "엑스포메이트 | 전시회 대리참관 서비스 — 바쁜 대표님 대신, 전시장을 뜁니다": "ExpoMate | 展会代参观服务 — 替忙碌的老板跑展馆",
@@ -1039,7 +1040,8 @@
   "회사명, 담당자명, 연락처, 이메일, 전시회명, 패키지, 희망 업체 수, 요청사항. 전시회 현장에서 확보한 명함 정보(담당자명·소속·연락처)가 포함됩니다.": "公司名、负责人姓名、联系方式、邮箱、展会名称、套餐、希望企业数量、备注。包括在展会现场获取的名片信息（姓名、所属、联系方式）。",
   "견적 안내와 상담, 대리참관 수행, 결과물 전달. 현장에서 확보한 명함 정보는 신청하신 고객사에 전달하는 목적으로만 사용합니다.": "报价与咨询、执行代参观、交付成果。现场获取的名片信息仅用于交付给提出申请的客户公司。",
   "후 지체 없이 파기합니다. 관련 법령에 보존 의무가 있는 경우 해당 기간 동안 보관합니다.": "，自收集日起 6 个月后立即销毁；法律法规要求保存的，按规定期间保存。",
-  "통역·코디 지원": "翻译·协调支持"
+  "통역·코디 지원": "翻译·协调支持",
+  "전시회 구분": "展会类别"
  },
  "ja": {
   "엑스포메이트 | 전시회 대리참관 서비스 — 바쁜 대표님 대신, 전시장을 뜁니다": "ExpoMate | 展示会代理視察サービス — 忙しい代表に代わって会場を走ります",
@@ -1556,7 +1558,8 @@
   "회사명, 담당자명, 연락처, 이메일, 전시회명, 패키지, 희망 업체 수, 요청사항. 전시회 현장에서 확보한 명함 정보(담당자명·소속·연락처)가 포함됩니다.": "会社名、担当者名、連絡先、メール、展示会名、パッケージ、希望社数、ご要望。会場で取得した名刺情報（氏名・所属・連絡先）を含みます。",
   "견적 안내와 상담, 대리참관 수행, 결과물 전달. 현장에서 확보한 명함 정보는 신청하신 고객사에 전달하는 목적으로만 사용합니다.": "お見積りとご相談、代理視察の実施、成果物のお届け。会場で取得した名刺情報は、お申し込みいただいた顧客企業へのお渡しの目的にのみ使用します。",
   "후 지체 없이 파기합니다. 관련 법령에 보존 의무가 있는 경우 해당 기간 동안 보관합니다.": "、収集日から6か月後に遅滞なく破棄します。法令上保存義務がある場合は当該期間保管します。",
-  "통역·코디 지원": "通訳・コーディネーター"
+  "통역·코디 지원": "通訳・コーディネーター",
+  "전시회 구분": "展示会の区分"
  },
  "vi": {
   "엑스포메이트 | 전시회 대리참관 서비스 — 바쁜 대표님 대신, 전시장을 뜁니다": "ExpoMate | Dịch vụ tham quan triển lãm thay — Chúng tôi chạy khắp sàn thay lãnh đạo bận rộn",
@@ -2073,7 +2076,8 @@
   "회사명, 담당자명, 연락처, 이메일, 전시회명, 패키지, 희망 업체 수, 요청사항. 전시회 현장에서 확보한 명함 정보(담당자명·소속·연락처)가 포함됩니다.": "Tên công ty, người phụ trách, số điện thoại, email, tên triển lãm, gói dịch vụ, số gian hàng mong muốn và yêu cầu. Bao gồm thông tin danh thiếp thu thập tại hội chợ (họ tên, đơn vị, liên hệ).",
   "견적 안내와 상담, 대리참관 수행, 결과물 전달. 현장에서 확보한 명함 정보는 신청하신 고객사에 전달하는 목적으로만 사용합니다.": "Báo giá và tư vấn, thực hiện tham quan hộ, giao kết quả. Thông tin danh thiếp thu thập tại hội chợ chỉ dùng để giao cho doanh nghiệp đã đăng ký.",
   "후 지체 없이 파기합니다. 관련 법령에 보존 의무가 있는 경우 해당 기간 동안 보관합니다.": " và xóa ngay sau 6 tháng kể từ ngày thu thập; trường hợp pháp luật yêu cầu lưu trữ thì giữ trong thời hạn đó.",
-  "통역·코디 지원": "Phiên dịch & điều phối"
+  "통역·코디 지원": "Phiên dịch & điều phối",
+  "전시회 구분": "Loại triển lãm"
  }
 };
   var BLOCK = {
