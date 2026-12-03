@@ -152,7 +152,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
   height: 100%;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 22px;
 }
 
 /* 로고 — Expo(네이비) + Mate(오렌지) + 하단 태그라인 */
@@ -191,8 +191,8 @@ fieldset { border: 0; margin: 0; padding: 0; }
   margin-left: auto;
 }
 .main-nav a {
-  padding: 9px 12px;
-  font-size: .92rem;
+  padding: 9px 10px;
+  font-size: .9rem;
   font-weight: 600;
   color: #334155;
   border-radius: 8px;
@@ -1799,3 +1799,166 @@ input[type="range"]::-moz-range-thumb {
 
 /* current nav item */
 .main-nav a[aria-current="page"] { color: var(--brand); background: var(--brand-50); }
+
+/* =========================================================
+   Language switch (5개 언어)
+   ========================================================= */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.lang-globe {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.lang-select {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right center / 11px 11px no-repeat;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #334155;
+  padding: 3px 15px 3px 2px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.lang-select:hover { color: var(--brand); }
+.lang-select:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+/* 헤더가 좁아지는 구간에서 메뉴·언어 선택기가 줄바꿈되지 않도록 */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .header-inner { gap: 18px; }
+  .main-nav { gap: 0; }
+  .main-nav a { padding: 9px 9px; font-size: .86rem; }
+}
+@media (max-width: 960px) {
+  .header-inner { gap: 12px; }
+  .lang-switch { margin-left: auto; padding: 3px 6px; }
+  .lang-globe { display: none; }
+  .lang-select { font-size: .8rem; }
+}
+
+/* =========================================================
+   Recruit page — 코디·현지 통역 모집
+   ========================================================= */
+.recruit-hero .hero-facts strong { font-size: 1.02rem; }
+.track-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.track-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 32px 30px 28px;
+  box-shadow: var(--shadow-sm);
+}
+.track-card-global { border: 1.5px solid var(--brand); box-shadow: 0 18px 44px rgba(29, 78, 216, .10); }
+.track-card header { padding-bottom: 18px; border-bottom: 1px solid var(--line-soft); }
+.track-card h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.04em; margin-top: 4px; }
+.track-place { font-size: .86rem; color: var(--muted); margin-top: 6px; }
+.track-body { padding: 20px 0 24px; flex: 1; }
+.track-body h4 { font-size: .78rem; font-weight: 800; color: var(--brand); margin-bottom: 10px; }
+.track-body h4 + .track-list { margin-bottom: 16px; }
+.track-list { display: grid; gap: 8px; }
+.track-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: .9rem;
+  color: var(--slate);
+  line-height: 1.6;
+}
+.track-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-500);
+}
+.track-list-soft li { color: var(--muted); }
+.track-list-soft li::before { background: #cbd5e1; }
+.track-note { margin-top: 26px; text-align: center; font-size: .9rem; color: var(--slate); }
+.track-note strong { color: var(--ink); font-weight: 800; }
+
+.section-pay { background: var(--bg-alt); }
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.pay-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 22px;
+}
+.pay-card .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--brand-50);
+  color: var(--brand);
+  font-weight: 800;
+  font-size: .82rem;
+  margin-bottom: 14px;
+}
+.pay-card h3 { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+.pay-card p { font-size: .87rem; color: var(--slate); line-height: 1.7; }
+.pay-note { margin-top: 24px; text-align: center; font-size: .85rem; color: var(--muted); }
+
+@media (max-width: 1080px) {
+  .pay-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+  .track-grid { grid-template-columns: 1fr; }
+  .track-card { padding: 28px 24px 24px; }
+}
+@media (max-width: 560px) {
+  .pay-grid { grid-template-columns: 1fr; }
+  .track-card h3 { font-size: 1.25rem; }
+}
+
+/* 언어 선택기만 있는 간단한 헤더(접수 완료 페이지)는 오른쪽 정렬 */
+.header-inner > .lang-switch:last-child { margin-left: auto; }
+
+/* 모집 페이지: 390px에서 핵심 요약 3개를 한 줄로 */
+@media (max-width: 420px) {
+  .recruit-hero .hero-facts { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px; }
+  .recruit-hero .hero-facts li:last-child { grid-column: auto; }
+  .recruit-hero .hero-facts strong { font-size: 1rem; }
+  .recruit-hero .hero-facts span { font-size: .68rem; }
+}
+
+/* 일본어·중국어는 어절 유지(keep-all) 대신 글자 단위 줄바꿈 */
+html[lang="ja"] body,
+html[lang="zh-CN"] body,
+html[lang="zh"] body { word-break: normal; }
+
+/* 모바일 드로어 안의 신청 버튼은 흰 글자 유지 */
+.main-nav a.nav-cta-mobile { color: #fff; }
+.main-nav a.nav-cta-mobile:hover { color: #fff; background: #1a45c0; }

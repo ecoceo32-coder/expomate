@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=20261203e">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203f">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -164,9 +164,20 @@
       <a href="#reports">현장 리포트</a>
       <a href="#faq">FAQ</a>
       <a href="blog/">블로그</a>
+      <a href="recruit/">코디·통역 지원</a>
       <a class="btn btn-primary btn-sm nav-cta-mobile" href="#apply">대리참관 신청</a>
     </nav>
     <a class="btn btn-primary btn-sm header-cta" href="#apply">대리참관 신청</a>
+    <div class="lang-switch">
+      <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+      <select class="lang-select" id="lang-select" aria-label="언어 선택 / Language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </div>
     <button class="nav-toggle" id="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span><span></span>
     </button>
@@ -453,19 +464,19 @@
       <div class="cost-grid">
         <article class="cost-card">
           <span class="cost-label">직접 참관 · 중소기업</span>
-          <p class="cost-value">약 41<span>만원</span></p>
+          <p class="cost-value" data-i18n-block="home.cost1">약 41<span>만원</span></p>
           <div class="cost-bar"><span style="--w:63%"></span></div>
           <p class="cost-desc">인건비 + 교통·주차 + 식대<br>경총 2026 상반기 임금, 코엑스 주차요금 기준 추정</p>
         </article>
         <article class="cost-card">
           <span class="cost-label">직접 참관 · 대기업</span>
-          <p class="cost-value">약 65<span>만원</span></p>
+          <p class="cost-value" data-i18n-block="home.cost2">약 65<span>만원</span></p>
           <div class="cost-bar"><span style="--w:100%"></span></div>
           <p class="cost-desc">인건비 + 교통·주차 + 식대<br>직급·복리후생에 따라 더 늘어납니다</p>
         </article>
         <article class="cost-card highlight">
           <span class="cost-label">엑스포메이트 · 기본</span>
-          <p class="cost-value">30<span>만원</span></p>
+          <p class="cost-value" data-i18n-block="home.cost3">30<span>만원</span></p>
           <div class="cost-bar"><span style="--w:46%"></span></div>
           <p class="cost-desc">부스 방문 + 사진·명함 + 참가 업체 엑셀<br>직원의 하루는 그대로, 결과물은 남습니다</p>
         </article>
@@ -656,27 +667,27 @@
       <div class="faq-list">
         <details class="faq-item" open>
           <summary><span>전시회 대리참관이 정확히 무엇인가요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-answer"><p>대표님과 영업팀을 대신해 전시회 현장에 가서, 고객이 고른 희망 업체 부스를 방문하고 사진·명함·업체별 보고서·상담 결과를 전달하는 서비스입니다. 국내 전시회는 코엑스·킨텍스 등 <strong>1일 참관 기준</strong>으로 진행합니다.</p></div>
+          <div class="faq-answer" data-i18n-block="home.faq1"><p>대표님과 영업팀을 대신해 전시회 현장에 가서, 고객이 고른 희망 업체 부스를 방문하고 사진·명함·업체별 보고서·상담 결과를 전달하는 서비스입니다. 국내 전시회는 코엑스·킨텍스 등 <strong>1일 참관 기준</strong>으로 진행합니다.</p></div>
         </details>
         <details class="faq-item">
           <summary><span>직원을 직접 보내는 것과 무엇이 다른가요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-answer"><p>중소기업 직원 한 명이 하루 다녀오면 <strong>약 41만원</strong>(경총 2026 상반기 임금, 코엑스 주차요금 기준 추정)이 듭니다. 엑스포메이트 기본 패키지는 <strong>30만원(VAT 별도)</strong>이고, 직원의 하루 일손을 비우지 않아도 되며 부스별 사진과 정리된 보고서가 남습니다.</p></div>
+          <div class="faq-answer" data-i18n-block="home.faq2"><p>중소기업 직원 한 명이 하루 다녀오면 <strong>약 41만원</strong>(경총 2026 상반기 임금, 코엑스 주차요금 기준 추정)이 듭니다. 엑스포메이트 기본 패키지는 <strong>30만원(VAT 별도)</strong>이고, 직원의 하루 일손을 비우지 않아도 되며 부스별 사진과 정리된 보고서가 남습니다.</p></div>
         </details>
         <details class="faq-item">
           <summary><span>희망 업체는 몇 곳까지 신청할 수 있나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-answer"><p>패키지당 <strong>10곳까지 기본 포함</strong>이며, 초과분은 <strong>5곳당 10만원</strong>이 추가됩니다. 프리미엄 상담은 하루 15곳 안팎이 한계이므로 신청 후 상담에서 최종 확정합니다.</p></div>
+          <div class="faq-answer" data-i18n-block="home.faq3"><p>패키지당 <strong>10곳까지 기본 포함</strong>이며, 초과분은 <strong>5곳당 10만원</strong>이 추가됩니다. 프리미엄 상담은 하루 15곳 안팎이 한계이므로 신청 후 상담에서 최종 확정합니다.</p></div>
         </details>
         <details class="faq-item">
           <summary><span>명함은 몇 장 받아오나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-answer"><p>명함 수는 <strong>목표치로만 안내하고 보장하지 않습니다.</strong> 부스 담당자가 자리를 비운 경우 대체 담당자나 안내 자료로 최대한 확보합니다. 확보한 명함 정보는 신청 고객사에 전달하는 목적으로만 쓰고 <strong>6개월 뒤 파기</strong>합니다.</p></div>
+          <div class="faq-answer" data-i18n-block="home.faq4"><p>명함 수는 <strong>목표치로만 안내하고 보장하지 않습니다.</strong> 부스 담당자가 자리를 비운 경우 대체 담당자나 안내 자료로 최대한 확보합니다. 확보한 명함 정보는 신청 고객사에 전달하는 목적으로만 쓰고 <strong>6개월 뒤 파기</strong>합니다.</p></div>
         </details>
         <details class="faq-item">
           <summary><span>CES 같은 해외 전시회도 대리참관이 가능한가요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-answer"><p>가능합니다. 해외 전시회는 국내 패키지 기준에 <strong>항공·숙박·입장료 실비</strong>를 더해 별도 견적을 냅니다. 통역 협력사 <strong>글로벌번역</strong>의 네트워크로 외국 부스 상담과 통역도 함께 진행할 수 있습니다.</p></div>
+          <div class="faq-answer" data-i18n-block="home.faq5"><p>가능합니다. 해외 전시회는 국내 패키지 기준에 <strong>항공·숙박·입장료 실비</strong>를 더해 별도 견적을 냅니다. 통역 협력사 <strong>글로벌번역</strong>의 네트워크로 외국 부스 상담과 통역도 함께 진행할 수 있습니다.</p></div>
         </details>
         <details class="faq-item">
           <summary><span>보고서는 언제, 어떤 형식으로 받나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-answer"><p>전시회 당일 부스 사진과 현장 분위기를 카카오톡이나 이메일로 먼저 보내드리고, 기본 패키지는 참가 업체 리스트 엑셀을, 골드는 업체별 일반 보고서를 <strong>전시회 종료 후 2영업일 이내</strong>에 전달합니다. 프리미엄은 실제 상담 결과 보고서까지 포함합니다.</p></div>
+          <div class="faq-answer" data-i18n-block="home.faq6"><p>전시회 당일 부스 사진과 현장 분위기를 카카오톡이나 이메일로 먼저 보내드리고, 기본 패키지는 참가 업체 리스트 엑셀을, 골드는 업체별 일반 보고서를 <strong>전시회 종료 후 2영업일 이내</strong>에 전달합니다. 프리미엄은 실제 상담 결과 보고서까지 포함합니다.</p></div>
         </details>
       </div>
     </div>
@@ -817,6 +828,7 @@
       <a href="#reports">현장 리포트</a>
       <a href="#faq">FAQ</a>
       <a href="blog/">블로그</a>
+      <a href="recruit/">코디·통역 지원</a>
       <a href="https://pf.kakao.com/_xdlvvX" target="_blank" rel="noopener">카카오톡 상담</a>
     </div>
   </div>
@@ -937,7 +949,7 @@
       <h3 id="privacy-title">개인정보 수집·이용 동의</h3>
       <button type="button" class="modal-close" data-close aria-label="닫기">×</button>
     </div>
-    <div class="modal-content">
+    <div class="modal-content" data-i18n-block="home.privacy">
       <h4>수집 항목</h4>
       <p>회사명, 담당자명, 연락처, 이메일, 전시회명, 패키지, 희망 업체 수, 요청사항. 전시회 현장에서 확보한 명함 정보(담당자명·소속·연락처)가 포함됩니다.</p>
       <h4>이용 목적</h4>
@@ -960,7 +972,7 @@
       <h3 id="refund-title">환불 규정</h3>
       <button type="button" class="modal-close" data-close aria-label="닫기">×</button>
     </div>
-    <div class="modal-content">
+    <div class="modal-content" data-i18n-block="home.refund">
       <ul class="refund-list">
         <li><strong>전시회 7일 전까지</strong> 취소하면 전액 환불합니다.</li>
         <li><strong>7일 이내</strong> 취소는 현장 인력 배정과 사전 준비 비용을 공제하고 환불합니다.</li>
@@ -974,6 +986,7 @@
   </div>
 </div>
 
-<script src="assets/js/main.js?v=20261203e" defer></script>
+<script src="assets/js/i18n.js?v=20261203f" defer></script>
+<script src="assets/js/main.js?v=20261203f" defer></script>
 </body>
 </html>

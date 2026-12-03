@@ -3,6 +3,13 @@
   "use strict";
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  function t(text) {
+    return (window.ExpoMateI18n && window.ExpoMateI18n.t) ? window.ExpoMateI18n.t(text) : text;
+  }
+  function unit() {
+    var u = t("원");
+    return u === "KRW" ? " " + u : u;
+  }
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
   /* ---------------- Header ---------------- */
@@ -21,13 +28,13 @@
     if (!nav || !navToggle) return;
     nav.classList.remove("is-open");
     navToggle.setAttribute("aria-expanded", "false");
-    navToggle.setAttribute("aria-label", "메뉴 열기");
+    navToggle.setAttribute("aria-label", t("메뉴 열기"));
   }
   if (navToggle && nav) {
     navToggle.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      navToggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+      navToggle.setAttribute("aria-label", open ? t("메뉴 닫기") : t("메뉴 열기"));
     });
     $$("a", nav).forEach(function (a) { a.addEventListener("click", closeNav); });
     window.addEventListener("resize", function () {
@@ -105,13 +112,13 @@
 
     var p = PKG[calc.pkg];
     if (!p.price) {
-      resultLabel.innerHTML = '예상 금액 <span>별도 견적</span>';
-      resultAmount.innerHTML = "별도 견적";
+      resultLabel.innerHTML = t("예상 금액") + ' <span>' + t("별도 견적") + '</span>';
+      resultAmount.innerHTML = t("별도 견적");
       resultAmount.classList.add("is-quote");
-      if (vatLine) vatLine.textContent = "항공·숙박·입장료 실비 별도";
-      resultBreakdown.textContent = "국내 패키지 기준 + 항공·숙박·입장료 실비";
-      resultNote.textContent = "글로벌번역 통역 네트워크로 외국 부스 상담도 가능합니다. 일정과 도시를 알려 주시면 견적을 냅니다.";
-      calcCta.textContent = "해외 견적 문의하기";
+      if (vatLine) vatLine.textContent = t("항공·숙박·입장료 실비 별도");
+      resultBreakdown.textContent = t("국내 패키지 기준 + 항공·숙박·입장료 실비");
+      resultNote.textContent = t("위 패키지 기준에 항공·숙박·입장료 실비를 더해 별도 견적을 냅니다. 글로벌번역 통역 네트워크로 외국 부스 상담도 가능합니다.");
+      calcCta.textContent = t("해외 견적 문의하기");
       return;
     }
 
@@ -120,26 +127,28 @@
     var total = p.price + extra.amount;
     var vat = Math.round(total * 1.1);
 
-    resultLabel.innerHTML = '예상 금액 <span>VAT 별도</span>';
-    resultAmount.innerHTML = fmt(total) + "<span>원</span>";
-    if (vatLine) vatLine.innerHTML = 'VAT 포함 <strong id="result-vat">' + fmt(vat) + "원</strong>";
+    resultLabel.innerHTML = t("예상 금액") + ' <span>' + t("VAT 별도") + '</span>';
+    resultAmount.innerHTML = fmt(total) + "<span>" + unit() + "</span>";
+    if (vatLine) vatLine.innerHTML = t("VAT 포함") + ' <strong id="result-vat">' + fmt(vat) + unit() + "</strong>";
 
-    var breakdown = p.label + " " + fmt(p.price) + "원";
+    var breakdown = t(p.label) + " " + fmt(p.price) + unit();
     if (extra.amount > 0) {
-      breakdown += " + 초과 " + (calc.count - 10) + "곳 " + fmt(extra.amount) + "원 (5곳당 10만원)";
+      breakdown += " + " + t("초과 {n}곳 {amount}원 (5곳당 10만원)")
+        .replace("{n}", calc.count - 10)
+        .replace("{amount}", fmt(extra.amount));
     } else {
-      breakdown += " · 희망 업체 " + calc.count + "곳 포함";
+      breakdown += t(" · 희망 업체 {n}곳 포함").replace("{n}", calc.count);
     }
     resultBreakdown.textContent = breakdown;
 
     if (calc.pkg === "프리미엄") {
-      resultNote.textContent = "프리미엄 상담은 하루 15곳 안팎이 한계이므로 상담에서 최종 확정합니다.";
+      resultNote.textContent = t("프리미엄 상담은 하루 15곳 안팎이 한계이므로 상담에서 최종 확정합니다.");
     } else if (calc.count > 10) {
-      resultNote.textContent = "초과분은 5곳 단위로 계산됩니다. 실제 방문 가능 수는 상담에서 확인합니다.";
+      resultNote.textContent = t("초과분은 5곳 단위로 계산됩니다. 실제 방문 가능 수는 상담에서 확인합니다.");
     } else {
-      resultNote.textContent = "10곳까지 기본 포함. VAT 별도 금액이며, 결제는 조건 확정 후 진행됩니다.";
+      resultNote.textContent = t("10곳까지 기본 포함. VAT 별도 금액이며, 결제는 조건 확정 후 진행됩니다.");
     }
-    calcCta.textContent = "이 조건으로 신청하기";
+    calcCta.textContent = t("이 조건으로 신청하기");
   }
 
   function setCount(n) {
@@ -377,7 +386,7 @@
     if (!phoneInput) return true;
     var digits = phoneInput.value.replace(/[^0-9]/g, "");
     if (phoneInput.value.trim() && digits.length < 8) {
-      phoneInput.setCustomValidity("연락처를 확인해 주세요. 숫자 8자리 이상이어야 합니다.");
+      phoneInput.setCustomValidity(t("연락처를 확인해 주세요. 숫자 8자리 이상이어야 합니다."));
       return false;
     }
     phoneInput.setCustomValidity("");
@@ -390,14 +399,22 @@
   }
 
   if (form && submitBtn) {
+    var defaults = {
+      note: "접수 후 1영업일 이내에 연락드립니다. 신청만으로 결제되지 않습니다.",
+      sending: "신청서를 보내는 중입니다. 창을 닫지 말아 주세요.",
+      slow: "전송이 평소보다 오래 걸리고 있습니다. 잠시만 더 기다려 주세요.",
+      verySlow: "전송이 지연되고 있습니다. 이 화면이 그대로이면 아래 카카오톡 상담이나 이메일로도 보내 주세요.",
+      native: "다른 경로로 보내는 중입니다. 페이지가 바뀔 때까지 기다려 주세요.",
+      error: "전송이 확인되지 않았습니다. 다시 한 번 눌러 주세요. 계속 안 되면 아래 카카오톡 상담이나 이메일로 보내 주세요."
+    };
     var FS_AJAX = "https://formsubmit.co/ajax/ecoceo32@gmail.com";
     var SEND_TIMEOUT = 150000;
-    var NOTE_DEFAULT = "접수 후 1영업일 이내에 연락드립니다. 신청만으로 결제되지 않습니다.";
-    var NOTE_SENDING = "신청서를 보내는 중입니다. 창을 닫지 말아 주세요.";
-    var NOTE_SLOW = "전송이 평소보다 오래 걸리고 있습니다. 잠시만 더 기다려 주세요.";
-    var NOTE_VERY_SLOW = "전송이 지연되고 있습니다. 이 화면이 그대로이면 아래 카카오톡 상담이나 이메일로도 보내 주세요.";
-    var NOTE_NATIVE = "다른 경로로 보내는 중입니다. 페이지가 바뀔 때까지 기다려 주세요.";
-    var NOTE_ERROR = "전송이 확인되지 않았습니다. 다시 한 번 눌러 주세요. 계속 안 되면 아래 카카오톡 상담이나 이메일로 보내 주세요.";
+    var NOTE_DEFAULT = t(defaults.note);
+    var NOTE_SENDING = t(defaults.sending);
+    var NOTE_SLOW = t(defaults.slow);
+    var NOTE_VERY_SLOW = t(defaults.verySlow);
+    var NOTE_NATIVE = t(defaults.native);
+    var NOTE_ERROR = t(defaults.error);
     var SUBMIT_LABEL = submitBtn.textContent;
     var formFallback = $("#form-fallback");
     var fallbackMail = $("#fallback-mail");
@@ -417,7 +434,7 @@
 
     function setSending(on) {
       submitBtn.disabled = !!on;
-      submitBtn.textContent = on ? "전송 중…" : SUBMIT_LABEL;
+      submitBtn.textContent = on ? t("전송 중…") : SUBMIT_LABEL;
       if (on) submitBtn.setAttribute("aria-busy", "true");
       else submitBtn.removeAttribute("aria-busy");
     }
@@ -523,7 +540,7 @@
       if (!form.checkValidity()) {
         e.preventDefault();
         form.reportValidity();
-        showNote("필수 항목을 확인해 주세요.", true);
+        showNote(t("필수 항목을 확인해 주세요."), true);
         return;
       }
       if (replyTo && emailInput) replyTo.value = emailInput.value.trim();
@@ -555,6 +572,15 @@
 
     window.addEventListener("pageshow", function (e) {
       if (e.persisted) resetFormState();
+    });
+  }
+
+  /* ---------------- Language change ---------------- */
+  if (window.ExpoMateI18n && window.ExpoMateI18n.onChange) {
+    window.ExpoMateI18n.onChange(function () {
+      renderCalc();
+      var sb = $("#submit-btn");
+      if (sb && !sb.disabled) sb.textContent = t("대리참관 신청하기");
     });
   }
 
