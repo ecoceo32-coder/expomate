@@ -38,7 +38,7 @@
     });
     $$("a", nav).forEach(function (a) { a.addEventListener("click", closeNav); });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 960) closeNav();
+      if (window.innerWidth > 1180) closeNav();
     });
   }
 
@@ -375,6 +375,24 @@
   if (source && sourceField) {
     var label = { ceotoday: "CEO투데이", aitoday: "AI투데이", blockchaintoday: "블록체인투데이" }[source.toLowerCase()] || source;
     sourceField.value = label;
+  }
+
+  /* ---------------- 전시회 정보 카드 → 신청서 자동 입력 (?expo=) ---------------- */
+  var expoParam = params.get("expo");
+  if (expoParam) {
+    var fExpoParam = $("#f-expo");
+    if (fExpoParam) {
+      fExpoParam.value = expoParam;
+      flash(fExpoParam);
+    }
+    if (params.get("type") === "overseas") setFormPackage("해외");
+    if (sourceField && !source) sourceField.value = "전시회 정보";
+    var applyFromExpo = $("#apply");
+    if (applyFromExpo && !window.location.hash) {
+      setTimeout(function () {
+        applyFromExpo.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }, 150);
+    }
   }
 
   /* ---------------- Form ---------------- */

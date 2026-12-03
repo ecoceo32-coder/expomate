@@ -88,3 +88,24 @@ python3 shots.py     # 데스크톱 1280 / 모바일 390 스크린샷
 
 - `verify.py`는 Chromium 실행을 위해 `LD_LIBRARY_PATH=/workspace/.cache/cd/root/usr/lib/x86_64-linux-gnu`를 사용합니다.
 - 결과: `verify_report.json`, 스크린샷: `downloads/expomate_desktop.png`, `downloads/expomate_mobile.png`.
+
+## 전시회 정보 페이지 (`/exhibitions/`)
+
+국내·해외 전시회 일정을 데이터로 불러와 카드로 보여 주고, 카드에서 바로 대리참관 신청(메인 `#apply` 폼에 전시회명 자동 입력)으로 이어지는 페이지입니다.
+
+| 구성 | 파일 |
+|---|---|
+| 화면 | `exhibitions/index.html`, `assets/css/exhibitions.css`, `assets/js/exhibitions.js` |
+| 데이터 | `data/exhibitions.json` (국내 `domestic`, 해외 `overseas`, `updated_at`, `sources`) |
+| 수집 | `_tools/fetch_exhibitions.py` |
+| 자동 갱신 | `.github/workflows/update-exhibitions.yml` (매주 월요일 03:00 KST, 수동 실행 가능) |
+
+- 국내: 한국전시산업진흥회(AKEI) 국내전시일정(`bo_table=schedule`, 월별 목록을 페이지 끝까지 파싱).
+- 해외: KOTRA 글로벌 전시 플랫폼(GEP) `selectOvrssExbiInfoList.do` POST 연동. GEP 목록 응답은 100건당 9MB(썸네일 base64)라 **참가업체 1,000개 초과(prtpcoCnt=4)** 대형 전시회만 받습니다 — 연 300건 안팎.
+- 수동 실행:
+
+```bash
+python3 _tools/fetch_exhibitions.py            # 오늘부터 12개월
+python3 _tools/fetch_exhibitions.py --quick    # 연결 점검(국내 1개월·해외 1페이지)
+python3 _tools/fetch_exhibitions.py --only overseas
+```

@@ -1608,7 +1608,8 @@ input[type="range"]::-moz-range-thumb {
   .calc-head { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 
-@media (max-width: 960px) {
+/* 헤더가 좁아지는 구간(1180px 이하)은 햄버거 메뉴 — 5개 언어에서 메뉴가 넘치지 않도록 */
+@media (max-width: 1180px) {
   .main-nav {
     position: fixed;
     top: var(--header-h);
@@ -1623,13 +1624,34 @@ input[type="range"]::-moz-range-thumb {
     padding: 12px 20px 20px;
     margin-left: 0;
     display: none;
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
   }
   .main-nav.is-open { display: flex; }
   .main-nav a { padding: 13px 10px; font-size: 1rem; }
   .main-nav .nav-cta-mobile { display: inline-flex; margin-top: 8px; justify-content: center; }
-  .nav-toggle { display: flex; margin-left: auto; }
-  .header-cta { display: none; }
+  .nav-toggle { display: flex; }
+  .header-cta { display: inline-flex; margin-left: auto; }
   .brand { --logo-fs: 30px; }
+  .header-inner { gap: 12px; }
+  .lang-switch { padding: 3px 6px; }
+  .lang-globe { display: none; }
+  .lang-select { font-size: .8rem; }
+}
+
+@media (max-width: 960px) {
+  .header-cta { display: none; }
+  .lang-switch { margin-left: auto; }
+}
+
+/* 넓은 화면이라도 5개 언어 메뉴가 헤더 밖으로 밀리지 않도록 */
+@media (min-width: 1181px) {
+  .header-inner { gap: 14px; }
+  .main-nav a { padding: 9px 8px; font-size: .86rem; }
+}
+
+@media (max-width: 960px) {
+  .main-nav a { padding: 13px 10px; font-size: 1rem; }
 
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .hero-copy { max-width: 640px; }
@@ -1839,12 +1861,6 @@ input[type="range"]::-moz-range-thumb {
 .lang-select:hover { color: var(--brand); }
 .lang-select:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 
-/* 헤더가 좁아지는 구간에서 메뉴·언어 선택기가 줄바꿈되지 않도록 */
-@media (min-width: 961px) and (max-width: 1180px) {
-  .header-inner { gap: 18px; }
-  .main-nav { gap: 0; }
-  .main-nav a { padding: 9px 9px; font-size: .86rem; }
-}
 @media (max-width: 960px) {
   .header-inner { gap: 12px; }
   .lang-switch { margin-left: auto; padding: 3px 6px; }
