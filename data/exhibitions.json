@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-03T12:33:28+09:00",
+ "updated_at": "2026-12-03T12:35:34+09:00",
  "period": {
   "from": "2026-12-03",
   "to": "2027-12-01"
  },
  "counts": {
-  "domestic": 248,
-  "overseas": 303,
-  "total": 551
+  "domestic": 243,
+  "overseas": 302,
+  "total": 545
  },
  "sources": [
   {
@@ -100,21 +100,6 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105000"
-  },
-  {
-   "id": "AKEI-104508",
-   "name": "제11회 대한민국 소프트웨어 대전",
-   "name_en": "AI x Softwave 2026",
-   "name_short": "AI x Softwave 2026",
-   "start": "2026-12-02",
-   "end": "2026-12-04",
-   "venue": "코엑스",
-   "host": "소프트웨이브 조직위원회",
-   "field": "전기/전자/정보통신/방송",
-   "homepage": "",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104508"
   },
   {
    "id": "AKEI-104509",
@@ -477,21 +462,6 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105225"
   },
   {
-   "id": "AKEI-104986",
-   "name": "컴업 2026",
-   "name_en": "COMEUP 2026",
-   "name_short": "COMEUP 2026",
-   "start": "2026-12-09",
-   "end": "2026-12-11",
-   "venue": "코엑스(COEX)",
-   "host": "중소벤처기업부",
-   "field": "전기/전자/정보통신/방송",
-   "homepage": "http://www.comeup.org/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104986"
-  },
-  {
    "id": "AKEI-104333",
    "name": "1인가구 페스타 2026",
    "name_en": "2026 SOLO Living Festa",
@@ -627,6 +597,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104180"
   },
   {
+   "id": "AKEI-104294",
+   "name": "2026 부산핸드메이드페어 윈터",
+   "name_en": "2026 Busan Handmade Fair WINTER",
+   "name_short": "부핸페",
+   "start": "2026-12-11",
+   "end": "2026-12-13",
+   "venue": "벡스코(BEXCO)",
+   "host": "(주)마루컨벤션",
+   "field": "문화/예술",
+   "homepage": "http://handmadefair.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104294"
+  },
+  {
    "id": "AKEI-104085",
    "name": "2026 수원 일러스트코리아 (하)",
    "name_en": "2026 Suwon Illustration Korea season2",
@@ -655,21 +640,6 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104084"
-  },
-  {
-   "id": "AKEI-104082",
-   "name": "2026 크리스마스 서울펫쇼",
-   "name_en": "Christmas Seoul Pet Show 2026",
-   "name_short": "서울펫쇼",
-   "start": "2026-12-11",
-   "end": "2026-12-13",
-   "venue": "세텍 (SETEC)",
-   "host": "(주)미래전람",
-   "field": "레저/관광/스포츠",
-   "homepage": "https://www.pet-show.co.kr",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104082"
   },
   {
    "id": "AKEI-105101",
@@ -1302,36 +1272,6 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104997"
   },
   {
-   "id": "AKEI-105009",
-   "name": "2027 대한민국 조경*정원 박람회",
-   "name_en": "KOREA LANDSCAPE*GARDEN EXPO 2027",
-   "name_short": "KOREA LANDSCAPE*GARDEN EXPO 2027",
-   "start": "2027-01-21",
-   "end": "2027-01-24",
-   "venue": "코엑스(COEX)",
-   "host": "동아전람",
-   "field": "건설/건축/인테리어",
-   "homepage": "http://www.dong-afairs.co.kr",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105009"
-  },
-  {
-   "id": "AKEI-105010",
-   "name": "2027 대한민국 조경*정원 박람회",
-   "name_en": "KOREA LANDSCAPE*GARDEN EXPO 2027",
-   "name_short": "KOREA LANDSCAPE*GARDEN EXPO 2027",
-   "start": "2027-01-21",
-   "end": "2027-01-24",
-   "venue": "코엑스(COEX)",
-   "host": "동아전람",
-   "field": "건설/건축/인테리어",
-   "homepage": "http://www.dong-afairs.co.kr",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105010"
-  },
-  {
    "id": "AKEI-105017",
    "name": "2027 서울 세이프티쇼",
    "name_en": "Safety Show 2027",
@@ -1390,6 +1330,36 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105006"
+  },
+  {
+   "id": "AKEI-105018",
+   "name": "제11회 서울 건강산업 박람회",
+   "name_en": "The 11th Seoul Health Industry EXPO",
+   "name_short": "The 11th Seoul Health Industry EXPO",
+   "start": "2027-01-21",
+   "end": "2027-01-24",
+   "venue": "코엑스(COEX)",
+   "host": "동아전람",
+   "field": "보건/의료/광학/정밀",
+   "homepage": "http://www.dong-afairs.co.kr",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105018"
+  },
+  {
+   "id": "AKEI-105039",
+   "name": "카페디저트페어",
+   "name_en": "CafeDessertFair",
+   "name_short": "CafeDessertFair",
+   "start": "2027-01-21",
+   "end": "2027-01-24",
+   "venue": "킨텍스(KINTEX)",
+   "host": "유아림",
+   "field": "농수축산/식음료",
+   "homepage": "http://www.cafedessertfair.com/main",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105039"
   },
   {
    "id": "AKEI-105001",
@@ -1767,21 +1737,6 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104605"
   },
   {
-   "id": "AKEI-104854",
-   "name": "제29회 국제 플라스틱·고무산업전시회 (KOPLAS)",
-   "name_en": "29th Korea International Plastics & Rubber Show",
-   "name_short": "KOPLAS",
-   "start": "2027-03-02",
-   "end": "2027-03-05",
-   "venue": "킨텍스(KINTEX)",
-   "host": "㈜한국이앤엑스 · 한국합성수지가공기계공업협동조합",
-   "field": "금속/기계/장비",
-   "homepage": "http://koplas.com",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104854"
-  },
-  {
    "id": "AKEI-104752",
    "name": "AW 2027",
    "name_en": "AW 2027",
@@ -2125,21 +2080,6 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105272"
-  },
-  {
-   "id": "AKEI-105273",
-   "name": "2027 코리아 엑스포 도쿄",
-   "name_en": "Korea Expo Tokyo 2027",
-   "name_short": "Korea Expo Tokyo 2027",
-   "start": "2027-04-02",
-   "end": "2027-04-04",
-   "venue": "Pacifico Yokohama, Hall D, Yokohama",
-   "host": "코리아 엑스포 조직위원회",
-   "field": "문화/예술",
-   "homepage": "http://www.k-expo.org",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105273"
   },
   {
    "id": "AKEI-104869",
@@ -3025,21 +2965,6 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105288"
-  },
-  {
-   "id": "AKEI-105126",
-   "name": "2027 뉴에너지 페어 오송",
-   "name_en": "New Energy Fair OSONG 2027",
-   "name_short": "NEO 2027",
-   "start": "2027-06-23",
-   "end": "2027-06-25",
-   "venue": "청주오스코(",
-   "host": "충청북도, 청주시",
-   "field": "에너지/환경",
-   "homepage": "http://neofair.co.kr/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105126"
   },
   {
    "id": "AKEI-105127",
@@ -7839,28 +7764,6 @@
    "source": "KOTRA GEP",
    "source_name": "KOTRA 글로벌 전시 플랫폼 GEP",
    "source_url": "https://www.gep.or.kr/gept/ovrss/exbi/exbiInfo/exbiDetailMain.do?ovrssExbiCd=OVS000031644"
-  },
-  {
-   "id": "GEP-OVS000029104",
-   "name": "2027 중국 상하이 석유 화학 기술, 설비 전시회",
-   "name_en": "",
-   "name_short": "",
-   "start": "2027-06-03",
-   "end": "2027-06-05",
-   "venue": "중국 · 상하이",
-   "country": "중국",
-   "city": "상하이",
-   "host": "Beijing Zhenwei Exhibition Co.,Ltd",
-   "field": "",
-   "item": "",
-   "desc": "중국 최대 규모의 석유·화학 장비 및 기술 전문 전시회 석유화학 플랜트, 공정기술, 안전·방폭 설비 등 업스트림부터 다운스트림까지 산업 전반을 포괄 중국 및 글로벌 주요 에너지·화학기업, 엔지니어링 EPC, 기자재 제조사, 바이어들이 대거 참가하여 기술교류 및 비즈니스 상담 활발",
-   "exhibitors": 1005,
-   "visitors": 105245,
-   "ufi": false,
-   "homepage": "",
-   "source": "KOTRA GEP",
-   "source_name": "KOTRA 글로벌 전시 플랫폼 GEP",
-   "source_url": "https://www.gep.or.kr/gept/ovrss/exbi/exbiInfo/exbiDetailMain.do?ovrssExbiCd=OVS000029104"
   },
   {
    "id": "GEP-OVS000033424",

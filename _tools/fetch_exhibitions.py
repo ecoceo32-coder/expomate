@@ -100,6 +100,20 @@ def norm_date(s):
         return ""
 
 
+def dedupe(items):
+    """같은 전시회가 AKEI/GEP에 두 번 올라온 경우(전시장 표기만 다름) 하나로 합친다."""
+    best = {}
+    def score(e):
+        return (bool(e.get("homepage")), len(e.get("venue") or ""), bool(e.get("host")), len(e.get("name_en") or ""))
+
+    for e in items:
+        key = (e.get("name", "").strip(), e.get("start"), e.get("end"))
+        cur = best.get(key)
+        if cur is None or score(e) > score(cur):
+            best[key] = e
+    return list(best.values())
+
+
 # ---------------------------------------------------------------- AKEI (국내)
 
 AKEI_SPLIT = '<li class="content_sc_li" id="content_sc_'
@@ -189,7 +203,7 @@ def collect_domestic(today, months):
         if e["end"] < today.isoformat():      # 이미 끝난 전시회 제외
             continue
         seen[e["id"]] = e
-    items = sorted(seen.values(), key=lambda x: (x["start"], x["name"]))
+    items = sorted(dedupe(seen.values()), key=lambda x: (x["start"], x["name"]))
     return items
 
 
@@ -292,7 +306,7 @@ def collect_overseas(today, months, quick=False):
         if e["end"] < today.isoformat():
             continue
         seen[e["id"]] = e
-    return sorted(seen.values(), key=lambda x: (x["start"], x["name"]))
+    return sorted(dedupe(seen.values()), key=lambda x: (x["start"], x["name"]))
 
 
 # ---------------------------------------------------------------- main
