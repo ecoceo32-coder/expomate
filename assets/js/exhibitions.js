@@ -100,7 +100,18 @@
     if (state.q) {
       var hay = [item.name, item.name_en, item.name_short, item.venue, item.host, item.field, item.country, item.city]
         .join(" ").toLowerCase();
-      if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+      var q = state.q.toLowerCase();
+      if (/^[a-z0-9 &+./-]+$/.test(q)) {
+        // 영문·숫자 검색어는 단어 경계에서 시작하는 곳만 찾는다 (예: CES ≠ proCESsing)
+        var idx = hay.indexOf(q), hit = false;
+        while (idx !== -1) {
+          if (idx === 0 || !/[a-z0-9]/.test(hay.charAt(idx - 1))) { hit = true; break; }
+          idx = hay.indexOf(q, idx + 1);
+        }
+        if (!hit) return false;
+      } else if (hay.indexOf(q) === -1) {
+        return false;
+      }
     }
     return true;
   }

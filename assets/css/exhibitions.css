@@ -281,6 +281,7 @@
 
 .ex-more-wrap { display: flex; justify-content: center; margin-top: 28px; }
 .ex-more-wrap .btn { min-width: 220px; }
+.ex-more-wrap .btn[hidden] { display: none; }
 
 /* ---------- 안내 ---------- */
 .ex-note {
