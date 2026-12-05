@@ -9,13 +9,24 @@
     <managingEditor>02-3445-0599</managingEditor>
     <webMaster>02-3445-0599</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Fri, 04 Dec 2026 06:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 23:20:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
       <title>엑스포메이트 블로그</title>
       <link>https://expomate.co.kr/blog/</link>
     </image>
+
+
+    <item>
+      <title>전시회·박람회 부스조사 우선순위 — 30곳을 상위 후보로 줄이는 기준</title>
+      <link>https://expomate.co.kr/blog/booth-visit-priority/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/booth-visit-priority/</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
+      <category>부스조사</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>박람회·엑스포 부스조사에서 30곳 목록을 상위 후보로 줄이는 다섯 기준과 점수표, 대리참관으로 맡길 때 넘길 목록을 정리했습니다.</description>
+    </item>
 
     <item>
       <title>전시회 대리참관 완전 가이드 — 신청 전에 알아야 할 7가지</title>

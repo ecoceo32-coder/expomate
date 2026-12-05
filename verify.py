@@ -104,24 +104,31 @@ with sync_playwright() as p:
         })""")
 
     s = calc_state()
-    check("calc default basic 10", "300,000" in s["amount"] and "330,000" in s["vat"], s)
-    check("calc breakdown default", "10곳 포함" in s["breakdown"], s["breakdown"])
+    check("calc default basic", "300,000" in s["amount"] and "330,000" in s["vat"], s)
+    check("calc breakdown default", "1일 기준" in s["breakdown"] and "10곳" not in s["breakdown"], s["breakdown"])
+
+    page.select_option("#calc-expo", "소프트웨어브 2026")
+    page.wait_for_timeout(200)
+    s = calc_state()
+    check("calc exhibition breakdown", "소프트웨어브 2026" in s["breakdown"] and "300,000" in s["amount"], s)
 
     page.click('.seg-btn[data-package="골드"]')
-    page.fill("#expo-count", "18")
-    page.dispatch_event("#expo-count", "input")
     page.wait_for_timeout(200)
     s = calc_state()
-    check("calc gold 18 = 700,000 / 770,000", "700,000" in s["amount"] and "770,000" in s["vat"], s)
-    check("calc extra breakdown", "초과 8곳" in s["breakdown"] and "200,000" in s["breakdown"], s["breakdown"])
+    check("calc gold = 500,000 / 550,000", "500,000" in s["amount"] and "550,000" in s["vat"], s)
+    check("calc no extra charge", "초과" not in s["breakdown"] and "5곳" not in s["breakdown"], s["breakdown"])
 
     page.click('.seg-btn[data-package="프리미엄"]')
-    page.fill("#expo-count", "30")
-    page.dispatch_event("#expo-count", "input")
     page.wait_for_timeout(200)
     s = calc_state()
-    # 1,000,000 + ceil(20/5)*100,000 = 1,400,000
-    check("calc premium 30 = 1,400,000", "1,400,000" in s["amount"], s)
+    check("calc premium = 1,000,000", "1,000,000" in s["amount"], s)
+
+    page.select_option("#calc-expo", "CES 2027")
+    page.wait_for_timeout(200)
+    s = calc_state()
+    check("calc overseas exhibition quote", "별도 견적" in s["amount"] and "해외 견적" in s["cta"], s)
+    page.select_option("#calc-expo", "국내 전시회")
+    page.wait_for_timeout(200)
 
     page.click('.seg-btn[data-package="해외"]')
     page.wait_for_timeout(200)
@@ -130,8 +137,7 @@ with sync_playwright() as p:
 
     # reset to basic
     page.click('.seg-btn[data-package="기본"]')
-    page.fill("#expo-count", "10")
-    page.dispatch_event("#expo-count", "input")
+    page.select_option("#calc-expo", "국내 전시회")
 
     # ---------- filters ----------
     page.click('.chip[data-filter="it"]')
@@ -202,8 +208,8 @@ with sync_playwright() as p:
     bp.goto("http://127.0.0.1:8781/blog/", wait_until="load", timeout=45000)
     bp.wait_for_timeout(700)
     cards = bp.evaluate("document.querySelectorAll('.post-grid .post-card').length")
-    check("blog lists 3 posts", cards == 3, cards)
-    bp.click(".post-grid .post-card h2 a")
+    check("blog lists 4 posts", cards == 4, cards)
+    bp.click('.post-card h2 a[href="exhibition-proxy-guide/"]')
     bp.wait_for_load_state("load")
     bp.wait_for_timeout(500)
     st = bp.evaluate("""() => ({url: location.pathname, h1: document.querySelector('h1') ? document.querySelector('h1').innerText.replace(/\s+/g,' ') : '', cta: document.querySelector('.article-cta a') ? document.querySelector('.article-cta a').getAttribute('href') : ''})""")

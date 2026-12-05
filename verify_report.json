@@ -11,34 +11,44 @@
    "detail": "6"
   },
   {
-   "check": "calc default basic 10",
+   "check": "calc default basic",
    "ok": true,
-   "detail": "{'amount': '300,000원', 'vat': 'VAT 포함 330,000원', 'breakdown': '기본 300,000원 · 희망 업체 10곳 포함', 'cta': '이 조건으로 신청하기'}"
+   "detail": "{'amount': '300,000원', 'vat': 'VAT 포함 330,000원', 'breakdown': '기본 300,000원 · 국내 전시회 1일 기준', 'cta': '이 조건으로 신청하기'}"
   },
   {
    "check": "calc breakdown default",
    "ok": true,
-   "detail": "기본 300,000원 · 희망 업체 10곳 포함"
+   "detail": "기본 300,000원 · 국내 전시회 1일 기준"
   },
   {
-   "check": "calc gold 18 = 700,000 / 770,000",
+   "check": "calc exhibition breakdown",
    "ok": true,
-   "detail": "{'amount': '700,000원', 'vat': 'VAT 포함 770,000원', 'breakdown': '골드 500,000원 + 초과 8곳 200,000원 (5곳당 10만원)', 'cta': '이 조건으로 신청하기'}"
+   "detail": "{'amount': '300,000원', 'vat': 'VAT 포함 330,000원', 'breakdown': '기본 300,000원 · 소프트웨어브 2026 1일 기준', 'cta': '이 조건으로 신청하기'}"
   },
   {
-   "check": "calc extra breakdown",
+   "check": "calc gold = 500,000 / 550,000",
    "ok": true,
-   "detail": "골드 500,000원 + 초과 8곳 200,000원 (5곳당 10만원)"
+   "detail": "{'amount': '500,000원', 'vat': 'VAT 포함 550,000원', 'breakdown': '골드 500,000원 · 소프트웨어브 2026 1일 기준', 'cta': '이 조건으로 신청하기'}"
   },
   {
-   "check": "calc premium 30 = 1,400,000",
+   "check": "calc no extra charge",
    "ok": true,
-   "detail": "{'amount': '1,400,000원', 'vat': 'VAT 포함 1,540,000원', 'breakdown': '프리미엄 1,000,000원 + 초과 20곳 400,000원 (5곳당 10만원)', 'cta': '이 조건으로 신청하기'}"
+   "detail": "골드 500,000원 · 소프트웨어브 2026 1일 기준"
+  },
+  {
+   "check": "calc premium = 1,000,000",
+   "ok": true,
+   "detail": "{'amount': '1,000,000원', 'vat': 'VAT 포함 1,100,000원', 'breakdown': '프리미엄 1,000,000원 · 소프트웨어브 2026 1일 기준', 'cta': '이 조건으로 신청하기'}"
+  },
+  {
+   "check": "calc overseas exhibition quote",
+   "ok": true,
+   "detail": "{'amount': '별도 견적', 'vat': '항공·숙박·입장료 실비 별도', 'breakdown': 'CES 2027 · 프리미엄 1,000,000원 + 항공·숙박·입장료 실비', 'cta': '해외 견적 문의하기'}"
   },
   {
    "check": "calc overseas quote",
    "ok": true,
-   "detail": "{'amount': '별도 견적', 'vat': '항공·숙박·입장료 실비 별도', 'breakdown': '국내 패키지 기준 + 항공·숙박·입장료 실비', 'cta': '해외 견적 문의하기'}"
+   "detail": "{'amount': '별도 견적', 'vat': '항공·숙박·입장료 실비 별도', 'breakdown': '국내 전시회 · 국내 패키지 기준 + 항공·숙박·입장료 실비', 'cta': '해외 견적 문의하기'}"
   },
   {
    "check": "filter IT·AI shows 3",
@@ -96,9 +106,9 @@
    "detail": "{'valid': True, 'action': 'https://formsubmit.co/ecoceo32@gmail.com'}"
   },
   {
-   "check": "blog lists 3 posts",
+   "check": "blog lists 4 posts",
    "ok": true,
-   "detail": "3"
+   "detail": "4"
   },
   {
    "check": "blog article opens",

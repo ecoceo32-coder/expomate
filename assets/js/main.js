@@ -77,11 +77,10 @@
 
   var calc = {
     pkg: "기본",
-    count: 10
+    expo: "국내 전시회"
   };
   var segBtns = $$(".seg-btn");
-  var countInput = $("#expo-count");
-  var countRange = $("#expo-range");
+  var expoSelect = $("#calc-expo");
   var resultLabel = $("#result-label");
   var resultAmount = $("#result-amount");
   var resultBreakdown = $("#result-breakdown");
@@ -91,18 +90,24 @@
 
   function fmt(n) { return n.toLocaleString("ko-KR"); }
 
-  function extraFor(n) {
-    if (n <= 10) return { blocks: 0, amount: 0 };
-    var blocks = Math.ceil((n - 10) / 5);
-    return { blocks: blocks, amount: blocks * 100000 };
+  function expoName() {
+    if (!expoSelect) return "";
+    var opt = expoSelect.options[expoSelect.selectedIndex];
+    if (!opt || opt.value === "직접 입력") return "";
+    // 표시용 이름은 번역된 라벨에서 괄호 안내를 뺀다
+    return (opt.textContent || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  }
+
+  function expoIsOverseas() {
+    if (calc.pkg === "해외") return true;
+    if (!expoSelect) return false;
+    var opt = expoSelect.options[expoSelect.selectedIndex];
+    return !!(opt && opt.getAttribute("data-overseas"));
   }
 
   function renderCalc() {
     if (!resultAmount) return;
-    countInput.value = calc.count;
-    countRange.value = calc.count;
-    var pct = ((calc.count - 1) / 29) * 100;
-    countRange.style.setProperty("--p", pct + "%");
+    if (expoSelect) expoSelect.value = calc.expo;
 
     segBtns.forEach(function (b) {
       var on = b.getAttribute("data-package") === calc.pkg;
@@ -111,50 +116,32 @@
     });
 
     var p = PKG[calc.pkg];
-    if (!p.price) {
+    var name = expoName();
+
+    if (!p.price || expoIsOverseas()) {
+      var base = p.price
+        ? t(p.label) + " " + fmt(p.price) + unit()
+        : t("국내 패키지 기준");
       resultLabel.innerHTML = t("예상 금액") + ' <span>' + t("별도 견적") + '</span>';
       resultAmount.innerHTML = t("별도 견적");
       resultAmount.classList.add("is-quote");
       if (vatLine) vatLine.textContent = t("항공·숙박·입장료 실비 별도");
-      resultBreakdown.textContent = t("국내 패키지 기준 + 항공·숙박·입장료 실비");
-      resultNote.textContent = t("위 패키지 기준에 항공·숙박·입장료 실비를 더해 별도 견적을 냅니다. 글로벌번역 통역 네트워크로 외국 부스 상담도 가능합니다.");
+      resultBreakdown.textContent = (name ? name + " · " : "") + base + " + " + t("항공·숙박·입장료 실비");
+      resultNote.textContent = t("해외 전시회는 위 패키지 기준에 항공·숙박·입장료 실비를 더해 별도 견적을 냅니다. 글로벌번역 통역 네트워크로 외국 부스 상담도 가능합니다.");
       calcCta.textContent = t("해외 견적 문의하기");
       return;
     }
 
     resultAmount.classList.remove("is-quote");
-    var extra = extraFor(calc.count);
-    var total = p.price + extra.amount;
-    var vat = Math.round(total * 1.1);
+    var vat = Math.round(p.price * 1.1);
 
     resultLabel.innerHTML = t("예상 금액") + ' <span>' + t("VAT 별도") + '</span>';
-    resultAmount.innerHTML = fmt(total) + "<span>" + unit() + "</span>";
+    resultAmount.innerHTML = fmt(p.price) + "<span>" + unit() + "</span>";
     if (vatLine) vatLine.innerHTML = t("VAT 포함") + ' <strong id="result-vat">' + fmt(vat) + unit() + "</strong>";
 
-    var breakdown = t(p.label) + " " + fmt(p.price) + unit();
-    if (extra.amount > 0) {
-      breakdown += " + " + t("초과 {n}곳 {amount}원 (5곳당 10만원)")
-        .replace("{n}", calc.count - 10)
-        .replace("{amount}", fmt(extra.amount));
-    } else {
-      breakdown += t(" · 희망 업체 {n}곳 포함").replace("{n}", calc.count);
-    }
-    resultBreakdown.textContent = breakdown;
-
-    if (calc.pkg === "프리미엄") {
-      resultNote.textContent = t("프리미엄 상담은 하루 15곳 안팎이 한계이므로 상담에서 최종 확정합니다.");
-    } else if (calc.count > 10) {
-      resultNote.textContent = t("초과분은 5곳 단위로 계산됩니다. 실제 방문 가능 수는 상담에서 확인합니다.");
-    } else {
-      resultNote.textContent = t("10곳까지 기본 포함. VAT 별도 금액이며, 결제는 조건 확정 후 진행됩니다.");
-    }
+    resultBreakdown.textContent = t(p.label) + " " + fmt(p.price) + unit() + " · " + (name ? name + " " : "") + t("1일 기준");
+    resultNote.textContent = t("VAT 별도 금액입니다. 희망 업체와 일정은 신청 후 상담에서 확정합니다.");
     calcCta.textContent = t("이 조건으로 신청하기");
-  }
-
-  function setCount(n) {
-    n = Math.max(1, Math.min(30, parseInt(n, 10) || 1));
-    calc.count = n;
-    renderCalc();
   }
 
   segBtns.forEach(function (btn) {
@@ -167,28 +154,25 @@
     });
   });
 
+  if (expoSelect) {
+    expoSelect.addEventListener("change", function () {
+      calc.expo = expoSelect.value;
+      renderCalc();
+    });
+  }
+
   if (calcCta) {
     calcCta.addEventListener("click", function () {
       var fPackage = $("#f-package");
       if (fPackage) fPackage.value = PKG_OPTION[calc.pkg];
-      var fCount = $("#f-count");
-      if (fCount) {
-        fCount.value = calc.count;
-        flash(fCount);
+      var fExpo = $("#f-expo");
+      if (calc.expo && calc.expo !== "직접 입력" && calc.expo !== "국내 전시회" && fExpo) {
+        fExpo.value = calc.expo;
+        flash(fExpo);
       }
     });
   }
 
-  if (countRange) {
-    countRange.addEventListener("input", function () { setCount(countRange.value); });
-  }
-  if (countInput) {
-    countInput.addEventListener("input", function () {
-      var v = parseInt(countInput.value, 10);
-      if (v >= 1 && v <= 30) setCount(v);
-    });
-    countInput.addEventListener("blur", function () { setCount(countInput.value); });
-  }
   renderCalc();
 
   /* ---------------- Package quick-select ---------------- */
