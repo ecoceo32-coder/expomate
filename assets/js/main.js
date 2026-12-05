@@ -94,8 +94,8 @@
     if (!expoSelect) return "";
     var opt = expoSelect.options[expoSelect.selectedIndex];
     if (!opt || opt.value === "직접 입력") return "";
-    // 표시용 이름은 번역된 라벨에서 괄호 안내를 뺀다
-    return (opt.textContent || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+    // 표시용 이름은 번역된 라벨에서 괄호 안내를 뺀다(전각 괄호 포함)
+    return (opt.textContent || "").replace(/\s*[\(\uff08][^)\uff09]*[\)\uff09]\s*$/, "").trim();
   }
 
   function expoIsOverseas() {
