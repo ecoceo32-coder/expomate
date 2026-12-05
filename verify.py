@@ -94,6 +94,41 @@ with sync_playwright() as p:
     check("all images loaded", not bad, json.dumps(bad, ensure_ascii=False))
     check("image count", len(imgs) >= 6, len(imgs))
 
+    # ---------- CES 2027 pre-reservation section ----------
+    page.evaluate("document.querySelector('#ces').scrollIntoView()")
+    page.wait_for_timeout(500)
+    ces = page.evaluate("""() => ({
+        h2: document.querySelector('#ces h2').innerText.replace(/\\s+/g,' ').trim(),
+        amounts: Array.from(document.querySelectorAll('.ces-plan .price strong')).map(e => e.innerText.trim()),
+        cats: Array.from(document.querySelectorAll('[data-ces-cat]')).map(e => e.textContent.trim()),
+        plans: Array.from(document.querySelectorAll('[data-ces-plan]')).map(e => e.getAttribute('data-ces-plan')),
+        note: document.querySelector('.ces-note').innerText.trim(),
+        banned: /10곳|10개 업체|5곳당/.test(document.body.innerText)
+    })""")
+    check("CES section heading", "CES 2027" in ces["h2"] and "카테고리" in ces["h2"], ces["h2"])
+    check("CES prices 150/200", ces["amounts"] == ["1,500,000", "2,000,000"], ces["amounts"])
+    check("CES categories 6", len(ces["cats"]) == 6, ces["cats"])
+    check("CES three plans", ces["plans"] == ["라이트", "스탠다드", "풀패키지"], ces["plans"])
+    check("CES VAT note", "VAT 별도" in ces["note"], ces["note"])
+    check("no old booth cap wording", not ces["banned"], ces["banned"])
+
+    page.click('[data-ces-cat="스타트업·유레카파크"]')
+    page.wait_for_timeout(200)
+    st = page.evaluate("""() => ({cat: document.querySelector('#f-category').value, press: document.querySelector('[data-ces-cat=\"스타트업·유레카파크\"]').getAttribute('aria-pressed'), etc: !document.querySelector('#f-category-etc-wrap').hidden})""")
+    check("CES category fills form", st["cat"] == "스타트업·유레카파크" and st["press"] == "true" and not st["etc"], st)
+
+    page.click('[data-ces-cat="기타"]')
+    page.wait_for_timeout(200)
+    st = page.evaluate("""() => ({cat: document.querySelector('#f-category').value, etc: !document.querySelector('#f-category-etc-wrap').hidden})""")
+    check("CES other field shows input", "직접 입력" in st["cat"] and st["etc"], st)
+    page.fill("#f-category-etc", "기후테크")
+
+    page.click('[data-ces-plan="스탠다드"]')
+    page.wait_for_timeout(900)
+    st = page.evaluate("""() => ({expo: document.querySelector('#f-expo').value, pkg: document.querySelector('#f-package').value, cat: document.querySelector('#f-category').value})""")
+    check("CES plan fills form", st["expo"] == "CES 2027" and "스탠다드" in st["pkg"] and "200만원" in st["pkg"], st)
+    check("CES category kept with plan", "직접 입력" in st["cat"], st)
+
     # ---------- calculator ----------
     def calc_state():
         return page.evaluate("""() => ({
@@ -155,7 +190,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(900)
     vals = page.evaluate("""() => ({expo: document.querySelector('#f-expo').value, pkg: document.querySelector('#f-package').value, amount: document.querySelector('#result-amount').innerText})""")
     check("CES card sets exhibition", vals["expo"] == "CES 2027", vals)
-    check("CES card sets overseas package", "해외" in vals["pkg"], vals)
+    check("CES card sets light package", "라이트" in vals["pkg"] and "150" in vals["pkg"], vals)
 
     # ---------- modal ----------
     page.evaluate("window.scrollTo(0,0)")

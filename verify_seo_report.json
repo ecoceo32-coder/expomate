@@ -2,22 +2,22 @@
  {
   "check": "sitemap well-formed",
   "ok": true,
-  "detail": "5 urls"
+  "detail": "8 urls"
  },
  {
-  "check": "sitemap has 5 urls",
+  "check": "sitemap has 8 urls",
   "ok": true,
-  "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/']"
+  "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/exhibitions/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/booth-visit-priority/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/', 'https://expomate.co.kr/recruit/']"
  },
  {
   "check": "sitemap urls match pages",
   "ok": true,
-  "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/']"
+  "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/exhibitions/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/booth-visit-priority/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/', 'https://expomate.co.kr/recruit/']"
  },
  {
   "check": "robots allows all + sitemap",
   "ok": true,
-  "detail": "User-agent: * Allow: /  Sitemap: https://expomate.co.kr/sitemap.xml "
+  "detail": "User-agent: * Allow: / Disallow: /_tools/  Sitemap: https://expomate.co.kr/sitemap.xml "
  },
  {
   "check": "index.html: title length",
@@ -27,7 +27,7 @@
  {
   "check": "index.html: description",
   "ok": true,
-  "detail": "120"
+  "detail": "141"
  },
  {
   "check": "index.html: canonical",
@@ -265,24 +265,24 @@
   "detail": "[]"
  },
  {
-  "check": "home nav has blog last before CTA",
+  "check": "home nav order front",
   "ok": true,
-  "detail": "['소개', '패키지·가격', '전시회 일정', '현장 리포트', 'FAQ', '블로그', '대리참관 신청']"
+  "detail": "['소개', 'CES 2027', '패키지·가격', '전시회 일정', '전시회 정보', '현장 리포트', 'FAQ', '블로그', '코디·통역 지원', '대리참관 신청']"
  },
  {
   "check": "home nav order",
   "ok": true,
-  "detail": "['소개', '패키지·가격', '전시회 일정', '현장 리포트', 'FAQ', '블로그', '대리참관 신청']"
+  "detail": "['소개', 'CES 2027', '패키지·가격', '전시회 일정', '전시회 정보', '현장 리포트', 'FAQ', '블로그', '코디·통역 지원', '대리참관 신청']"
  },
  {
-  "check": "home visible FAQ = 6",
+  "check": "home visible FAQ = 7",
   "ok": true,
-  "detail": "6"
+  "detail": "7"
  },
  {
-  "check": "home FAQPage schema = 6",
+  "check": "home FAQPage schema = 7",
   "ok": true,
-  "detail": "6"
+  "detail": "7"
  },
  {
   "check": "calculator packages",
@@ -290,14 +290,14 @@
   "detail": "['기본', '골드', '프리미엄', '해외']"
  },
  {
-  "check": "blog has 3 post cards",
+  "check": "blog has 4 post cards",
   "ok": true,
-  "detail": "3"
+  "detail": "4"
  },
  {
   "check": "blog card links",
   "ok": true,
-  "detail": "['exhibition-proxy-guide/', 'ces-2027-remote-scouting/', 'b2b-exhibition-roi-cost/']"
+  "detail": "['booth-visit-priority/', 'exhibition-proxy-guide/', 'ces-2027-remote-scouting/', 'b2b-exhibition-roi-cost/']"
  },
  {
   "check": "blog/exhibition-proxy-guide/index.html: Article schema",

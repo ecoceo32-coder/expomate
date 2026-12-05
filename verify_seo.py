@@ -38,10 +38,13 @@ tree = ET.parse(sm_path)
 ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 locs = [u.find("s:loc", ns).text for u in tree.getroot().findall("s:url", ns)]
 check("sitemap well-formed", True, f"{len(locs)} urls")
-check("sitemap has 5 urls", len(locs) == 5, locs)
+check("sitemap has 8 urls", len(locs) == 8, locs)
 expected = {
     "https://expomate.co.kr/": "index.html",
+    "https://expomate.co.kr/exhibitions/": "exhibitions/index.html",
     "https://expomate.co.kr/blog/": "blog/index.html",
+    "https://expomate.co.kr/blog/booth-visit-priority/": "blog/booth-visit-priority/index.html",
+    "https://expomate.co.kr/recruit/": "recruit/index.html",
     "https://expomate.co.kr/blog/exhibition-proxy-guide/": "blog/exhibition-proxy-guide/index.html",
     "https://expomate.co.kr/blog/ces-2027-remote-scouting/": "blog/ces-2027-remote-scouting/index.html",
     "https://expomate.co.kr/blog/b2b-exhibition-roi-cost/": "blog/b2b-exhibition-roi-cost/index.html",
@@ -119,7 +122,7 @@ for rel in PAGES:
 # ---------- home specifics ----------
 home = soup_of("index.html")
 nav_links = [a.get_text(strip=True) for a in home.select("#main-nav a")]
-check("home nav has blog last before CTA", nav_links[:6] == ["소개", "패키지·가격", "전시회 일정", "현장 리포트", "FAQ", "블로그"], nav_links)
+check("home nav order front", nav_links[:8] == ["소개", "CES 2027", "패키지·가격", "전시회 일정", "전시회 정보", "현장 리포트", "FAQ", "블로그"], nav_links)
 check("home nav order", nav_links[6:] == ["대리참관 신청"] or nav_links[-1] == "대리참관 신청", nav_links)
 
 faq_items = home.select(".faq-item")
@@ -129,8 +132,8 @@ for b in home.find_all("script", attrs={"type": "application/ld+json"}):
     for node in data.get("@graph", []):
         if node.get("@type") == "FAQPage":
             faq_schema = node
-check("home visible FAQ = 6", len(faq_items) == 6, len(faq_items))
-check("home FAQPage schema = 6", faq_schema and len(faq_schema["mainEntity"]) == 6, len(faq_schema["mainEntity"]) if faq_schema else None)
+check("home visible FAQ = 7", len(faq_items) == 7, len(faq_items))
+check("home FAQPage schema = 7", faq_schema and len(faq_schema["mainEntity"]) == 7, len(faq_schema["mainEntity"]) if faq_schema else None)
 
 calc_btns = [b.get("data-package") for b in home.select(".seg-btn")]
 check("calculator packages", calc_btns == ["기본", "골드", "프리미엄", "해외"], calc_btns)
@@ -138,7 +141,7 @@ check("calculator packages", calc_btns == ["기본", "골드", "프리미엄", "
 # ---------- blog ----------
 blog = soup_of("blog/index.html")
 cards = blog.select(".post-grid .post-card")
-check("blog has 3 post cards", len(cards) == 3, len(cards))
+check("blog has 4 post cards", len(cards) == 4, len(cards))
 card_links = [c.select_one("h2 a")["href"] for c in cards]
 check("blog card links", all(l.endswith("/") for l in card_links), card_links)
 

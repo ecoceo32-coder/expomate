@@ -45,7 +45,7 @@
   /* ---------------- Reveal on scroll ---------------- */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
-    var targets = $$(".section-head, .pain-card, .step, .price-card, .cost-card, .expo-card, .media-card, .trust-list li, .apply-card, .calc, .overseas-note, .what-visual, .what-copy, .report-visual, .media-list");
+    var targets = $$(".section-head, .pain-card, .step, .price-card, .cost-card, .expo-card, .media-card, .trust-list li, .apply-card, .calc, .overseas-note, .what-visual, .what-copy, .report-visual, .media-list, .ces-picker, .ces-full");
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -188,6 +188,75 @@
     });
   });
 
+  /* ---------------- CES 2027 카테고리별 사전예약 ---------------- */
+  var CES_PKG = {
+    "라이트": "CES 2027 라이트 (150만원)",
+    "스탠다드": "CES 2027 스탠다드 (200만원)",
+    "풀패키지": "CES 2027 풀패키지 (맞춤 견적)"
+  };
+  var CES_CATS = ["AI·로보틱스", "모빌리티·자율주행", "디지털 헬스·웰니스", "스마트홈·가전·IoT", "스타트업·유레카파크"];
+  var CES_ETC = "기타 (직접 입력)";
+  var cesCatBtns = $$("[data-ces-cat]");
+  var fCategory = $("#f-category");
+  var fCategoryEtc = $("#f-category-etc");
+  var fCategoryEtcWrap = $("#f-category-etc-wrap");
+
+  function markCesCat(value) {
+    cesCatBtns.forEach(function (b) {
+      var on = b.getAttribute("data-ces-cat") === value;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function syncCategoryEtc() {
+    if (!fCategory || !fCategoryEtcWrap) return;
+    fCategoryEtcWrap.hidden = fCategory.value !== CES_ETC;
+  }
+
+  function setCesCategory(value) {
+    if (!fCategory) return;
+    if (!value) fCategory.value = "";
+    else if (CES_CATS.indexOf(value) > -1) fCategory.value = value;
+    else fCategory.value = CES_ETC;
+    markCesCat(value);
+    syncCategoryEtc();
+  }
+
+  cesCatBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setCesCategory(btn.getAttribute("data-ces-cat"));
+      flash(fCategory);
+      if (fCategory && fCategory.value === CES_ETC && fCategoryEtc) {
+        fCategoryEtc.focus({ preventScroll: true });
+      }
+    });
+  });
+
+  if (fCategory) {
+    fCategory.addEventListener("change", function () {
+      var v = fCategory.value;
+      markCesCat(v === CES_ETC ? "기타" : v);
+      syncCategoryEtc();
+      if (v === CES_ETC && fCategoryEtc) fCategoryEtc.focus({ preventScroll: true });
+    });
+    syncCategoryEtc();
+  }
+
+  $$("[data-ces-plan]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var plan = btn.getAttribute("data-ces-plan");
+      var fExpo = $("#f-expo");
+      var fPackage = $("#f-package");
+      if (fExpo) { fExpo.value = "CES 2027"; flash(fExpo); }
+      if (fPackage && CES_PKG[plan]) { fPackage.value = CES_PKG[plan]; flash(fPackage); }
+      var apply = $("#apply");
+      if (apply) apply.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      setTimeout(function () {
+        if (fCategory && !fCategory.value) fCategory.focus({ preventScroll: true });
+      }, reduceMotion ? 0 : 520);
+    });
+  });
+
   /* ---------------- Exhibition filters ---------------- */
   var chips = $$(".chip");
   var expoCards = $$(".expo-card");
@@ -228,7 +297,10 @@
         fExpo.value = name;
         flash(fExpo);
       }
-      if (name.indexOf("CES") === 0) setFormPackage("해외");
+      if (name.indexOf("CES") === 0) {
+        var fPkg = $("#f-package");
+        if (fPkg) { fPkg.value = CES_PKG["라이트"]; flash(fPkg); }
+      }
 
       var apply = $("#apply");
       if (apply) apply.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });

@@ -11,6 +11,56 @@
    "detail": "6"
   },
   {
+   "check": "CES section heading",
+   "ok": true,
+   "detail": "CES 2027, 카테고리 하나만 깊이 보고 옵니다"
+  },
+  {
+   "check": "CES prices 150/200",
+   "ok": true,
+   "detail": "['1,500,000', '2,000,000']"
+  },
+  {
+   "check": "CES categories 6",
+   "ok": true,
+   "detail": "['AI·로보틱스', '모빌리티·자율주행', '디지털 헬스·웰니스', '스마트홈·가전·IoT', '스타트업·유레카파크', '기타 희망 분야']"
+  },
+  {
+   "check": "CES three plans",
+   "ok": true,
+   "detail": "['라이트', '스탠다드', '풀패키지']"
+  },
+  {
+   "check": "CES VAT note",
+   "ok": true,
+   "detail": "표시 금액은 VAT 별도입니다. CES 입장권과 세부 포함 범위는 신청 후 상담에서 확정해 안내드립니다. 신청 단계에서는 결제하지 않습니다."
+  },
+  {
+   "check": "no old booth cap wording",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "check": "CES category fills form",
+   "ok": true,
+   "detail": "{'cat': '스타트업·유레카파크', 'press': 'true', 'etc': False}"
+  },
+  {
+   "check": "CES other field shows input",
+   "ok": true,
+   "detail": "{'cat': '기타 (직접 입력)', 'etc': True}"
+  },
+  {
+   "check": "CES plan fills form",
+   "ok": true,
+   "detail": "{'expo': 'CES 2027', 'pkg': 'CES 2027 스탠다드 (200만원)', 'cat': '기타 (직접 입력)'}"
+  },
+  {
+   "check": "CES category kept with plan",
+   "ok": true,
+   "detail": "{'expo': 'CES 2027', 'pkg': 'CES 2027 스탠다드 (200만원)', 'cat': '기타 (직접 입력)'}"
+  },
+  {
    "check": "calc default basic",
    "ok": true,
    "detail": "{'amount': '300,000원', 'vat': 'VAT 포함 330,000원', 'breakdown': '기본 300,000원 · 국내 전시회 1일 기준', 'cta': '이 조건으로 신청하기'}"
@@ -63,12 +113,12 @@
   {
    "check": "CES card sets exhibition",
    "ok": true,
-   "detail": "{'expo': 'CES 2027', 'pkg': '해외 (별도 견적)', 'amount': '별도 견적'}"
+   "detail": "{'expo': 'CES 2027', 'pkg': 'CES 2027 라이트 (150만원)', 'amount': '300,000원'}"
   },
   {
-   "check": "CES card sets overseas package",
+   "check": "CES card sets light package",
    "ok": true,
-   "detail": "{'expo': 'CES 2027', 'pkg': '해외 (별도 견적)', 'amount': '별도 견적'}"
+   "detail": "{'expo': 'CES 2027', 'pkg': 'CES 2027 라이트 (150만원)', 'amount': '300,000원'}"
   },
   {
    "check": "sample modal opens",
@@ -88,7 +138,7 @@
   {
    "check": "FAQ single open",
    "ok": true,
-   "detail": "[False, True, False, False, False, False]"
+   "detail": "[False, True, False, False, False, False, False]"
   },
   {
    "check": "form blocks empty submit",
