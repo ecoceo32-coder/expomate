@@ -1,0 +1,37 @@
+[
+ {
+  "check": "라이브 terms 200",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "check": "라이브 조문 14개 + 부칙",
+  "ok": true,
+  "detail": "{'arts': 15, 'clauses': 14, 'last': '부칙', 'h1': '엑스포메이트 이용약관', 'canon': 'https://expomate.co.kr/terms.html'}"
+ },
+ {
+  "check": "라이브 canonical",
+  "ok": true,
+  "detail": "https://expomate.co.kr/terms.html"
+ },
+ {
+  "check": "라이브 목차 앵커 이동(#article-8)",
+  "ok": true,
+  "detail": "{'hash': '#article-8', 'top': 88, 'header': 72}"
+ },
+ {
+  "check": "라이브 푸터 링크 클릭 → /terms.html",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "라이브 terms 콘솔 오류 없음",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "라이브 모바일 390 넘침 없음·1단·목차 15",
+  "ok": true,
+  "detail": "{'ov': 0, 'cols': 1, 'toc': 15}"
+ }
+]

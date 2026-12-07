@@ -495,8 +495,10 @@ with sync_playwright() as p:
     tp.wait_for_timeout(600)
     tp.screenshot(path="work/expomate/shots/terms-desktop-1280-article8.png")
     tp.evaluate("window.scrollTo(0,0)")
+    tp.evaluate("document.querySelector('.legal-toc').style.position = 'static'")
     tp.wait_for_timeout(400)
     tp.screenshot(path="work/expomate/shots/terms-desktop-1280-full.png", full_page=True)
+    tp.evaluate("document.querySelector('.legal-toc').style.position = ''")
     tctx.close()
 
     # 전 페이지 푸터 '이용약관' 링크(눌러서 이동되는지 포함)
@@ -547,8 +549,10 @@ with sync_playwright() as p:
     tmp.wait_for_timeout(400)
     tmp.screenshot(path="work/expomate/shots/terms-mobile-390-article8.png")
     tmp.evaluate("window.scrollTo(0,0)")
+    tmp.evaluate("document.querySelector('.legal-toc').style.position = 'static'")
     tmp.wait_for_timeout(400)
     tmp.screenshot(path="work/expomate/shots/terms-mobile-390-full.png", full_page=True)
+    tmp.evaluate("document.querySelector('.legal-toc').style.position = ''")
     tmctx.close()
 
     browser.close()

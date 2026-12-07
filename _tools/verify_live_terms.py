@@ -44,7 +44,12 @@ def main():
     nums = [int(re.match(r"제(\d+)조", h).group(1)) for h in clauses]
     check("terms 조문 14개 렌더", nums == list(range(1, 15)), heads)
     check("terms 부칙 렌더", "부칙" in heads, heads[-1] if heads else "")
-    check("terms 목차 15개", html.count('<nav class="legal-toc"') == 1 and len(re.findall(r'href="#article-\d+"', html)) == 14, "")
+    toc_block = re.search(r'<nav class="legal-toc".*?</nav>', html, re.S)
+    toc_links = re.findall(r'href="#([^"]+)"', toc_block.group(0)) if toc_block else []
+    check("terms 목차 15개(제1~14조·부칙)",
+          toc_block is not None and len(toc_links) == 15
+          and toc_links[:14] == [f"article-{i}" for i in range(1, 15)] and toc_links[14] == "addendum",
+          toc_links)
 
     biz_tokens = ["글로벌씨엔에스", "정주필", "211-08-02448", "제2012-서울서초-1425호",
                   "서울특별시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차)", "ecoceo32@gmail.com"]
