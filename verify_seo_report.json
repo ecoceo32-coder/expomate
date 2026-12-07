@@ -481,13 +481,13 @@
  },
  {
   "check": "연락처 정리: 전화·카카오톡 문자열 0건",
-  "ok": false,
-  "detail": "['kimjungwon_sheet_row.json :: 카톡', '_tools/i18n/strings.txt :: 3445-0599', '_tools/i18n/strings.txt :: 3445', '_tools/i18n/strings.txt :: pf.kakao.com', '_tools/i18n/strings.txt :: 카카오톡', '_tools/i18n/strings.txt :: 대표전화']"
+  "ok": true,
+  "detail": "[]"
  },
  {
   "check": "모든 페이지에 이메일 표기",
-  "ok": false,
-  "detail": "['google71d4176460fa91ba.html', 'naver5518eef0ad57ee30d3a0982967b81768.html']"
+  "ok": true,
+  "detail": "[]"
  },
  {
   "check": "모든 페이지 내비·푸터에 '코디·통역 현황' 1개",
@@ -496,7 +496,7 @@
  },
  {
   "check": "모든 페이지 이메일 문의 링크",
-  "ok": false,
+  "ok": true,
   "detail": ""
  },
  {
