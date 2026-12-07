@@ -138,7 +138,6 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엑스포메이트 코디·통역 인력 현황 | 국내·미주 현지 인력</title>
 <meta name="description" content="CES를 비롯한 국제 전시회에서 활동하는 엑스포메이트 코디·통역 인력 현황입니다. 국내 인력과 미주 현지 인력을 지역·경력연수·경력내용으로 정리했습니다. 배정·섭외 문의는 상담 폼으로 주세요.">
-<meta name="robots" content="noindex,follow">
 <meta name="author" content="글로벌씨엔에스">
 <link rel="canonical" href="https://expomate.co.kr/coordinators.html">
 <meta property="og:type" content="website">
@@ -151,7 +150,7 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261207a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208c">
 <link rel="stylesheet" href="assets/css/coordinators.css?v=20261208a">
 </head>
 <body id="top">
@@ -171,6 +170,7 @@ TEMPLATE = """<!DOCTYPE html>
       <a href="/#faq">FAQ</a>
       <a href="blog/">블로그</a>
       <a href="recruit/">코디·통역 지원</a>
+      <a href="coordinators.html" aria-current="page">코디·통역 현황</a>
       <a class="btn btn-primary btn-sm nav-cta-mobile" href="/#apply">대리참관 신청</a>
     </nav>
     <a class="btn btn-primary btn-sm header-cta" href="/#apply">대리참관 신청</a>
@@ -213,8 +213,7 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
     <div class="footer-info">
       <p>운영 글로벌씨엔에스 · 대표 정주필 · 사업자등록번호 211-08-02448 · 통신판매업신고 제 2012-서울서초-1425호</p>
-      <p>서울시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차) · 대표전화 <span style="white-space:nowrap">02-3445-0599</span></p>
-      <p>미디어 파트너 CEO투데이 · AI투데이 · 블록체인투데이 · 통역 협력 글로벌번역</p>
+      <p>서울시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차) · 이메일 <a href="mailto:ecoceo32@gmail.com">ecoceo32@gmail.com</a></p>
     </div>
     <div class="footer-links">
       <a href="/#about">소개</a>
@@ -224,15 +223,17 @@ TEMPLATE = """<!DOCTYPE html>
       <a href="/#faq">FAQ</a>
       <a href="blog/">블로그</a>
       <a href="recruit/">코디·통역 지원</a>
-      <a href="https://pf.kakao.com/_xdlvvX" target="_blank" rel="noopener">카카오톡 상담</a>
+      <a href="coordinators.html">코디·통역 현황</a>
+      <a href="mailto:ecoceo32@gmail.com">이메일 문의</a>
     </div>
   </div>
   <div class="container footer-bottom">
     <p>© <span id="year">2026</span> ExpoMate. All rights reserved.</p>
+    <p class="footer-legal"><a class="link-btn" href="/terms.html">이용약관</a></p>
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20261205b" defer></script>
+<script src="assets/js/main.js?v=20261208c" defer></script>
 <script src="assets/js/coordinators.js?v=20261208a" defer></script>
 </body>
 </html>
