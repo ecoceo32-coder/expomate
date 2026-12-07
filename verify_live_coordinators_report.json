@@ -1,0 +1,70 @@
+{
+ "url": "https://expomate.co.kr/coordinators.html",
+ "results": [
+  {
+   "check": "live HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "live rendered from json",
+   "ok": true,
+   "detail": "json"
+  },
+  {
+   "check": "live rows 24/6",
+   "ok": true,
+   "detail": "{'domestic': 24, 'us': 6}"
+  },
+  {
+   "check": "live sections",
+   "ok": true,
+   "detail": "['국내 인력 24명', '미주 현지 인력 6명']"
+  },
+  {
+   "check": "live columns",
+   "ok": true,
+   "detail": "['이름', '지역', '경력연수', '경력내용']"
+  },
+  {
+   "check": "live names masked",
+   "ok": true,
+   "detail": "['강**', '최**', '손**', '서**', '홍**', '서**']"
+  },
+  {
+   "check": "live no contact strings in main",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "live no emoji",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "live not in nav/footer",
+   "ok": true,
+   "detail": "['index.html#about', 'index.html#pricing', 'index.html#schedule', 'exhibitions/']"
+  },
+  {
+   "check": "live noindex",
+   "ok": true,
+   "detail": "noindex,follow"
+  },
+  {
+   "check": "live console clean",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "live mobile 390 no overflow",
+   "ok": true,
+   "detail": "{'s': 390, 'c': 390, 'rows': 30}"
+  },
+  {
+   "check": "live home has no coordinators link",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
