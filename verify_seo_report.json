@@ -2,17 +2,17 @@
  {
   "check": "sitemap well-formed",
   "ok": true,
-  "detail": "8 urls"
+  "detail": "9 urls"
  },
  {
-  "check": "sitemap has 8 urls",
+  "check": "sitemap has 9 urls",
   "ok": true,
-  "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/exhibitions/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/booth-visit-priority/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/', 'https://expomate.co.kr/recruit/']"
+  "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/exhibitions/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/ces-2027-proxy-visit-cost/', 'https://expomate.co.kr/blog/booth-visit-priority/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/', 'https://expomate.co.k"
  },
  {
   "check": "sitemap urls match pages",
   "ok": true,
-  "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/exhibitions/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/booth-visit-priority/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/', 'https://expomate.co.kr/recruit/']"
+  "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/exhibitions/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/ces-2027-proxy-visit-cost/', 'https://expomate.co.kr/blog/booth-visit-priority/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/', 'https://expomate.co.k"
  },
  {
   "check": "robots allows all + sitemap",
@@ -220,6 +220,51 @@
   "detail": "[]"
  },
  {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: title length",
+  "ok": true,
+  "detail": "51 / CES 2027 대리참관 비용 — 라이트 150만·스탠다드 200만 원 비교 | 엑스포메이트"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: description",
+  "ok": true,
+  "detail": "149"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: canonical",
+  "ok": true,
+  "detail": "https://expomate.co.kr/blog/ces-2027-proxy-visit-cost/"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: og",
+  "ok": true,
+  "detail": "True/True"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: single h1",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: unique ids",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: JSON-LD",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: JSON-LD #1 parses",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: internal links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
   "check": "blog/b2b-exhibition-roi-cost/index.html: title length",
   "ok": true,
   "detail": "50 / 직원 출장 vs 전시회 대리참관 — 41만원과 30만원, 무엇이 더 남을까 | 엑스포메이트"
@@ -290,14 +335,14 @@
   "detail": "['기본', '골드', '프리미엄', '해외']"
  },
  {
-  "check": "blog has 4 post cards",
+  "check": "blog has 5 post cards",
   "ok": true,
-  "detail": "4"
+  "detail": "5"
  },
  {
   "check": "blog card links",
   "ok": true,
-  "detail": "['booth-visit-priority/', 'exhibition-proxy-guide/', 'ces-2027-remote-scouting/', 'b2b-exhibition-roi-cost/']"
+  "detail": "['ces-2027-proxy-visit-cost/', 'booth-visit-priority/', 'exhibition-proxy-guide/', 'ces-2027-remote-scouting/', 'b2b-exhibition-roi-cost/']"
  },
  {
   "check": "blog/exhibition-proxy-guide/index.html: Article schema",
@@ -346,6 +391,31 @@
  },
  {
   "check": "blog/ces-2027-remote-scouting/index.html: has table",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: Article schema",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: FAQPage schema",
+  "ok": true,
+  "detail": "['Article', 'FAQPage', 'BreadcrumbList']"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: FAQ count 5",
+  "ok": true,
+  "detail": "5"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: has CTA",
+  "ok": true,
+  "detail": "../../index.html#ces"
+ },
+ {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: has table",
   "ok": true,
   "detail": "3"
  },

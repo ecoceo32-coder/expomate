@@ -156,9 +156,9 @@
    "detail": "{'valid': True, 'action': 'https://formsubmit.co/ecoceo32@gmail.com'}"
   },
   {
-   "check": "blog lists 4 posts",
+   "check": "blog lists 5 posts",
    "ok": true,
-   "detail": "4"
+   "detail": "5"
   },
   {
    "check": "blog article opens",

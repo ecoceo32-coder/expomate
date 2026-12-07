@@ -15,6 +15,7 @@ PAGES = [
     "blog/index.html",
     "blog/exhibition-proxy-guide/index.html",
     "blog/ces-2027-remote-scouting/index.html",
+    "blog/ces-2027-proxy-visit-cost/index.html",
     "blog/b2b-exhibition-roi-cost/index.html",
 ]
 INDEXABLE = PAGES[:1] + PAGES[2:]
@@ -38,12 +39,13 @@ tree = ET.parse(sm_path)
 ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 locs = [u.find("s:loc", ns).text for u in tree.getroot().findall("s:url", ns)]
 check("sitemap well-formed", True, f"{len(locs)} urls")
-check("sitemap has 8 urls", len(locs) == 8, locs)
+check("sitemap has 9 urls", len(locs) == 9, locs)
 expected = {
     "https://expomate.co.kr/": "index.html",
     "https://expomate.co.kr/exhibitions/": "exhibitions/index.html",
     "https://expomate.co.kr/blog/": "blog/index.html",
     "https://expomate.co.kr/blog/booth-visit-priority/": "blog/booth-visit-priority/index.html",
+    "https://expomate.co.kr/blog/ces-2027-proxy-visit-cost/": "blog/ces-2027-proxy-visit-cost/index.html",
     "https://expomate.co.kr/recruit/": "recruit/index.html",
     "https://expomate.co.kr/blog/exhibition-proxy-guide/": "blog/exhibition-proxy-guide/index.html",
     "https://expomate.co.kr/blog/ces-2027-remote-scouting/": "blog/ces-2027-remote-scouting/index.html",
@@ -141,13 +143,14 @@ check("calculator packages", calc_btns == ["기본", "골드", "프리미엄", "
 # ---------- blog ----------
 blog = soup_of("blog/index.html")
 cards = blog.select(".post-grid .post-card")
-check("blog has 4 post cards", len(cards) == 4, len(cards))
+check("blog has 5 post cards", len(cards) == 5, len(cards))
 card_links = [c.select_one("h2 a")["href"] for c in cards]
 check("blog card links", all(l.endswith("/") for l in card_links), card_links)
 
 for rel, qcount in [
     ("blog/exhibition-proxy-guide/index.html", 3),
     ("blog/ces-2027-remote-scouting/index.html", 3),
+    ("blog/ces-2027-proxy-visit-cost/index.html", 5),
     ("blog/b2b-exhibition-roi-cost/index.html", 3),
 ]:
     page = soup_of(rel)

@@ -243,7 +243,7 @@ with sync_playwright() as p:
     bp.goto("http://127.0.0.1:8781/blog/", wait_until="load", timeout=45000)
     bp.wait_for_timeout(700)
     cards = bp.evaluate("document.querySelectorAll('.post-grid .post-card').length")
-    check("blog lists 4 posts", cards == 4, cards)
+    check("blog lists 5 posts", cards == 5, cards)
     bp.click('.post-card h2 a[href="exhibition-proxy-guide/"]')
     bp.wait_for_load_state("load")
     bp.wait_for_timeout(500)
