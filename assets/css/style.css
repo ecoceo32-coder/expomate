@@ -1727,21 +1727,33 @@ input[type="range"]::-moz-range-thumb {
   .section-head { margin-bottom: 32px; }
   .pc-only { display: none; }
 
-  .hero { padding-top: calc(var(--header-h) + 40px); }
-  .hero-grid { padding-bottom: 48px; }
-  .hero h1 { font-size: clamp(2rem, 8.6vw, 2.7rem); }
+  /* 모바일 첫 화면: 배지 → 제목(2줄) → 히어로 이미지 → 1~2줄 요약 → CTA 순서로 스크롤 없이 한 화면에 */
+  .hero { padding-top: calc(var(--header-h) + 24px); }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 44px;
+  }
+  .hero-copy { display: contents; }
+  .eyebrow { order: 1; margin-bottom: 10px; font-size: .78rem; }
+  .hero h1 { order: 2; font-size: clamp(1.86rem, 8.2vw, 2.35rem); }
   .hero h1 .hl { white-space: normal; }
-  .hero-def { font-size: .95rem; margin-top: 14px; }
-  .hero-sub { font-size: .98rem; margin-top: 18px; }
+  .hero-visual { order: 3; max-width: none; margin-top: 18px; }
+  .hero-frame { aspect-ratio: auto; height: 200px; border-radius: 18px; }
+  .hero-frame img { object-position: center 58%; }
+  .hero-sub { order: 4; font-size: .93rem; line-height: 1.6; margin-top: 16px; }
   .hero-sub br { display: none; }
-  .hero-actions { margin-top: 26px; }
-  .hero-actions .btn { flex: 1; padding: 14px 16px; font-size: .94rem; }
-  .hero-facts { gap: 18px; margin-top: 30px; padding-top: 20px; }
+  .hero-actions { order: 5; margin-top: 18px; }
+  .hero-actions .btn { flex: 1; padding: 13px 14px; font-size: .92rem; }
+  .hero-def { order: 7; font-size: .9rem; margin-top: 22px; }
+  .hero-facts { order: 6; gap: 18px; margin-top: 22px; padding-top: 18px; }
   .hero-facts strong { font-size: 1.1rem; }
   .hero-facts span { font-size: .72rem; }
   .hero-badge { display: none; }
-  .hero-chip { left: 12px; bottom: 12px; padding: 10px 13px; }
-  .hero-chip strong { font-size: 1.15rem; }
+  .hero-chip { left: 10px; bottom: 10px; padding: 8px 12px; border-radius: 12px; }
+  .hero-chip strong { font-size: 1.06rem; }
+  .hero-chip .chip-note { font-size: .7rem; }
   .partner-strip { gap: 10px 14px; font-size: .78rem; }
   .partner-strip .partner-label:not(:first-child) { margin-left: 0; }
   .partner-divider { display: none; }
