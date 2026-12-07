@@ -1224,25 +1224,25 @@ input[type="range"]::-moz-range-thumb {
 .apply-copy > p { font-size: .96rem; color: var(--slate); line-height: 1.75; }
 .apply-copy strong { color: var(--ink); }
 
-.kakao-btn {
+.contact-btn {
   display: flex;
   align-items: center;
   gap: 12px;
   margin: 24px 0 8px;
   padding: 14px 18px;
-  background: #fef01b;
+  background: var(--brand);
   border-radius: 14px;
-  color: #3c1e1e;
+  color: #fff;
   transition: transform .18s ease, box-shadow .18s ease;
   max-width: 420px;
 }
-.kakao-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(250, 225, 0, .4); }
-.kakao-icon {
+.contact-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(29, 78, 216, .28); }
+.contact-icon {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: #3c1e1e;
-  color: #fef01b;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1251,8 +1251,8 @@ input[type="range"]::-moz-range-thumb {
   letter-spacing: -0.02em;
   flex-shrink: 0;
 }
-.kakao-btn strong { display: block; font-size: .95rem; font-weight: 800; }
-.kakao-btn span { display: block; font-size: .76rem; opacity: .8; }
+.contact-btn strong { display: block; font-size: .95rem; font-weight: 800; }
+.contact-btn span { display: block; font-size: .76rem; opacity: .8; }
 
 .apply-points { margin-top: 18px; display: grid; gap: 8px; }
 .apply-points li {
@@ -1427,17 +1427,17 @@ input[type="range"]::-moz-range-thumb {
   align-items: center;
   box-shadow: 0 -8px 24px rgba(15, 23, 42, .07);
 }
-.mobile-bar-kakao {
+.mobile-bar-mail {
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: #fef01b;
+  background: var(--brand-50);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
-.mobile-bar-kakao svg { width: 22px; height: 22px; fill: #3c1e1e; }
+.mobile-bar-mail svg { width: 22px; height: 22px; fill: var(--brand); }
 .mobile-bar .btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .mobile-bar .btn span { font-size: .72rem; font-weight: 600; opacity: .85; }
 

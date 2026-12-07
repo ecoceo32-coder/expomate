@@ -39,7 +39,7 @@ tree = ET.parse(sm_path)
 ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 locs = [u.find("s:loc", ns).text for u in tree.getroot().findall("s:url", ns)]
 check("sitemap well-formed", True, f"{len(locs)} urls")
-check("sitemap has 9 urls", len(locs) == 9, locs)
+check("sitemap has 10 urls", len(locs) == 10, locs)
 expected = {
     "https://expomate.co.kr/": "index.html",
     "https://expomate.co.kr/exhibitions/": "exhibitions/index.html",
@@ -50,6 +50,7 @@ expected = {
     "https://expomate.co.kr/blog/exhibition-proxy-guide/": "blog/exhibition-proxy-guide/index.html",
     "https://expomate.co.kr/blog/ces-2027-remote-scouting/": "blog/ces-2027-remote-scouting/index.html",
     "https://expomate.co.kr/blog/b2b-exhibition-roi-cost/": "blog/b2b-exhibition-roi-cost/index.html",
+    "https://expomate.co.kr/coordinators.html": "coordinators.html",
 }
 check("sitemap urls match pages", set(locs) == set(expected), locs)
 
@@ -174,6 +175,72 @@ for rel, qcount in [
     check(f"{rel}: FAQ count {qcount}", len(fp["mainEntity"]) == qcount, len(fp["mainEntity"]))
     check(f"{rel}: has CTA", bool(page.select_one(".article-cta a")), page.select_one(".article-cta a").get("href") if page.select_one(".article-cta a") else None)
     check(f"{rel}: has table", bool(page.select(".table-wrap table")), len(page.select(".table-wrap table")))
+
+fails = [r for r in results if not r["ok"]]
+
+# ---------- 연락처 정리(2026-12-08): 전화·카카오톡 0건 / 이메일 표기 ----------
+import glob
+
+SCAN_EXT = (".html", ".js", ".json", ".xml", ".txt", ".css")
+BANNED = ["3445-0599", "3445", "tel:", "pf.kakao.com", "open.kakao.com",
+          "카카오톡", "카톡", "대표전화", "전화 문의", "전화 상담"]
+skip_dirs = {".git", "work", "shots", "evidence", "tool-results"}
+# 배포되는 파일 = git 추적 파일만 대상으로 한다(작업용 임시 파일 제외)
+import subprocess
+
+tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+scan_files = [os.path.join(ROOT, p) for p in tracked
+              if p.endswith(SCAN_EXT) and os.path.exists(os.path.join(ROOT, p))]
+
+hits = []
+for fp in scan_files:
+    rel = os.path.relpath(fp, ROOT)
+    if os.path.basename(rel).startswith("verify_"):
+        continue  # 검사 보고서는 배포 문서가 아니다
+    body = open(fp, encoding="utf-8", errors="ignore").read()
+    for token in BANNED:
+        if token in body:
+            hits.append(rel)
+            break
+check("연락처 정리: 전화·카카오톡 문자열 0건", not hits, sorted(set(hits)))
+
+ALL_HTML = [p for p in tracked
+            if p.endswith(".html") and os.path.exists(os.path.join(ROOT, p))
+            and not os.path.basename(p).startswith(("google", "naver"))]
+no_mail = []
+for rel in ALL_HTML:
+    body = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+    if "ecoceo32@gmail.com" not in body:
+        no_mail.append(rel)
+check("모든 페이지에 이메일 표기", not no_mail, no_mail)
+
+# ---------- 메뉴: 코디·통역 현황(/coordinators.html) ----------
+menu_bad = []
+for rel in ALL_HTML:
+    page = soup_of(rel)
+    nav = page.select_one("#main-nav")
+    if nav is None:
+        continue  # thanks 페이지 등 내비 없는 페이지
+    nav_ok = any(a.get_text(strip=True) == "코디·통역 현황" and a.get("href", "").endswith("coordinators.html")
+                 for a in nav.find_all("a", href=True))
+    foot = page.select_one(".footer-links")
+    foot_ok = any(a.get_text(strip=True) == "코디·통역 현황" and a.get("href", "").endswith("coordinators.html")
+                  for a in foot.find_all("a", href=True)) if foot else False
+    if not (nav_ok and foot_ok):
+        menu_bad.append(f"{rel} nav={nav_ok} footer={foot_ok}")
+check("모든 페이지 내비·푸터에 '코디·통역 현황' 1개", not menu_bad, menu_bad)
+check("모든 페이지 이메일 문의 링크", all(
+    "mailto:ecoceo32@gmail.com" in open(os.path.join(ROOT, rel), encoding="utf-8").read() for rel in ALL_HTML), "")
+
+# ---------- coordinators.html 색인 허용 ----------
+coord = soup_of("coordinators.html")
+robots_meta = coord.find("meta", attrs={"name": "robots"})
+canon = coord.find("link", attrs={"rel": "canonical"})
+check("coordinators robots noindex 제거", robots_meta is None or "noindex" not in (robots_meta.get("content") or ""),
+      robots_meta.get("content") if robots_meta else "none")
+check("coordinators canonical", canon is not None and canon.get("href") == "https://expomate.co.kr/coordinators.html",
+      canon.get("href") if canon else None)
+check("coordinators 사이트맵 포함", "https://expomate.co.kr/coordinators.html" in locs, len(locs))
 
 fails = [r for r in results if not r["ok"]]
 print(f"\n{len(results) - len(fails)}/{len(results)} passed")

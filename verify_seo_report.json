@@ -2,10 +2,10 @@
  {
   "check": "sitemap well-formed",
   "ok": true,
-  "detail": "9 urls"
+  "detail": "10 urls"
  },
  {
-  "check": "sitemap has 9 urls",
+  "check": "sitemap has 10 urls",
   "ok": true,
   "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/exhibitions/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/ces-2027-proxy-visit-cost/', 'https://expomate.co.kr/blog/booth-visit-priority/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-2027-remote-scouting/', 'https://expomate.co.kr/blog/b2b-exhibition-roi-cost/', 'https://expomate.co.k"
  },
@@ -347,12 +347,12 @@
  {
   "check": "home nav order front",
   "ok": true,
-  "detail": "['소개', 'CES 2027', '패키지·가격', '전시회 일정', '전시회 정보', '현장 리포트', 'FAQ', '블로그', '코디·통역 지원', '대리참관 신청']"
+  "detail": "['소개', 'CES 2027', '패키지·가격', '전시회 일정', '전시회 정보', '현장 리포트', 'FAQ', '블로그', '코디·통역 지원', '코디·통역 현황', '대리참관 신청']"
  },
  {
   "check": "home nav order",
   "ok": true,
-  "detail": "['소개', 'CES 2027', '패키지·가격', '전시회 일정', '전시회 정보', '현장 리포트', 'FAQ', '블로그', '코디·통역 지원', '대리참관 신청']"
+  "detail": "['소개', 'CES 2027', '패키지·가격', '전시회 일정', '전시회 정보', '현장 리포트', 'FAQ', '블로그', '코디·통역 지원', '코디·통역 현황', '대리참관 신청']"
  },
  {
   "check": "home visible FAQ = 7",
@@ -478,5 +478,40 @@
   "check": "blog/b2b-exhibition-roi-cost/index.html: has table",
   "ok": true,
   "detail": "2"
+ },
+ {
+  "check": "연락처 정리: 전화·카카오톡 문자열 0건",
+  "ok": false,
+  "detail": "['kimjungwon_sheet_row.json :: 카톡', '_tools/i18n/strings.txt :: 3445-0599', '_tools/i18n/strings.txt :: 3445', '_tools/i18n/strings.txt :: pf.kakao.com', '_tools/i18n/strings.txt :: 카카오톡', '_tools/i18n/strings.txt :: 대표전화']"
+ },
+ {
+  "check": "모든 페이지에 이메일 표기",
+  "ok": false,
+  "detail": "['google71d4176460fa91ba.html', 'naver5518eef0ad57ee30d3a0982967b81768.html']"
+ },
+ {
+  "check": "모든 페이지 내비·푸터에 '코디·통역 현황' 1개",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "모든 페이지 이메일 문의 링크",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "check": "coordinators robots noindex 제거",
+  "ok": true,
+  "detail": "none"
+ },
+ {
+  "check": "coordinators canonical",
+  "ok": true,
+  "detail": "https://expomate.co.kr/coordinators.html"
+ },
+ {
+  "check": "coordinators 사이트맵 포함",
+  "ok": true,
+  "detail": "10"
  }
 ]

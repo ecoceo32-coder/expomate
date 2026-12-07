@@ -286,6 +286,10 @@ with sync_playwright() as p:
             us: document.querySelectorAll('.coord-table[data-group=\"us\"] tbody tr').length
         },
         robots: (document.querySelector('meta[name=robots]') || {}).content || '',
+        canonical: (document.querySelector('link[rel=canonical]') || {}).href || '',
+        navCount: Array.from(document.querySelectorAll('.main-nav a')).filter(a => (a.getAttribute('href') || '').endsWith('coordinators.html')).length,
+        footCount: Array.from(document.querySelectorAll('.footer-links a')).filter(a => (a.getAttribute('href') || '').endsWith('coordinators.html')).length,
+        menuText: Array.from(document.querySelectorAll('.main-nav a')).map(a => a.textContent.trim()),
         navLinks: Array.from(document.querySelectorAll('.main-nav a, .footer-links a')).map(a => a.getAttribute('href') || ''),
         bodyText: document.querySelector('main').innerText
     })""")
@@ -307,8 +311,10 @@ with sync_playwright() as p:
     check("coordinators no contact strings", not leak, leak[:5])
     emoji = re.findall("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\u2b00-\u2bff\ufe0f]", head["bodyText"])
     check("coordinators no emoji", not emoji, emoji[:5])
-    check("coordinators noindex", "noindex" in head["robots"], head["robots"])
-    check("coordinators not in nav/footer links", not any("coordinators" in h for h in head["navLinks"]), head["navLinks"])
+    check("coordinators indexable (noindex 해제)", "noindex" not in head["robots"], head["robots"] or "none")
+    check("coordinators canonical", head["canonical"] == "https://expomate.co.kr/coordinators.html", head["canonical"])
+    check("coordinators 내비·푸터 링크 1개씩", head["navCount"] == 1 and head["footCount"] == 1, (head["navCount"], head["footCount"]))
+    check("coordinators 메뉴 항목 '코디·통역 현황'", "코디·통역 현황" in head["menuText"] and head["menuText"].index("코디·통역 현황") == head["menuText"].index("코디·통역 지원") + 1, head["menuText"])
     check("coordinators console clean", not cerr, cerr[:3])
 
     cp.screenshot(path="work/expomate/shots/coordinators-desktop-1280.png")
@@ -360,8 +366,67 @@ with sync_playwright() as p:
     check("coordinators.json masked + no contact", all(re.fullmatch(r"[가-힣A-Za-z]\*\*", p["name"]) for p in j["people"]) and not re.search(r"@|010-|https?://", jdata), True)
     sm = jp.goto("http://127.0.0.1:8781/sitemap.xml", wait_until="load", timeout=30000)
     sm_txt = jp.evaluate("() => document.body.innerText")
-    check("coordinators not in sitemap", "coordinators" not in sm_txt, sm_txt[:60])
+    check("coordinators in sitemap", "coordinators.html" in sm_txt, sm_txt[:80])
     jctx.close()
+
+    # ---------- 전화·카카오톡 제거 · 이메일 노출 · 메뉴 항목 (라이브) ----------
+    PAGES_CHK = ["/", "/exhibitions/", "/blog/", "/blog/exhibition-proxy-guide/", "/blog/ces-2027-remote-scouting/",
+                 "/blog/ces-2027-proxy-visit-cost/", "/blog/b2b-exhibition-roi-cost/", "/blog/booth-visit-priority/",
+                 "/recruit/", "/coordinators.html", "/thanks.html", "/recruit/thanks.html"]
+    BANNED = ["3445", "tel:", "pf.kakao.com", "open.kakao.com", "카카오", "카톡", "대표전화"]
+    cctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="ko-KR")
+    cpage = cctx.new_page()
+    bad_contact, no_mail, menu_bad, menu_absent = [], [], [], []
+    for path in PAGES_CHK:
+        resp = cpage.goto(BASE.rstrip("/") + path, wait_until="load", timeout=45000)
+        cpage.wait_for_timeout(300)
+        st = cpage.evaluate("() => ({html: document.documentElement.outerHTML, text: document.body.innerText, status: 0})")
+        hits = [b for b in BANNED if b in st["html"] or b in st["text"]]
+        if hits or resp is None or resp.status != 200:
+            bad_contact.append((path, hits, resp.status if resp else None))
+        if "ecoceo32@gmail.com" not in st["html"]:
+            no_mail.append(path)
+        if path in ("/thanks.html", "/recruit/thanks.html"):
+            continue
+        nav = cpage.evaluate("""() => {
+            const links = [...document.querySelectorAll('.main-nav a')];
+            const labels = links.map(a => a.textContent.trim());
+            const idx = labels.indexOf('코디·통역 현황');
+            return {labels, idx, href: idx >= 0 ? links[idx].getAttribute('href') : '', prev: idx > 0 ? labels[idx-1] : ''};
+        }""")
+        if nav["idx"] < 0 or not nav["href"].endswith("coordinators.html"):
+            menu_absent.append(path)
+        elif nav["prev"] != "코디·통역 지원":
+            menu_bad.append((path, nav["labels"]))
+    check("라이브: 전화·카카오톡 문자열 0건 · 전 페이지 200", not bad_contact, bad_contact[:5])
+    check("라이브: 전 페이지 이메일 노출", not no_mail, no_mail)
+    check("라이브: 전 페이지 내비에 '코디·통역 현황'", not menu_absent, menu_absent)
+    check("라이브: 메뉴 위치가 '코디·통역 지원' 바로 다음", not menu_bad, menu_bad[:3])
+
+    # 좌석 스크린샷: 데스크톱 헤더·푸터, 모바일 햄버거 메뉴·푸터
+    cpage.goto(BASE, wait_until="load", timeout=45000)
+    cpage.wait_for_timeout(500)
+    cpage.screenshot(path="work/expomate/shots/contact-desktop-header-1280.png", clip={"x": 0, "y": 0, "width": 1280, "height": 110})
+    cpage.evaluate("document.querySelector('.site-footer').scrollIntoView({block:'end'})")
+    cpage.wait_for_timeout(400)
+    cpage.screenshot(path="work/expomate/shots/contact-desktop-footer-1280.png")
+    cctx.close()
+
+    mctx2 = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale="ko-KR")
+    mp2 = mctx2.new_page()
+    mp2.goto(BASE, wait_until="load", timeout=45000)
+    mp2.wait_for_timeout(500)
+    mp2.click("#nav-toggle")
+    mp2.wait_for_timeout(400)
+    mp2.screenshot(path="work/expomate/shots/contact-mobile-390-menu.png")
+    mp2.click("#nav-toggle")
+    mp2.wait_for_timeout(300)
+    mp2.evaluate("document.querySelector('.site-footer').scrollIntoView({block:'end'})")
+    mp2.wait_for_timeout(400)
+    mp2.screenshot(path="work/expomate/shots/contact-mobile-390-footer.png")
+    ov2 = mp2.evaluate("() => ({s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth})")
+    check("모바일 390 가로 넘침 없음(연락처 정리 후)", ov2["s"] <= ov2["c"] + 1, ov2)
+    mctx2.close()
 
     browser.close()
 
