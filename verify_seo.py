@@ -98,15 +98,24 @@ for rel in PAGES:
         except Exception as e:
             check(f"{rel}: JSON-LD #{i+1} parses", False, str(e))
 
-    # links
+    # links (내부 링크는 확장자 없는 디렉터리 URL만 — /index.html 링크는 중복 URL을 만든다)
     broken = []
+    html_links = []
     for a in page.find_all("a", href=True):
         href = a["href"].strip()
         if not href or href.startswith(("http://", "https://", "mailto:", "tel:")):
             continue
-        path, _, frag = href.partition("#")
+        path = href.split("#")[0].split("?")[0]
+        frag = href.partition("#")[2]
         base = os.path.dirname(os.path.join(ROOT, rel))
-        if path in ("", "./"):
+        if path.endswith("index.html"):
+            html_links.append(href)
+        if path.startswith("/"):
+            rel_path = path.lstrip("/")
+            target = os.path.normpath(os.path.join(ROOT, rel_path)) if rel_path else ROOT
+            if path.endswith("/") or not rel_path:
+                target = os.path.join(target, "index.html")
+        elif path in ("", "./"):
             target = os.path.join(base, "index.html") if rel.startswith("blog") else os.path.join(ROOT, "index.html")
         elif path.endswith("/"):
             target = os.path.normpath(os.path.join(base, path, "index.html"))
@@ -120,6 +129,7 @@ for rel in PAGES:
             if not tpage.find(id=frag):
                 broken.append(href + " (anchor missing)")
     check(f"{rel}: internal links", not broken, broken[:8])
+    check(f"{rel}: no index.html links", not html_links, html_links[:5])
 
 # ---------- home specifics ----------
 home = soup_of("index.html")

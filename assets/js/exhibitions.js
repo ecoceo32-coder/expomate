@@ -163,7 +163,7 @@
     var name = item.name + (item.name_en ? " (" + item.name_en + ")" : "");
     var q = "expo=" + encodeURIComponent(name);
     if (state.tab === "overseas") q += "&type=overseas";
-    return "../index.html?" + q + "#apply";
+    return "/?" + q + "#apply";
   }
 
   function titleOf(item) {

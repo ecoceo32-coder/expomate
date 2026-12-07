@@ -65,6 +65,11 @@
   "detail": "[]"
  },
  {
+  "check": "index.html: no index.html links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
   "check": "thanks.html: title length",
   "ok": true,
   "detail": "20 / 신청이 접수되었습니다 | 엑스포메이트"
@@ -81,6 +86,11 @@
  },
  {
   "check": "thanks.html: internal links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "thanks.html: no index.html links",
   "ok": true,
   "detail": "[]"
  },
@@ -130,6 +140,11 @@
   "detail": "[]"
  },
  {
+  "check": "blog/index.html: no index.html links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
   "check": "blog/exhibition-proxy-guide/index.html: title length",
   "ok": true,
   "detail": "42 / 전시회 대리참관 완전 가이드 — 신청 전에 알아야 할 7가지 | 엑스포메이트"
@@ -171,6 +186,11 @@
  },
  {
   "check": "blog/exhibition-proxy-guide/index.html: internal links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/exhibition-proxy-guide/index.html: no index.html links",
   "ok": true,
   "detail": "[]"
  },
@@ -220,6 +240,11 @@
   "detail": "[]"
  },
  {
+  "check": "blog/ces-2027-remote-scouting/index.html: no index.html links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
   "check": "blog/ces-2027-proxy-visit-cost/index.html: title length",
   "ok": true,
   "detail": "51 / CES 2027 대리참관 비용 — 라이트 150만·스탠다드 200만 원 비교 | 엑스포메이트"
@@ -265,6 +290,11 @@
   "detail": "[]"
  },
  {
+  "check": "blog/ces-2027-proxy-visit-cost/index.html: no index.html links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
   "check": "blog/b2b-exhibition-roi-cost/index.html: title length",
   "ok": true,
   "detail": "50 / 직원 출장 vs 전시회 대리참관 — 41만원과 30만원, 무엇이 더 남을까 | 엑스포메이트"
@@ -306,6 +336,11 @@
  },
  {
   "check": "blog/b2b-exhibition-roi-cost/index.html: internal links",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "blog/b2b-exhibition-roi-cost/index.html: no index.html links",
   "ok": true,
   "detail": "[]"
  },
@@ -362,7 +397,7 @@
  {
   "check": "blog/exhibition-proxy-guide/index.html: has CTA",
   "ok": true,
-  "detail": "../../index.html#apply"
+  "detail": "/#apply"
  },
  {
   "check": "blog/exhibition-proxy-guide/index.html: has table",
@@ -387,7 +422,7 @@
  {
   "check": "blog/ces-2027-remote-scouting/index.html: has CTA",
   "ok": true,
-  "detail": "../../index.html#apply"
+  "detail": "/#apply"
  },
  {
   "check": "blog/ces-2027-remote-scouting/index.html: has table",
@@ -412,7 +447,7 @@
  {
   "check": "blog/ces-2027-proxy-visit-cost/index.html: has CTA",
   "ok": true,
-  "detail": "../../index.html#ces"
+  "detail": "/#ces"
  },
  {
   "check": "blog/ces-2027-proxy-visit-cost/index.html: has table",
@@ -437,7 +472,7 @@
  {
   "check": "blog/b2b-exhibition-roi-cost/index.html: has CTA",
   "ok": true,
-  "detail": "../../index.html#calculator"
+  "detail": "/#calculator"
  },
  {
   "check": "blog/b2b-exhibition-roi-cost/index.html: has table",
