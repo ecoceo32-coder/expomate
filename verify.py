@@ -295,10 +295,15 @@ with sync_playwright() as p:
     })""")
     check("coordinators h1", "코디·통역 인력" in head["h1"], head["h1"])
     check("coordinators intro 2~3 sentences", head["lead"].count(".") >= 2 and "국내" in head["lead"] and "미주" in head["lead"], head["lead"][:80])
-    check("coordinators two sections", head["h2s"] == ["국내 인력 24명", "미주 현지 인력 6명"], head["h2s"])
+    expect_counts = json.load(open(os.path.join(ROOT, "data/coordinators.json")))["people"]
+    exp = {}
+    for p_ in expect_counts:
+        exp[p_["group"]] = exp.get(p_["group"], 0) + 1
+    exp_total = len(expect_counts)
+    check("coordinators two sections", head["h2s"] == [f"국내 인력 {exp['domestic']}명", f"미주 현지 인력 {exp['us']}명"], head["h2s"])
     check("coordinators columns", head["cols"] == ["이름", "지역", "경력연수", "경력내용"] and head["colsUs"] == head["cols"], head["cols"])
-    check("coordinators counts 24/6 = 30", head["counts"] == {"domestic": 24, "us": 6}, head["counts"])
-    check("coordinators rendered from json", head["src"] == "json" and len(head["rows"]) == 30, head["src"])
+    check(f"coordinators counts {exp['domestic']}/{exp['us']} = {exp_total}", head["counts"] == {"domestic": exp["domestic"], "us": exp["us"]}, head["counts"])
+    check("coordinators rendered from json", head["src"] == "json" and len(head["rows"]) == exp_total, head["src"])
     names = [r[0] for r in head["rows"]]
     mask_ok = all(re.fullmatch(r"[가-힣A-Za-z]\*\*", n) for n in names)
     check("coordinators names masked (성1자 + **)", mask_ok, [n for n in names if not re.fullmatch(r"[가-힣A-Za-z]\*\*", n)][:5])
@@ -329,7 +334,7 @@ with sync_playwright() as p:
         rows: document.querySelectorAll('.coord-table tbody tr').length,
         first: document.querySelector('.coord-table tbody tr td') ? document.querySelector('.coord-table tbody tr td').innerText.trim() : ''
     })""")
-    check("coordinators static rows without JS", st["rows"] == 30 and st["first"].endswith("**"), st)
+    check("coordinators static rows without JS", st["rows"] == exp_total and st["first"].endswith("**"), st)
     nctx.close()
 
     # 모바일 390 — 카드형 접힘 + 가로 넘침 없음
@@ -362,7 +367,7 @@ with sync_playwright() as p:
     jr = jp.goto("http://127.0.0.1:8781/data/coordinators.json", wait_until="load", timeout=45000)
     jdata = jp.evaluate("() => document.body.innerText")
     j = json.loads(jdata)
-    check("coordinators.json 200 + 30 people", jr.status == 200 and len(j["people"]) == 30, len(j["people"]))
+    check(f"coordinators.json 200 + {exp_total} people", jr.status == 200 and len(j["people"]) == exp_total, len(j["people"]))
     check("coordinators.json masked + no contact", all(re.fullmatch(r"[가-힣A-Za-z]\*\*", p["name"]) for p in j["people"]) and not re.search(r"@|010-|https?://", jdata), True)
     sm = jp.goto("http://127.0.0.1:8781/sitemap.xml", wait_until="load", timeout=30000)
     sm_txt = jp.evaluate("() => document.body.innerText")
@@ -370,7 +375,7 @@ with sync_playwright() as p:
     jctx.close()
 
     # ---------- 전화·카카오톡 제거 · 이메일 노출 · 메뉴 항목 (라이브) ----------
-    PAGES_CHK = ["/", "/exhibitions/", "/blog/", "/blog/exhibition-proxy-guide/", "/blog/ces-2027-remote-scouting/",
+    PAGES_CHK = ["/", "/terms.html", "/exhibitions/", "/blog/", "/blog/exhibition-proxy-guide/", "/blog/ces-2027-remote-scouting/",
                  "/blog/ces-2027-proxy-visit-cost/", "/blog/b2b-exhibition-roi-cost/", "/blog/booth-visit-priority/",
                  "/recruit/", "/coordinators.html", "/thanks.html", "/recruit/thanks.html"]
     BANNED = ["3445", "tel:", "pf.kakao.com", "open.kakao.com", "카카오", "카톡", "대표전화",
@@ -428,6 +433,123 @@ with sync_playwright() as p:
     ov2 = mp2.evaluate("() => ({s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth})")
     check("모바일 390 가로 넘침 없음(연락처 정리 후)", ov2["s"] <= ov2["c"] + 1, ov2)
     mctx2.close()
+
+    # ---------- 이용약관(terms.html) ----------
+    tctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="ko-KR")
+    tp = tctx.new_page()
+    terr = []
+    tp.on("console", lambda m: terr.append(f"{m.type}: {m.text}") if m.type == "error" else None)
+    tresp = tp.goto(BASE + "terms.html", wait_until="load", timeout=45000)
+    tp.evaluate("document.documentElement.style.scrollBehavior = 'auto'")
+    tp.wait_for_timeout(500)
+    check("terms HTTP 200", tresp is not None and tresp.status == 200, tresp.status if tresp else "no response")
+    tst = tp.evaluate("""() => {
+        const arts = [...document.querySelectorAll('article.legal-article')];
+        const heads = arts.map(a => (a.querySelector('h2') || {}).innerText || '').map(s => s.replace(/\\s+/g,' ').trim());
+        const clauses = heads.filter(h => /^제\\d+조/.test(h));
+        const biz = document.querySelector('.legal-biz') ? document.querySelector('.legal-biz').innerText.replace(/\\s+/g,' ') : '';
+        const canon = (document.querySelector('link[rel=canonical]') || {}).href || '';
+        const ogurl = (document.querySelector('meta[property=\"og:url\"]') || {}).content || '';
+        const robots = (document.querySelector('meta[name=robots]') || {}).content || '';
+        const html = document.documentElement.outerHTML;
+        const toc = [...document.querySelectorAll('nav.legal-toc a')].map(a => a.getAttribute('href'));
+        const closings = [...document.querySelectorAll('article#addendum p')].map(p => p.innerText.trim());
+        return {nArts: arts.length, heads, nClauses: clauses.length, biz, canon, ogurl, robots,
+                tel: html.includes('tel:'), kakao: html.includes('카카오톡') || html.includes('카톡'),
+                old: html.includes('3445-0599') || html.includes('3445'), toc, closings,
+                h1: (document.querySelector('h1') || {}).innerText || '',
+                overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth};
+    }""")
+    check("terms 조문 14개 렌더(부칙 1개 별도)", tst["nClauses"] == 14 and tst["nArts"] == 15, (tst["nClauses"], tst["nArts"]))
+    check("terms 조문 번호 1~14 순서",
+          [h.split()[0] for h in tst["heads"][:14]] == [f"제{i}조" for i in range(1, 15)], tst["heads"][:3])
+    check("terms 부칙 렌더", tst["heads"][-1] == "부칙" and len(tst["closings"]) == 3, (tst["heads"][-1:], tst["closings"]))
+    biz_ok = all(t in tst["biz"] for t in ["글로벌씨엔에스", "정주필", "211-08-02448",
+                                           "제2012-서울서초-1425호", "강남대로 365, 1709호", "ecoceo32@gmail.com"])
+    check("terms 사업자 정보·이메일 표시", biz_ok, tst["biz"][:120])
+    check("terms 전화(tel:)·카톡·3445 0건", not tst["tel"] and not tst["kakao"] and not tst["old"],
+          (tst["tel"], tst["kakao"], tst["old"]))
+    check("terms canonical = og:url",
+          tst["canon"] == "https://expomate.co.kr/terms.html" and tst["ogurl"] == tst["canon"],
+          (tst["canon"], tst["ogurl"]))
+    check("terms 검색 노출 허용", "noindex" not in tst["robots"], tst["robots"])
+    check("terms 목차 15개 앵커", len(tst["toc"]) == 15 and all(h.startswith("#") for h in tst["toc"]), tst["toc"][:3])
+    check("terms 데스크톱 가로 넘침 없음", tst["overflow"] <= 1, tst["overflow"])
+
+    # 목차 앵커 클릭 → 해당 조문으로 이동(고정 헤더에 가리지 않음)
+    tp.click('nav.legal-toc a[href="#article-8"]')
+    tp.wait_for_timeout(700)
+    anchor = tp.evaluate("""() => {
+        const el = document.getElementById('article-8');
+        const r = el.getBoundingClientRect();
+        const hh = document.querySelector('.site-header').getBoundingClientRect().height;
+        return {hash: location.hash, top: Math.round(r.top), header: Math.round(hh), visible: r.top < window.innerHeight};
+    }""")
+    check("terms 목차 앵커 이동(#article-8)",
+          anchor["hash"] == "#article-8" and anchor["visible"] and -2 <= anchor["top"] <= anchor["header"] + 60, anchor)
+    check("terms console clean", not terr, terr[:3])
+    tp.evaluate("window.scrollTo(0,0)")
+    tp.wait_for_timeout(500)
+    tp.screenshot(path="work/expomate/shots/terms-desktop-1280-top.png")
+    tp.click('nav.legal-toc a[href="#article-8"]')
+    tp.wait_for_timeout(600)
+    tp.screenshot(path="work/expomate/shots/terms-desktop-1280-article8.png")
+    tp.evaluate("window.scrollTo(0,0)")
+    tp.wait_for_timeout(400)
+    tp.screenshot(path="work/expomate/shots/terms-desktop-1280-full.png", full_page=True)
+    tctx.close()
+
+    # 전 페이지 푸터 '이용약관' 링크(눌러서 이동되는지 포함)
+    FOOT_PAGES = ["/", "/coordinators.html", "/exhibitions/", "/recruit/", "/thanks.html",
+                  "/recruit/thanks.html", "/blog/", "/blog/exhibition-proxy-guide/",
+                  "/blog/ces-2027-remote-scouting/", "/blog/ces-2027-proxy-visit-cost/",
+                  "/blog/b2b-exhibition-roi-cost/", "/blog/booth-visit-priority/"]
+    fctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="ko-KR")
+    fp = fctx.new_page()
+    no_link = []
+    for path in FOOT_PAGES:
+        r = fp.goto(BASE.rstrip("/") + path, wait_until="load", timeout=45000)
+        fp.wait_for_timeout(250)
+        st = fp.evaluate("""() => {
+            const as = [...document.querySelectorAll('.footer-legal a, .footer-links a')];
+            const hit = as.filter(a => a.textContent.trim() === '이용약관');
+            return {count: hit.length, href: hit.length ? hit[0].getAttribute('href') : '', status: 0};
+        }""")
+        if (r is None or r.status != 200) or st["count"] < 1 or not st["href"].endswith("/terms.html"):
+            no_link.append((path, st, r.status if r else None))
+    check("전 페이지 푸터 '이용약관' 링크", not no_link, no_link[:4])
+
+    fp.goto(BASE + "coordinators.html", wait_until="load", timeout=45000)
+    fp.wait_for_timeout(300)
+    fp.click('.footer-legal a[href="/terms.html"]')
+    fp.wait_for_load_state("load")
+    fp.wait_for_timeout(400)
+    st = fp.evaluate("() => ({path: location.pathname, h1: (document.querySelector('h1')||{}).innerText||''})")
+    check("푸터 링크 클릭 → /terms.html 이동", st["path"] == "/terms.html" and "이용약관" in st["h1"], st)
+    fctx.close()
+
+    # 모바일 390 — 약관 페이지
+    tmctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True, locale="ko-KR")
+    tmp = tmctx.new_page()
+    tmp.goto(BASE + "terms.html", wait_until="load", timeout=45000)
+    tmp.evaluate("document.documentElement.style.scrollBehavior = 'auto'")
+    tmp.wait_for_timeout(700)
+    st = tmp.evaluate("""() => {
+        const ov = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        const toc = getComputedStyle(document.querySelector('nav.legal-toc')).position;
+        const cols = getComputedStyle(document.querySelector('.legal-layout')).gridTemplateColumns.split(' ').length;
+        return {ov, toc, cols, tocLinks: document.querySelectorAll('nav.legal-toc a').length};
+    }""")
+    check("terms 모바일 390 가로 넘침 없음", st["ov"] <= 1, st)
+    check("terms 모바일 목차·본문 1단", st["cols"] == 1 and st["toc"] == "static" and st["tocLinks"] == 15, st)
+    tmp.screenshot(path="work/expomate/shots/terms-mobile-390-top.png")
+    tmp.evaluate("document.getElementById('article-8').scrollIntoView()")
+    tmp.wait_for_timeout(400)
+    tmp.screenshot(path="work/expomate/shots/terms-mobile-390-article8.png")
+    tmp.evaluate("window.scrollTo(0,0)")
+    tmp.wait_for_timeout(400)
+    tmp.screenshot(path="work/expomate/shots/terms-mobile-390-full.png", full_page=True)
+    tmctx.close()
 
     browser.close()
 

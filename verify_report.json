@@ -163,12 +163,12 @@
   {
    "check": "blog article opens",
    "ok": true,
-   "detail": "{'url': '/blog/exhibition-proxy-guide/', 'h1': '전시회 대리참관 완전 가이드 — 신청 전에 알아야 할 7가지', 'cta': '../../index.html#apply'}"
+   "detail": "{'url': '/blog/exhibition-proxy-guide/', 'h1': '전시회 대리참관 완전 가이드 — 신청 전에 알아야 할 7가지', 'cta': '/#apply'}"
   },
   {
    "check": "article CTA points to apply",
    "ok": true,
-   "detail": "{'url': '/blog/exhibition-proxy-guide/', 'h1': '전시회 대리참관 완전 가이드 — 신청 전에 알아야 할 7가지', 'cta': '../../index.html#apply'}"
+   "detail": "{'url': '/blog/exhibition-proxy-guide/', 'h1': '전시회 대리참관 완전 가이드 — 신청 전에 알아야 할 7가지', 'cta': '/#apply'}"
   },
   {
    "check": "blog console clean",
@@ -203,7 +203,7 @@
   {
    "check": "coordinators two sections",
    "ok": true,
-   "detail": "['국내 인력 24명', '미주 현지 인력 6명']"
+   "detail": "['국내 인력 24명', '미주 현지 인력 8명']"
   },
   {
    "check": "coordinators columns",
@@ -211,9 +211,9 @@
    "detail": "['이름', '지역', '경력연수', '경력내용']"
   },
   {
-   "check": "coordinators counts 24/6 = 30",
+   "check": "coordinators counts 24/8 = 32",
    "ok": true,
-   "detail": "{'domestic': 24, 'us': 6}"
+   "detail": "{'domestic': 24, 'us': 8}"
   },
   {
    "check": "coordinators rendered from json",
@@ -246,14 +246,24 @@
    "detail": "[]"
   },
   {
-   "check": "coordinators noindex",
+   "check": "coordinators indexable (noindex 해제)",
    "ok": true,
-   "detail": "noindex,follow"
+   "detail": "none"
   },
   {
-   "check": "coordinators not in nav/footer links",
+   "check": "coordinators canonical",
    "ok": true,
-   "detail": "['index.html#about', 'index.html#pricing', 'index.html#schedule', 'exhibitions/', 'index.html#reports', 'index.html#faq', 'blog/', 'recruit/', 'index.html#apply', 'index.html#about', 'index.html#pricing', 'index.html#schedule', 'index.html#reports', 'index.html#faq', 'blog/', 'recruit/', 'https://pf"
+   "detail": "https://expomate.co.kr/coordinators.html"
+  },
+  {
+   "check": "coordinators 내비·푸터 링크 1개씩",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "check": "coordinators 메뉴 항목 '코디·통역 현황'",
+   "ok": true,
+   "detail": "['소개', '패키지·가격', '전시회 일정', '전시회 정보', '현장 리포트', 'FAQ', '블로그', '코디·통역 지원', '코디·통역 현황', '대리참관 신청']"
   },
   {
    "check": "coordinators console clean",
@@ -263,7 +273,7 @@
   {
    "check": "coordinators static rows without JS",
    "ok": true,
-   "detail": "{'rows': 30, 'first': '강**'}"
+   "detail": "{'rows': 32, 'first': '강**'}"
   },
   {
    "check": "coordinators mobile no overflow",
@@ -276,9 +286,9 @@
    "detail": "{'ov': 390, 'cw': 390, 'theadHidden': True, 'rowDisplay': 'block', 'label': '\"이름\"'}"
   },
   {
-   "check": "coordinators.json 200 + 30 people",
+   "check": "coordinators.json 200 + 32 people",
    "ok": true,
-   "detail": "30"
+   "detail": "32"
   },
   {
    "check": "coordinators.json masked + no contact",
@@ -286,9 +296,114 @@
    "detail": "True"
   },
   {
-   "check": "coordinators not in sitemap",
+   "check": "coordinators in sitemap",
    "ok": true,
-   "detail": "This XML file does not appear to have any style information "
+   "detail": "This XML file does not appear to have any style information associated with it. "
+  },
+  {
+   "check": "라이브: 전화·카카오톡·미디어 파트너 상호 0건 · 전 페이지 200",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "라이브: 전 페이지 이메일 노출",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "라이브: 전 페이지 내비에 '코디·통역 현황'",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "라이브: 메뉴 위치가 '코디·통역 지원' 바로 다음",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "모바일 390 가로 넘침 없음(연락처 정리 후)",
+   "ok": true,
+   "detail": "{'s': 390, 'c': 390}"
+  },
+  {
+   "check": "terms HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "terms 조문 14개 렌더(부칙 1개 별도)",
+   "ok": true,
+   "detail": "(14, 15)"
+  },
+  {
+   "check": "terms 조문 번호 1~14 순서",
+   "ok": true,
+   "detail": "['제1조 (목적)', '제2조 (정의)', '제3조 (약관의 효력, 명시 및 변경)']"
+  },
+  {
+   "check": "terms 부칙 렌더",
+   "ok": true,
+   "detail": "(['부칙'], ['제1조 (시행일) 이 약관은 2026년 12월 8일부터 시행합니다.', '제2조 (경과조치) 이 약관의 시행일 전에 체결된 계약에는 체결 당시의 약관 또는 개별 계약에서 정한 바를 적용합니다.', '제3조 (다른 약관과의 관계) 개별 견적서 또는 계약서에서 이 약관과 다른 내용을 정한 경우에는 그 개별 약정이 우선합니다.'])"
+  },
+  {
+   "check": "terms 사업자 정보·이메일 표시",
+   "ok": true,
+   "detail": "상호 글로벌씨엔에스 대표자 정주필 사업자등록번호 211-08-02448 통신판매업신고 제2012-서울서초-1425호 사업장 주소 서울특별시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차) 전자우편 eco"
+  },
+  {
+   "check": "terms 전화(tel:)·카톡·3445 0건",
+   "ok": true,
+   "detail": "(False, False, False)"
+  },
+  {
+   "check": "terms canonical = og:url",
+   "ok": true,
+   "detail": "('https://expomate.co.kr/terms.html', 'https://expomate.co.kr/terms.html')"
+  },
+  {
+   "check": "terms 검색 노출 허용",
+   "ok": true,
+   "detail": "index,follow,max-image-preview:large"
+  },
+  {
+   "check": "terms 목차 15개 앵커",
+   "ok": true,
+   "detail": "['#article-1', '#article-2', '#article-3']"
+  },
+  {
+   "check": "terms 데스크톱 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "terms 목차 앵커 이동(#article-8)",
+   "ok": true,
+   "detail": "{'hash': '#article-8', 'top': 88, 'header': 72, 'visible': True}"
+  },
+  {
+   "check": "terms console clean",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "전 페이지 푸터 '이용약관' 링크",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "푸터 링크 클릭 → /terms.html 이동",
+   "ok": true,
+   "detail": "{'path': '/terms.html', 'h1': '엑스포메이트 이용약관'}"
+  },
+  {
+   "check": "terms 모바일 390 가로 넘침 없음",
+   "ok": true,
+   "detail": "{'ov': 0, 'toc': 'static', 'cols': 1, 'tocLinks': 15}"
+  },
+  {
+   "check": "terms 모바일 목차·본문 1단",
+   "ok": true,
+   "detail": "{'ov': 0, 'toc': 'static', 'cols': 1, 'tocLinks': 15}"
   }
  ],
  "console": [],

@@ -574,7 +574,8 @@
   "패키지별 결과물": "Deliverables by package",
   "사진·명함·보고서를 한 번에 정리합니다.": "Photos, business cards and a report, organized in one go.",
   "해외 전시회는 현지 통역과 함께 상담합니다.": "Overseas shows are covered together with local interpreters.",
-  "해외는 KOTRA가 있지만 국내 전시회를 전문으로 대신 도는 서비스는 없었습니다. 엑스포메이트는 코엑스·킨텍스에서 시작해, 현장을 직접 뛰는 코디·통역 인력과 함께 움직입니다.": "KOTRA covers overseas shows, but no service specialized in walking Korean exhibitions for you. ExpoMate starts at COEX and KINTEX, working with coordinators and interpreters who run the floor themselves."
+  "해외는 KOTRA가 있지만 국내 전시회를 전문으로 대신 도는 서비스는 없었습니다. 엑스포메이트는 코엑스·킨텍스에서 시작해, 현장을 직접 뛰는 코디·통역 인력과 함께 움직입니다.": "KOTRA covers overseas shows, but no service specialized in walking Korean exhibitions for you. ExpoMate starts at COEX and KINTEX, working with coordinators and interpreters who run the floor themselves.",
+  "이용약관": "Terms of Service"
  },
  "zh": {
   "엑스포메이트 | 전시회 대리참관 서비스 — 바쁜 대표님 대신, 전시장을 뜁니다": "ExpoMate | 展会代参观服务 — 替忙碌的老板跑展馆",
@@ -1143,7 +1144,8 @@
   "패키지별 결과물": "各套餐成果物",
   "사진·명함·보고서를 한 번에 정리합니다.": "照片、名片与报告一次整理。",
   "해외 전시회는 현지 통역과 함께 상담합니다.": "海外展会由当地翻译陪同洽谈。",
-  "해외는 KOTRA가 있지만 국내 전시회를 전문으로 대신 도는 서비스는 없었습니다. 엑스포메이트는 코엑스·킨텍스에서 시작해, 현장을 직접 뛰는 코디·통역 인력과 함께 움직입니다.": "海外有 KOTRA，但还没有专门代为参观国内展会的服务。ExpoMate 从 COEX、KINTEX 开始，与亲自跑现场的协调·翻译人员一起工作。"
+  "해외는 KOTRA가 있지만 국내 전시회를 전문으로 대신 도는 서비스는 없었습니다. 엑스포메이트는 코엑스·킨텍스에서 시작해, 현장을 직접 뛰는 코디·통역 인력과 함께 움직입니다.": "海外有 KOTRA，但还没有专门代为参观国内展会的服务。ExpoMate 从 COEX、KINTEX 开始，与亲自跑现场的协调·翻译人员一起工作。",
+  "이용약관": "服务条款"
  },
  "ja": {
   "엑스포메이트 | 전시회 대리참관 서비스 — 바쁜 대표님 대신, 전시장을 뜁니다": "ExpoMate | 展示会代理視察サービス — 忙しい代表に代わって会場を走ります",
@@ -1712,7 +1714,8 @@
   "패키지별 결과물": "パッケージ別の成果物",
   "사진·명함·보고서를 한 번에 정리합니다.": "写真・名刺・報告書を一度に整理します。",
   "해외 전시회는 현지 통역과 함께 상담합니다.": "海外展示会は現地通訳と共に商談します。",
-  "해외는 KOTRA가 있지만 국내 전시회를 전문으로 대신 도는 서비스는 없었습니다. 엑스포메이트는 코엑스·킨텍스에서 시작해, 현장을 직접 뛰는 코디·통역 인력과 함께 움직입니다.": "海外にはKOTRAがありますが、国内展示会を専門に代わりに回るサービスはありませんでした。ExpoMateはCOEX・KINTEXから始め、現場を自ら走るコーディネーター・通訳人材と共に動きます。"
+  "해외는 KOTRA가 있지만 국내 전시회를 전문으로 대신 도는 서비스는 없었습니다. 엑스포메이트는 코엑스·킨텍스에서 시작해, 현장을 직접 뛰는 코디·통역 인력과 함께 움직입니다.": "海外にはKOTRAがありますが、国内展示会を専門に代わりに回るサービスはありませんでした。ExpoMateはCOEX・KINTEXから始め、現場を自ら走るコーディネーター・通訳人材と共に動きます。",
+  "이용약관": "利用規約"
  },
  "vi": {
   "엑스포메이트 | 전시회 대리참관 서비스 — 바쁜 대표님 대신, 전시장을 뜁니다": "ExpoMate | Dịch vụ tham quan triển lãm thay — Chúng tôi chạy khắp sàn thay lãnh đạo bận rộn",
@@ -2281,7 +2284,8 @@
   "패키지별 결과물": "Kết quả theo gói",
   "사진·명함·보고서를 한 번에 정리합니다.": "Ảnh, danh thiếp và báo cáo được tổng hợp một lần.",
   "해외 전시회는 현지 통역과 함께 상담합니다.": "Triển lãm nước ngoài được tư vấn cùng phiên dịch địa phương.",
-  "해외는 KOTRA가 있지만 국내 전시회를 전문으로 대신 도는 서비스는 없었습니다. 엑스포메이트는 코엑스·킨텍스에서 시작해, 현장을 직접 뛰는 코디·통역 인력과 함께 움직입니다.": "Ở nước ngoài đã có KOTRA, nhưng chưa có dịch vụ chuyên tham quan triển lãm trong nước thay bạn. ExpoMate bắt đầu từ COEX và KINTEX, cùng làm việc với đội ngũ điều phối và phiên dịch trực tiếp tại hiện trường."
+  "해외는 KOTRA가 있지만 국내 전시회를 전문으로 대신 도는 서비스는 없었습니다. 엑스포메이트는 코엑스·킨텍스에서 시작해, 현장을 직접 뛰는 코디·통역 인력과 함께 움직입니다.": "Ở nước ngoài đã có KOTRA, nhưng chưa có dịch vụ chuyên tham quan triển lãm trong nước thay bạn. ExpoMate bắt đầu từ COEX và KINTEX, cùng làm việc với đội ngũ điều phối và phiên dịch trực tiếp tại hiện trường.",
+  "이용약관": "Điều khoản sử dụng"
  }
 };
   var BLOCK = {
@@ -2328,10 +2332,10 @@
   "vi": "<h4>Thông tin thu thập</h4><p>Tên công ty, người liên hệ, điện thoại, email, triển lãm, gói, số công ty và yêu cầu. Bao gồm thông tin danh thiếp thu tại chỗ (tên, công ty, số điện thoại).</p><h4>Mục đích</h4><p>Báo giá và tư vấn, thực hiện tham quan, giao kết quả. Thông tin danh thiếp chỉ dùng để chuyển cho khách hàng yêu cầu.</p><h4>Thời gian lưu</h4><p>Hủy ngay <strong>6 tháng</strong> sau khi thu thập, trừ khi pháp luật yêu cầu lâu hơn.</p><h4>Từ chối</h4><p>Bạn có thể từ chối; khi đó chúng tôi không thể nhận yêu cầu hoặc thực hiện dịch vụ.</p><p class=\"modal-small\">Mọi thắc mắc về thông tin cá nhân xin gửi email tới ecoceo32@gmail.com.</p>"
  },
  "home.refund": {
-  "en": "<ul class=\"refund-list\"><li><strong>Up to 7 days before</strong> the show: full refund.</li><li><strong>Within 7 days</strong>: we deduct staffing and preparation costs and refund the rest.</li><li><strong>On the show day</strong>: cancellation or no-show is hard to refund. If the organizer cancels, we refund in full.</li><li><strong>Overseas shows</strong> are refunded minus actual airfare and lodging already incurred.</li><li>If deliverables fall short of the agreed scope, we correct them or refund that portion.</li></ul><p class=\"modal-small\">Details are fixed in the contract and given to you in writing before payment.</p>",
-  "zh": "<ul class=\"refund-list\"><li><strong>展会7天前</strong>取消全额退款。</li><li><strong>7天以内</strong>取消扣除现场人员安排与准备费用后退款。</li><li><strong>展会当日</strong>取消或未到场难以退款。但若主办方取消活动，则全额退款。</li><li><strong>海外展会</strong>扣除机票、住宿等已发生实费后退款。</li><li>成果与约定范围不符时，予以补正或就该部分部分退款。</li></ul><p class=\"modal-small\">细则于签约时确定，付款前以书面告知。</p>",
-  "ja": "<ul class=\"refund-list\"><li><strong>展示会7日前まで</strong>のキャンセルは全額返金します。</li><li><strong>7日以内</strong>のキャンセルは現場人員の手配と準備費用を差し引いて返金します。</li><li><strong>展示会当日</strong>のキャンセル・ノーショーは返金困難です。ただし主催者の都合で中止なら全額返金します。</li><li><strong>海外展示会</strong>は航空券・宿泊など既に発生した実費を除いて返金します。</li><li>成果物が約束の範囲と異なる場合、補完または該当部分の一部返金で対応します。</li></ul><p class=\"modal-small\">詳細基準は契約時に確定し、決済前に書面で案内します。</p>",
-  "vi": "<ul class=\"refund-list\"><li><strong>Trước 7 ngày</strong>: hoàn toàn bộ.</li><li><strong>Trong 7 ngày</strong>: trừ chi phí nhân sự và chuẩn bị, hoàn phần còn lại.</li><li><strong>Ngày triển lãm</strong>: hủy hoặc không đến rất khó hoàn tiền. Nếu ban tổ chức hủy, hoàn toàn bộ.</li><li><strong>Triển lãm nước ngoài</strong>: hoàn trừ vé máy bay, khách sạn đã phát sinh.</li><li>Nếu kết quả không đúng phạm vi đã hứa, chúng tôi bổ sung hoặc hoàn phần đó.</li></ul><p class=\"modal-small\">Chi tiết được chốt khi ký hợp đồng và thông báo bằng văn bản trước khi thanh toán.</p>"
+  "en": "<ul class=\"refund-list\"><li><strong>Up to 7 days before the event day</strong>: full refund of the contract amount.</li><li><strong>6 to 3 days before</strong>: 30% of the contract amount is deducted and the rest refunded.</li><li><strong>2 to 1 day before</strong>: 50% of the contract amount is deducted and the rest refunded.</li><li><strong>On the event day</strong>: cancellation or no-show is not refunded.</li><li><strong>If we cannot perform the service for reasons attributable to us</strong>, or the contract is terminated due to <strong>force majeure</strong> (natural disaster, the organizer cancelling or postponing the show, etc.) or because the service differs from what was advertised or agreed, we refund in full.</li><li><strong>Overseas shows</strong>: actual airfare, lodging and admission costs already incurred are deducted in addition to the above.</li><li>If deliverables fall short of the agreed scope, we correct and re-deliver them; where correction does not resolve it, we refund the amount corresponding to that part.</li></ul><p class=\"modal-small\">Periods are counted from the event day and include Saturdays, Sundays and public holidays. Details follow Article 8 of the Terms of Service.</p>",
+  "zh": "<ul class=\"refund-list\"><li><strong>活动日7天前</strong>取消，全额退还合同金额。</li><li><strong>活动日6天前至3天前</strong>取消，扣除合同金额的30%后退还。</li><li><strong>活动日2天前至1天前</strong>取消，扣除合同金额的50%后退还。</li><li><strong>活动日当日</strong>取消或未到场，不予退款。</li><li>因<strong>本公司原因</strong>无法提供服务，或因<strong>不可抗力</strong>（天灾、主办方取消或延期等）、服务与标示广告或合同内容不符而解除合同时，全额退款。</li><li><strong>海外展会</strong>在上述标准之外，另行扣除已发生的机票、住宿、门票等实费。</li><li>成果未达到约定范围时，予以补正并重新提供；补正仍无法解决时，退还相应部分的金额。</li></ul><p class=\"modal-small\">期间以活动日为基准，含周六、周日及公休日计算。详情依《服务条款》第8条。</p>",
+  "ja": "<ul class=\"refund-list\"><li><strong>開催日7日前まで</strong>のキャンセルは契約金額を全額返金します。</li><li><strong>開催日6日前から3日前まで</strong>のキャンセルは契約金額の30%を差し引いて返金します。</li><li><strong>開催日2日前から1日前まで</strong>のキャンセルは契約金額の50%を差し引いて返金します。</li><li><strong>開催日当日</strong>のキャンセル・不参加は返金しません。</li><li><strong>当社の責めに帰すべき事由</strong>によりサービスを遂行できなかった場合、または<strong>不可抗力</strong>（天災、主催者の開催中止・延期等）や表示・広告・契約内容との相違により契約を解除した場合は全額返金します。</li><li><strong>海外展示会</strong>は上記に加え、既に発生した航空券・宿泊・入場料等の実費を差し引きます。</li><li>成果物が約定の範囲に満たない場合は補正して再提供し、補正で解決しない場合は該当部分に相当する金額を返金します。</li></ul><p class=\"modal-small\">期間は開催日を基準とし、土日・祝日を含めて計算します。詳細は利用規約第8条によります。</p>",
+  "vi": "<ul class=\"refund-list\"><li><strong>Trước ngày diễn ra 7 ngày</strong>: hoàn toàn bộ giá trị hợp đồng.</li><li><strong>Từ 6 đến 3 ngày trước</strong>: trừ 30% giá trị hợp đồng và hoàn phần còn lại.</li><li><strong>Từ 2 đến 1 ngày trước</strong>: trừ 50% giá trị hợp đồng và hoàn phần còn lại.</li><li><strong>Vào ngày diễn ra</strong>: hủy hoặc không tham dự thì không hoàn tiền.</li><li><strong>Nếu không thể thực hiện dịch vụ do lỗi của chúng tôi</strong>, hoặc hợp đồng bị chấm dứt do <strong>bất khả kháng</strong> (thiên tai, ban tổ chức hủy hoặc hoãn triển lãm, v.v.) hay do dịch vụ khác với nội dung quảng cáo hoặc hợp đồng, chúng tôi hoàn toàn bộ.</li><li><strong>Triển lãm nước ngoài</strong>: ngoài mức trên, trừ các chi phí thực tế đã phát sinh như vé máy bay, khách sạn, vé vào cửa.</li><li>Nếu kết quả không đạt phạm vi đã thỏa thuận, chúng tôi bổ sung và giao lại; nếu không khắc phục được, chúng tôi hoàn số tiền tương ứng với phần đó.</li></ul><p class=\"modal-small\">Thời hạn tính theo ngày diễn ra, bao gồm thứ Bảy, Chủ nhật và ngày lễ. Chi tiết theo Điều 8 của Điều khoản sử dụng.</p>"
  },
  "recruit.trackNote": {
   "en": "If both tracks suit you, choose <strong>Both</strong> in the form. We contact you individually by schedule and region.",

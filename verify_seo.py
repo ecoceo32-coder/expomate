@@ -17,6 +17,7 @@ PAGES = [
     "blog/ces-2027-remote-scouting/index.html",
     "blog/ces-2027-proxy-visit-cost/index.html",
     "blog/b2b-exhibition-roi-cost/index.html",
+    "terms.html",
 ]
 INDEXABLE = PAGES[:1] + PAGES[2:]
 
@@ -39,7 +40,7 @@ tree = ET.parse(sm_path)
 ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 locs = [u.find("s:loc", ns).text for u in tree.getroot().findall("s:url", ns)]
 check("sitemap well-formed", True, f"{len(locs)} urls")
-check("sitemap has 10 urls", len(locs) == 10, locs)
+check("sitemap has 11 urls", len(locs) == 11, locs)
 expected = {
     "https://expomate.co.kr/": "index.html",
     "https://expomate.co.kr/exhibitions/": "exhibitions/index.html",
@@ -51,6 +52,7 @@ expected = {
     "https://expomate.co.kr/blog/ces-2027-remote-scouting/": "blog/ces-2027-remote-scouting/index.html",
     "https://expomate.co.kr/blog/b2b-exhibition-roi-cost/": "blog/b2b-exhibition-roi-cost/index.html",
     "https://expomate.co.kr/coordinators.html": "coordinators.html",
+    "https://expomate.co.kr/terms.html": "terms.html",
 }
 check("sitemap urls match pages", set(locs) == set(expected), locs)
 
@@ -111,7 +113,10 @@ for rel in PAGES:
         base = os.path.dirname(os.path.join(ROOT, rel))
         if path.endswith("index.html"):
             html_links.append(href)
-        if path.startswith("/"):
+        if path == "" and frag:
+            # 같은 페이지 안의 앵커 (#article-1 등)
+            target = os.path.join(ROOT, rel)
+        elif path.startswith("/"):
             rel_path = path.lstrip("/")
             target = os.path.normpath(os.path.join(ROOT, rel_path)) if rel_path else ROOT
             if path.endswith("/") or not rel_path:
@@ -243,6 +248,50 @@ check("coordinators robots noindex 제거", robots_meta is None or "noindex" not
 check("coordinators canonical", canon is not None and canon.get("href") == "https://expomate.co.kr/coordinators.html",
       canon.get("href") if canon else None)
 check("coordinators 사이트맵 포함", "https://expomate.co.kr/coordinators.html" in locs, len(locs))
+
+# ---------- 이용약관(terms.html) ----------
+terms_path = os.path.join(ROOT, "terms.html")
+raw_terms = open(terms_path, encoding="utf-8").read()
+terms = soup_of("terms.html")
+heads = [h.get_text(" ", strip=True) for h in terms.select("article.legal-article h2")]
+clauses = [h for h in heads if re.match(r"제\d+조", h)]
+nums = [int(re.match(r"제(\d+)조", h).group(1)) for h in clauses]
+check("terms 조문 14개 렌더", nums == list(range(1, 15)), heads)
+check("terms 부칙 렌더", "부칙" in heads, heads[-1] if heads else "")
+toc = terms.select("nav.legal-toc a")
+toc_targets = [a["href"].lstrip("#") for a in toc]
+check("terms 목차 15개·앵커 대상 존재",
+      len(toc) == 15 and all(terms.find(id=t) is not None for t in toc_targets), toc_targets)
+biz_el = terms.select_one(".legal-biz")
+biz = biz_el.get_text(" ", strip=True) if biz_el else ""
+for token in ["글로벌씨엔에스", "정주필", "211-08-02448", "제2012-서울서초-1425호",
+              "서울특별시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차)", "ecoceo32@gmail.com"]:
+    check(f"terms 사업자 정보: {token[:16]}", token in biz, biz[:100])
+check("terms text 에 이메일", "ecoceo32@gmail.com" in terms.get_text(" "), "")
+bad_tokens = [t for t in ["tel:", "카카오톡", "카톡", "3445-0599", "3445", "대표전화"] if t in raw_terms]
+check("terms 전화·카톡·옛 번호 0건", not bad_tokens, bad_tokens)
+canon_terms = terms.find("link", attrs={"rel": "canonical"})
+check("terms canonical", canon_terms is not None and canon_terms.get("href") == "https://expomate.co.kr/terms.html",
+      canon_terms.get("href") if canon_terms else None)
+og_url_terms = terms.find("meta", attrs={"property": "og:url"})
+check("terms og:url", og_url_terms is not None and og_url_terms.get("content") == "https://expomate.co.kr/terms.html",
+      og_url_terms.get("content") if og_url_terms else None)
+robots_terms = terms.find("meta", attrs={"name": "robots"})
+check("terms 색인 허용", robots_terms is not None and "noindex" not in (robots_terms.get("content") or ""),
+      robots_terms.get("content") if robots_terms else None)
+t8 = terms.find(id="article-8").get_text(" ", strip=True) if terms.find(id="article-8") else ""
+check("terms 제8조 환불 구간(7일/30%/50%/당일/전액)",
+      all(t in t8 for t in ["7일 전까지", "30%", "50%", "당일", "전액 환불"]), t8[:80])
+check("terms 사이트맵 포함", "https://expomate.co.kr/terms.html" in locs, len(locs))
+
+# ---------- 전 페이지 푸터에 '이용약관' 링크 ----------
+no_terms = []
+for rel in ALL_HTML:
+    page = soup_of(rel)
+    foot = page.select(".footer-legal a") + page.select(".footer-links a")
+    if not any(a.get_text(strip=True) == "이용약관" and (a.get("href") or "").endswith("/terms.html") for a in foot):
+        no_terms.append(rel)
+check("모든 페이지 푸터에 '이용약관' 링크", not no_terms, no_terms)
 
 fails = [r for r in results if not r["ok"]]
 print(f"\n{len(results) - len(fails)}/{len(results)} passed")

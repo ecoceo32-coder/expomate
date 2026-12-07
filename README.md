@@ -10,6 +10,7 @@
 ```
 index.html                     메인 랜딩 (CES 2027 사전예약·소개·패키지·견적 계산기·전시회·리포트·FAQ·신청)
 thanks.html                    신청 완료 페이지 (FormSubmit _next)
+terms.html                     이용약관 (제1~14조·부칙, 사업자 정보)
 blog/index.html                블로그 목록
 blog/exhibition-proxy-guide/   칼럼 1 — 전시회 대리참관 완전 가이드
 blog/ces-2027-remote-scouting/ 칼럼 2 — CES 2027 대리참관 준비
