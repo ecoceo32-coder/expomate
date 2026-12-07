@@ -1,0 +1,77 @@
+{
+ "base": "https://expomate.co.kr",
+ "results": [
+  {
+   "check": "sitemap 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "sitemap 10 URLs",
+   "ok": true,
+   "detail": "['https://expomate.co.kr/', 'https://expomate.co.kr/exhibitions/', 'https://expomate.co.kr/blog/', 'https://expomate.co.kr/blog/ces-2027-proxy-visit-cost/', 'https://expomate.co.kr/blog/booth-visit-priority/', 'https://expomate.co.kr/blog/exhibition-proxy-guide/', 'https://expomate.co.kr/blog/ces-20"
+  },
+  {
+   "check": "coordinators in sitemap",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "check": "전 페이지 200 · 전화/카카오/미디어 파트너 상호 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "전 페이지 이메일 노출",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "전 페이지 상담·신청 폼 링크",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "전 페이지 내비 '코디·통역 현황' 링크",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "에셋(JS·CSS·JSON·XML·TXT) 200 · 금지 문자열 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "coordinators meta robots 없음/색인 허용",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "check": "coordinators canonical",
+   "ok": true,
+   "detail": "https://expomate.co.kr/coordinators.html"
+  },
+  {
+   "check": "coordinators 이메일·폼 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "robots.txt 200 · sitemap 안내",
+   "ok": true,
+   "detail": "User-agent: * Allow: / Disallow: /_tools/  Sitemap: https://expomate.co.kr/sitem"
+  }
+ ],
+ "urls": [
+  "https://expomate.co.kr/",
+  "https://expomate.co.kr/exhibitions/",
+  "https://expomate.co.kr/blog/",
+  "https://expomate.co.kr/blog/ces-2027-proxy-visit-cost/",
+  "https://expomate.co.kr/blog/booth-visit-priority/",
+  "https://expomate.co.kr/blog/exhibition-proxy-guide/",
+  "https://expomate.co.kr/blog/ces-2027-remote-scouting/",
+  "https://expomate.co.kr/blog/b2b-exhibition-roi-cost/",
+  "https://expomate.co.kr/recruit/",
+  "https://expomate.co.kr/coordinators.html"
+ ]
+}
