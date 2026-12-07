@@ -184,6 +184,111 @@
    "check": "blog mobile nav opens",
    "ok": true,
    "detail": ""
+  },
+  {
+   "check": "coordinators page 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "coordinators h1",
+   "ok": true,
+   "detail": "엑스포메이트 코디·통역 인력 현황"
+  },
+  {
+   "check": "coordinators intro 2~3 sentences",
+   "ok": true,
+   "detail": "CES를 비롯한 국제 전시회에서 활동하는 코디·통역 인력 현황입니다. 국내 인력과 미주 현지 인력으로 나눠 지역·경력연수·경력내용을 정리했습니다"
+  },
+  {
+   "check": "coordinators two sections",
+   "ok": true,
+   "detail": "['국내 인력 24명', '미주 현지 인력 6명']"
+  },
+  {
+   "check": "coordinators columns",
+   "ok": true,
+   "detail": "['이름', '지역', '경력연수', '경력내용']"
+  },
+  {
+   "check": "coordinators counts 24/6 = 30",
+   "ok": true,
+   "detail": "{'domestic': 24, 'us': 6}"
+  },
+  {
+   "check": "coordinators rendered from json",
+   "ok": true,
+   "detail": "json"
+  },
+  {
+   "check": "coordinators names masked (성1자 + **)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "coordinators every row has years",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "coordinators career lines 30~110 chars",
+   "ok": true,
+   "detail": "(41, 89)"
+  },
+  {
+   "check": "coordinators no contact strings",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "coordinators no emoji",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "coordinators noindex",
+   "ok": true,
+   "detail": "noindex,follow"
+  },
+  {
+   "check": "coordinators not in nav/footer links",
+   "ok": true,
+   "detail": "['index.html#about', 'index.html#pricing', 'index.html#schedule', 'exhibitions/', 'index.html#reports', 'index.html#faq', 'blog/', 'recruit/', 'index.html#apply', 'index.html#about', 'index.html#pricing', 'index.html#schedule', 'index.html#reports', 'index.html#faq', 'blog/', 'recruit/', 'https://pf"
+  },
+  {
+   "check": "coordinators console clean",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "coordinators static rows without JS",
+   "ok": true,
+   "detail": "{'rows': 30, 'first': '강**'}"
+  },
+  {
+   "check": "coordinators mobile no overflow",
+   "ok": true,
+   "detail": "(390, 390)"
+  },
+  {
+   "check": "coordinators mobile card layout",
+   "ok": true,
+   "detail": "{'ov': 390, 'cw': 390, 'theadHidden': True, 'rowDisplay': 'block', 'label': '\"이름\"'}"
+  },
+  {
+   "check": "coordinators.json 200 + 30 people",
+   "ok": true,
+   "detail": "30"
+  },
+  {
+   "check": "coordinators.json masked + no contact",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "check": "coordinators not in sitemap",
+   "ok": true,
+   "detail": "This XML file does not appear to have any style information "
   }
  ],
  "console": [],

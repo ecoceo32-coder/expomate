@@ -1,6 +1,7 @@
 import functools
 import json
 import os
+import re
 import sys
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -262,6 +263,105 @@ with sync_playwright() as p:
     bmp.click("#nav-toggle")
     bmp.wait_for_timeout(250)
     check("blog mobile nav opens", bmp.evaluate("document.querySelector('#main-nav').classList.contains('is-open')"))
+
+    # ---------- coordinators.html (인력 게시판) ----------
+    cctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="ko-KR")
+    cp = cctx.new_page()
+    cerr = []
+    cp.on("console", lambda m: cerr.append(f"{m.type}: {m.text}") if m.type == "error" else None)
+    resp = cp.goto("http://127.0.0.1:8781/coordinators.html", wait_until="load", timeout=45000)
+    cp.wait_for_timeout(1200)
+    check("coordinators page 200", resp is not None and resp.status == 200, resp.status if resp else "no response")
+
+    head = cp.evaluate("""() => ({
+        h1: document.querySelector('h1') ? document.querySelector('h1').innerText.replace(/\\s+/g,' ').trim() : '',
+        lead: document.querySelector('.coord-lead') ? document.querySelector('.coord-lead').innerText.replace(/\\s+/g,' ').trim() : '',
+        h2s: Array.from(document.querySelectorAll('.coord-section h2')).map(e => e.innerText.replace(/\\s+/g,' ').trim()),
+        cols: Array.from(document.querySelectorAll('.coord-table[data-group=\"domestic\"] thead th')).map(e => e.innerText.trim()),
+        colsUs: Array.from(document.querySelectorAll('.coord-table[data-group=\"us\"] thead th')).map(e => e.innerText.trim()),
+        src: document.documentElement.getAttribute('data-coordinators-source'),
+        rows: Array.from(document.querySelectorAll('.coord-table tbody tr')).map(r => Array.from(r.cells).map(c => c.innerText.trim())),
+        counts: {
+            domestic: document.querySelectorAll('.coord-table[data-group=\"domestic\"] tbody tr').length,
+            us: document.querySelectorAll('.coord-table[data-group=\"us\"] tbody tr').length
+        },
+        robots: (document.querySelector('meta[name=robots]') || {}).content || '',
+        navLinks: Array.from(document.querySelectorAll('.main-nav a, .footer-links a')).map(a => a.getAttribute('href') || ''),
+        bodyText: document.querySelector('main').innerText
+    })""")
+    check("coordinators h1", "코디·통역 인력" in head["h1"], head["h1"])
+    check("coordinators intro 2~3 sentences", head["lead"].count(".") >= 2 and "국내" in head["lead"] and "미주" in head["lead"], head["lead"][:80])
+    check("coordinators two sections", head["h2s"] == ["국내 인력 24명", "미주 현지 인력 6명"], head["h2s"])
+    check("coordinators columns", head["cols"] == ["이름", "지역", "경력연수", "경력내용"] and head["colsUs"] == head["cols"], head["cols"])
+    check("coordinators counts 24/6 = 30", head["counts"] == {"domestic": 24, "us": 6}, head["counts"])
+    check("coordinators rendered from json", head["src"] == "json" and len(head["rows"]) == 30, head["src"])
+    names = [r[0] for r in head["rows"]]
+    mask_ok = all(re.fullmatch(r"[가-힣A-Za-z]\*\*", n) for n in names)
+    check("coordinators names masked (성1자 + **)", mask_ok, [n for n in names if not re.fullmatch(r"[가-힣A-Za-z]\*\*", n)][:5])
+    years_ok = all(r[2] for r in head["rows"])
+    check("coordinators every row has years", years_ok, [r for r in head["rows"] if not r[2]][:2])
+    career_lens = [len(r[3]) for r in head["rows"]]
+    check("coordinators career lines 30~110 chars", min(career_lens) >= 30 and max(career_lens) <= 110, (min(career_lens), max(career_lens)))
+
+    leak = re.findall(r"(01\d[-. ]?\d{3,4}[-. ]?\d{4}|\d{2,3}-\d{3,4}-\d{4}|[\w.+-]+@[\w-]+\.[\w.-]+|https?://|www\.|카톡|카카오|인스타|@[A-Za-z0-9_]{3,})", head["bodyText"])
+    check("coordinators no contact strings", not leak, leak[:5])
+    emoji = re.findall("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\u2b00-\u2bff\ufe0f]", head["bodyText"])
+    check("coordinators no emoji", not emoji, emoji[:5])
+    check("coordinators noindex", "noindex" in head["robots"], head["robots"])
+    check("coordinators not in nav/footer links", not any("coordinators" in h for h in head["navLinks"]), head["navLinks"])
+    check("coordinators console clean", not cerr, cerr[:3])
+
+    cp.screenshot(path="work/expomate/shots/coordinators-desktop-1280.png")
+    cctx.close()
+
+    # 정적 폴백(JS 끔) — 표가 그대로 보여야 함
+    nctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="ko-KR", java_script_enabled=False)
+    np_ = nctx.new_page()
+    np_.goto("http://127.0.0.1:8781/coordinators.html", wait_until="load", timeout=45000)
+    np_.wait_for_timeout(300)
+    st = np_.evaluate("""() => ({
+        rows: document.querySelectorAll('.coord-table tbody tr').length,
+        first: document.querySelector('.coord-table tbody tr td') ? document.querySelector('.coord-table tbody tr td').innerText.trim() : ''
+    })""")
+    check("coordinators static rows without JS", st["rows"] == 30 and st["first"].endswith("**"), st)
+    nctx.close()
+
+    # 모바일 390 — 카드형 접힘 + 가로 넘침 없음
+    mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True, locale="ko-KR")
+    mp_ = mctx.new_page()
+    mp_.goto("http://127.0.0.1:8781/coordinators.html", wait_until="load", timeout=45000)
+    mp_.wait_for_timeout(1000)
+    st = mp_.evaluate("""() => {
+        const tr = document.querySelector('.coord-table tbody tr');
+        const td = tr.querySelector('td');
+        return {
+            ov: document.documentElement.scrollWidth,
+            cw: document.documentElement.clientWidth,
+            theadHidden: getComputedStyle(document.querySelector('.coord-table thead')).display === 'none',
+            rowDisplay: getComputedStyle(tr).display,
+            label: getComputedStyle(td, '::before').content
+        };
+    }""")
+    check("coordinators mobile no overflow", st["ov"] <= st["cw"] + 1, (st["ov"], st["cw"]))
+    check("coordinators mobile card layout", st["theadHidden"] and st["rowDisplay"] == "block" and "이름" in st["label"], st)
+    mp_.screenshot(path="work/expomate/shots/coordinators-mobile-390.png")
+    mp_.evaluate("document.querySelector('#domestic').scrollIntoView()")
+    mp_.wait_for_timeout(400)
+    mp_.screenshot(path="work/expomate/shots/coordinators-mobile-390-cards.png")
+    mctx.close()
+
+    # 데이터 파일 + 사이트맵/내비 제외
+    jctx = browser.new_context(locale="ko-KR")
+    jp = jctx.new_page()
+    jr = jp.goto("http://127.0.0.1:8781/data/coordinators.json", wait_until="load", timeout=45000)
+    jdata = jp.evaluate("() => document.body.innerText")
+    j = json.loads(jdata)
+    check("coordinators.json 200 + 30 people", jr.status == 200 and len(j["people"]) == 30, len(j["people"]))
+    check("coordinators.json masked + no contact", all(re.fullmatch(r"[가-힣A-Za-z]\*\*", p["name"]) for p in j["people"]) and not re.search(r"@|010-|https?://", jdata), True)
+    sm = jp.goto("http://127.0.0.1:8781/sitemap.xml", wait_until="load", timeout=30000)
+    sm_txt = jp.evaluate("() => document.body.innerText")
+    check("coordinators not in sitemap", "coordinators" not in sm_txt, sm_txt[:60])
+    jctx.close()
 
     browser.close()
 

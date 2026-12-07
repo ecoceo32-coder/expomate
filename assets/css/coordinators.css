@@ -1,0 +1,241 @@
+/* 엑스포메이트 인력 게시판 (coordinators.html) 전용 스타일
+   기존 style.css 의 브랜드 토큰(--brand, --ink, --line 등)을 그대로 사용합니다. */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 상단 인트로 ---------- */
+.coord-hero {
+  padding: 128px 0 40px;
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(29, 78, 216, .07), transparent 60%),
+    linear-gradient(180deg, #fff 0%, var(--bg-alt) 100%);
+  border-bottom: 1px solid var(--line);
+}
+.coord-hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.coord-hero h1 .hl { color: var(--brand); }
+.coord-lead {
+  max-width: 760px;
+  margin: 0 0 26px;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--slate);
+}
+.coord-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.coord-stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.coord-stats strong {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--brand);
+  letter-spacing: -0.02em;
+}
+.coord-stats span { font-size: .86rem; color: var(--muted); }
+.coord-updated {
+  margin: 0;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+/* ---------- 표 섹션 ---------- */
+.coord-section { padding: 56px 0 8px; }
+.coord-section + .coord-section { padding-top: 40px; }
+.coord-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: clamp(1.32rem, 2.2vw, 1.6rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.coord-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+  border-radius: 999px;
+}
+.coord-desc {
+  margin: 0 0 22px;
+  font-size: .94rem;
+  color: var(--slate);
+}
+
+.coord-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  background: #fff;
+}
+.coord-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+}
+.coord-table thead th {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--slate);
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.coord-table tbody td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink-2);
+  vertical-align: top;
+}
+.coord-table tbody tr:last-child td { border-bottom: 0; }
+.coord-table tbody tr:hover { background: #fbfcfe; }
+.coord-table .c-name {
+  width: 84px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.coord-table .c-years {
+  width: 96px;
+  white-space: nowrap;
+  color: var(--brand);
+  font-weight: 600;
+}
+.coord-table .c-career { line-height: 1.62; }
+
+/* ---------- 하단 CTA ---------- */
+.coord-cta {
+  margin: 64px 0 0;
+  padding: 52px 0 64px;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.coord-cta h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.28rem, 2.2vw, 1.55rem);
+  letter-spacing: -0.02em;
+}
+.coord-cta p {
+  margin: 0 auto 22px;
+  max-width: 620px;
+  font-size: .95rem;
+  line-height: 1.7;
+  color: var(--slate);
+}
+
+/* ---------- 모바일: 표를 카드로 ---------- */
+@media (max-width: 760px) {
+  .coord-hero { padding: 104px 0 30px; }
+  .coord-hero h1 { font-size: 1.62rem; }
+  .coord-lead { font-size: .95rem; }
+  .coord-stats { gap: 8px; }
+  .coord-stats li { padding: 9px 13px; }
+  .coord-stats strong { font-size: 1.1rem; }
+  .coord-stats span { font-size: .76rem; }
+  .coord-section { padding: 40px 0 0; }
+  .coord-section + .coord-section { padding-top: 32px; }
+
+  .coord-table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .coord-table,
+  .coord-table thead,
+  .coord-table tbody,
+  .coord-table tr,
+  .coord-table td { display: block; width: auto; }
+  .coord-table thead { display: none; }
+  .coord-table tbody tr {
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .coord-table tbody tr:hover { background: #fff; }
+  .coord-table tbody td {
+    padding: 0;
+    border-bottom: 0;
+    font-size: .9rem;
+    line-height: 1.6;
+  }
+  .coord-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--muted);
+  }
+  .coord-table .c-name {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    width: auto;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 1rem;
+  }
+  .coord-table .c-name::before {
+    content: attr(data-label);
+    margin: 0;
+    font-size: .72rem;
+    color: var(--muted);
+  }
+  .coord-table .c-years {
+    display: inline-block;
+    width: auto;
+    margin: 6px 0 8px;
+    padding: 2px 9px;
+    font-size: .78rem;
+    background: var(--brand-50);
+    border-radius: 999px;
+  }
+  .coord-table .c-years::before { content: none; }
+  .coord-table .c-career { color: var(--slate); font-size: .87rem; }
+  .coord-cta { margin-top: 44px; padding: 40px 0 88px; }
+}
