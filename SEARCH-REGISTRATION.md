@@ -76,3 +76,16 @@
 2. **등록 계정**: 네이버·구글·다음·빙 로그인에 쓸 계정. 구글은 연결된 `ecoceo32@gmail.com`로 진행해도 되는지.
 3. **배포 승인**: GitHub 저장소 생성·Pages 배포를 진행해도 되는지(현재 `gh` 토큰 무효로 재연결 필요).
 4. **상표**: 키프리스에서 "엑스포메이트"(35류 중심) 확인 — 사이트 오픈 전 확인 권장.
+
+## 7. URL·표준(canonical) 규칙 (2026-12-08 확정)
+
+- 모든 색인 대상 URL은 `https://expomate.co.kr/` 기준, 슬래시로 끝나는 디렉터리 URL만 씁니다. (`/`, `/exhibitions/`, `/blog/`, `/blog/{슬러그}/`, `/recruit/`)
+- 내부 링크에 `index.html`을 쓰지 않습니다. `index.html`·`../index.html`·`../../index.html` 대신 `/`와 `/#앵커`를 씁니다. `verify_seo.py`가 `no index.html links` 검사로 막습니다.
+- `canonical`·`og:url`·`sitemap.xml`·`feed.xml`·`llms.txt`·내부 링크는 모두 같은 규칙을 씁니다.
+- `coordinators.html`·`thanks.html`은 `noindex`이며 사이트맵에서 제외합니다.
+- `www.`·`http:` 접근은 GitHub Pages가 `https://expomate.co.kr/`로 301 처리합니다(사이트에서 설정 불가, HSTS 헤더도 없음).
+
+### 2026-12-08 GSC 통지 대응 기록
+- 통지: 2026-12-07 11:17, `리디렉션이 포함된 페이지`(http://expomate.co.kr/ 1건) + `적절한 표준 태그가 포함된 대체 페이지`(https://expomate.co.kr/index.html 1건). 둘 다 색인 제외 안내이며 오류가 아닙니다.
+- 조치: 내부 링크 142곳을 `/`·`/#앵커`로 통일(커밋 `c947d21`), 홈 `색인 생성 요청` 재요청.
+- 남은 것: 사이트에서 301 규칙을 바꿀 수 없어 `index.html` 직접 접근은 200 + canonical(`/`)로 남습니다. Google이 다시 크롤링하면 대체 페이지 항목은 줄어듭니다.
