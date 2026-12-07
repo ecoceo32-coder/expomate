@@ -34,8 +34,7 @@
   var source = params.get("utm_source");
   var sourceField = $("#r-source");
   if (source && sourceField) {
-    var label = { ceotoday: "CEO투데이", aitoday: "AI투데이", blockchaintoday: "블록체인투데이" }[source.toLowerCase()] || source;
-    sourceField.value = label;
+    sourceField.value = source;
   }
 
   /* ---------------- 지원 폼 전송 ---------------- */

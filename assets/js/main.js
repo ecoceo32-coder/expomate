@@ -127,7 +127,7 @@
       resultAmount.classList.add("is-quote");
       if (vatLine) vatLine.textContent = t("항공·숙박·입장료 실비 별도");
       resultBreakdown.textContent = (name ? name + " · " : "") + base + " + " + t("항공·숙박·입장료 실비");
-      resultNote.textContent = t("해외 전시회는 위 패키지 기준에 항공·숙박·입장료 실비를 더해 별도 견적을 냅니다. 글로벌번역 통역 네트워크로 외국 부스 상담도 가능합니다.");
+      resultNote.textContent = t("해외 전시회는 위 패키지 기준에 항공·숙박·입장료 실비를 더해 별도 견적을 냅니다. 현지 통역 인력을 붙여 외국 부스 상담도 가능합니다.");
       calcCta.textContent = t("해외 견적 문의하기");
       return;
     }
@@ -429,8 +429,7 @@
   var source = params.get("utm_source");
   var sourceField = $("#f-source");
   if (source && sourceField) {
-    var label = { ceotoday: "CEO투데이", aitoday: "AI투데이", blockchaintoday: "블록체인투데이" }[source.toLowerCase()] || source;
-    sourceField.value = label;
+    sourceField.value = source;
   }
 
   /* ---------------- 전시회 정보 카드 → 신청서 자동 입력 (?expo=) ---------------- */

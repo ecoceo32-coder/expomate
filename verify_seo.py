@@ -183,7 +183,9 @@ import glob
 
 SCAN_EXT = (".html", ".js", ".json", ".xml", ".txt", ".css")
 BANNED = ["3445-0599", "3445", "tel:", "pf.kakao.com", "open.kakao.com",
-          "카카오톡", "카톡", "대표전화", "전화 문의", "전화 상담"]
+          "카카오톡", "카톡", "대표전화", "전화 문의", "전화 상담",
+          "미디어 파트너", "미디어 3사", "통역 협력", "CEO투데이", "AI투데이",
+          "블록체인투데이", "글로벌번역"]
 skip_dirs = {".git", "work", "shots", "evidence", "tool-results"}
 # 배포되는 파일 = git 추적 파일만 대상으로 한다(작업용 임시 파일 제외)
 import subprocess
@@ -202,7 +204,7 @@ for fp in scan_files:
         if token in body:
             hits.append(rel)
             break
-check("연락처 정리: 전화·카카오톡 문자열 0건", not hits, sorted(set(hits)))
+check("연락처·상호 정리: 전화·카카오톡·미디어 파트너 상호 0건", not hits, sorted(set(hits)))
 
 ALL_HTML = [p for p in tracked
             if p.endswith(".html") and os.path.exists(os.path.join(ROOT, p))

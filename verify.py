@@ -373,7 +373,8 @@ with sync_playwright() as p:
     PAGES_CHK = ["/", "/exhibitions/", "/blog/", "/blog/exhibition-proxy-guide/", "/blog/ces-2027-remote-scouting/",
                  "/blog/ces-2027-proxy-visit-cost/", "/blog/b2b-exhibition-roi-cost/", "/blog/booth-visit-priority/",
                  "/recruit/", "/coordinators.html", "/thanks.html", "/recruit/thanks.html"]
-    BANNED = ["3445", "tel:", "pf.kakao.com", "open.kakao.com", "카카오", "카톡", "대표전화"]
+    BANNED = ["3445", "tel:", "pf.kakao.com", "open.kakao.com", "카카오", "카톡", "대표전화",
+              "미디어 파트너", "미디어 3사", "통역 협력", "CEO투데이", "AI투데이", "블록체인투데이", "글로벌번역"]
     cctx = browser.new_context(viewport={"width": 1280, "height": 900}, locale="ko-KR")
     cpage = cctx.new_page()
     bad_contact, no_mail, menu_bad, menu_absent = [], [], [], []
@@ -398,7 +399,7 @@ with sync_playwright() as p:
             menu_absent.append(path)
         elif nav["prev"] != "코디·통역 지원":
             menu_bad.append((path, nav["labels"]))
-    check("라이브: 전화·카카오톡 문자열 0건 · 전 페이지 200", not bad_contact, bad_contact[:5])
+    check("라이브: 전화·카카오톡·미디어 파트너 상호 0건 · 전 페이지 200", not bad_contact, bad_contact[:5])
     check("라이브: 전 페이지 이메일 노출", not no_mail, no_mail)
     check("라이브: 전 페이지 내비에 '코디·통역 현황'", not menu_absent, menu_absent)
     check("라이브: 메뉴 위치가 '코디·통역 지원' 바로 다음", not menu_bad, menu_bad[:3])
