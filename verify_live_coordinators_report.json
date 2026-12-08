@@ -12,14 +12,14 @@
    "detail": "json"
   },
   {
-   "check": "live rows 24/6",
+   "check": "live rows 26/10",
    "ok": true,
-   "detail": "{'domestic': 24, 'us': 6}"
+   "detail": "{'domestic': 26, 'us': 10}"
   },
   {
    "check": "live sections",
    "ok": true,
-   "detail": "['국내 인력 24명', '미주 현지 인력 6명']"
+   "detail": "['국내 인력 26명', '미주 현지 인력 10명']"
   },
   {
    "check": "live columns",
@@ -32,6 +32,11 @@
    "detail": "['강**', '최**', '손**', '서**', '홍**', '서**']"
   },
   {
+   "check": "live role badges ['코디', '코디·통역', '통역']",
+   "ok": true,
+   "detail": "['코디', '코디·통역', '통역']"
+  },
+  {
    "check": "live no contact strings in main",
    "ok": true,
    "detail": "[]"
@@ -42,14 +47,14 @@
    "detail": ""
   },
   {
-   "check": "live not in nav/footer",
+   "check": "live nav+footer link once each",
    "ok": true,
-   "detail": "['index.html#about', 'index.html#pricing', 'index.html#schedule', 'exhibitions/']"
+   "detail": "['blog/', 'recruit/', 'coordinators.html', 'mailto:ecoceo32@gmail.com']"
   },
   {
-   "check": "live noindex",
+   "check": "live indexable (noindex 없음)",
    "ok": true,
-   "detail": "noindex,follow"
+   "detail": "none"
   },
   {
    "check": "live console clean",
@@ -59,10 +64,10 @@
   {
    "check": "live mobile 390 no overflow",
    "ok": true,
-   "detail": "{'s': 390, 'c': 390, 'rows': 30}"
+   "detail": "{'s': 390, 'c': 390, 'rows': 36}"
   },
   {
-   "check": "live home has no coordinators link",
+   "check": "live home links coordinators",
    "ok": true,
    "detail": ""
   }
