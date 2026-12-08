@@ -9,13 +9,24 @@
     <managingEditor>ecoceo32@gmail.com (정주필)</managingEditor>
     <webMaster>ecoceo32@gmail.com (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Sun, 07 Dec 2026 18:10:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
       <title>엑스포메이트 블로그</title>
       <link>https://expomate.co.kr/blog/</link>
     </image>
+
+
+    <item>
+      <title>업체별 보고서 6개 항목 — 담당자가 바로 쓰는 포맷</title>
+      <link>https://expomate.co.kr/blog/exhibition-report-template/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/exhibition-report-template/</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+      <category>보고서</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>가격대·납기·도입 조건·레퍼런스·지원 조직·다음 단계. 업체마다 같은 6개 항목으로 적어 비교표로 쓸 수 있게 만드는 보고서 포맷과 등급 기준, 사진·명함 정리 규칙, 패키지별 포함 범위를 정리했습니다.</description>
+    </item>
 
 
     <item>
