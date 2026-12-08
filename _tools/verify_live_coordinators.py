@@ -33,7 +33,8 @@ with sync_playwright() as p:
         h2s: Array.from(document.querySelectorAll('.coord-section h2')).map(e => e.innerText.replace(/\\s+/g,' ').trim()),
         cols: Array.from(document.querySelectorAll('.coord-table[data-group="domestic"] thead th')).map(e => e.innerText.trim()),
         src: document.documentElement.getAttribute('data-coordinators-source'),
-        rows: Array.from(document.querySelectorAll('.coord-table tbody tr')).map(r => Array.from(r.cells).map(c => c.innerText.trim())),
+        rows: Array.from(document.querySelectorAll('.coord-table tbody tr')).map(r => Array.from(r.cells).map(c => (c.querySelector('.c-name-text') || c).innerText.trim())),
+        roles: Array.from(document.querySelectorAll('.coord-table .role-badge')).map(e => e.innerText.trim()),
         counts: {domestic: document.querySelectorAll('.coord-table[data-group="domestic"] tbody tr').length, us: document.querySelectorAll('.coord-table[data-group="us"] tbody tr').length},
         main: document.querySelector('main').innerText,
         nav: Array.from(document.querySelectorAll('.main-nav a, .footer-links a')).map(a => a.getAttribute('href')||''),
@@ -46,6 +47,8 @@ with sync_playwright() as p:
     check("live sections", st["h2s"] == [f"국내 인력 {exp_counts['domestic']}명", f"미주 현지 인력 {exp_counts['us']}명"], st["h2s"])
     check("live columns", st["cols"] == ["이름", "지역", "경력연수", "경력내용"], st["cols"])
     check("live names masked", all(re.fullmatch(r"[가-힣A-Za-z]\*\*", r[0]) for r in st["rows"]), [r[0] for r in st["rows"]][:6])
+    exp_roles = [p.get("role") for p in exp if p.get("role")]
+    check(f"live role badges {exp_roles}", st["roles"] == exp_roles, st["roles"])
     leak = re.findall(r"(01\d[-. ]?\d{3,4}[-. ]?\d{4}|\d{2,3}-\d{3,4}-\d{4}|[\w.+-]+@[\w-]+\.[\w.-]+|https?://|www\.|카톡|카카오|인스타|@[A-Za-z0-9_]{3,})", st["main"])
     check("live no contact strings in main", not leak, leak[:5])
     check("live no emoji", not re.findall("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\u2b00-\u2bff\ufe0f]", st["main"]), "")

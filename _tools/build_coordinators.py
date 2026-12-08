@@ -8,6 +8,7 @@ JS 가 없어도 표가 그대로 보이고, JS 가 있으면 같은 데이터�
 - 이름 마스킹(성 1자 + **)
 - 연락처·이메일·URL·SNS 핸들 0건
 - 이모지 0건
+- role 값은 코디 / 통역 / 코디·통역 중 하나(선택)
 - 경력내용 길이 경고
 
 사용:
@@ -23,6 +24,7 @@ DATA = ROOT / "data" / "coordinators.json"
 OUT = ROOT / "coordinators.html"
 
 MASK_RE = re.compile(r"^[가-힣A-Za-z]\*\*$")
+ROLES = ("코디", "통역", "코디·통역")
 BAD_PATTERNS = [
     (re.compile(r"\d{2,4}-\d{3,4}-\d{4}"), "전화번호"),
     (re.compile(r"0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}"), "전화번호"),
@@ -61,7 +63,10 @@ def validate(people):
             problems.append(f"마스킹 위반: {name!r} (성 1자 + ** 형식이어야 함)")
         if p.get("group") not in ("domestic", "us"):
             problems.append(f"group 오류: {name} -> {p.get('group')!r}")
-        blob = " ".join(str(p.get(k, "")) for k in ("name", "region", "years", "career"))
+        role = p.get("role")
+        if role not in (None, "") and role not in ROLES:
+            problems.append(f"role 오류: {name} -> {role!r} (허용: {', '.join(ROLES)})")
+        blob = " ".join(str(p.get(k, "")) for k in ("name", "role", "region", "years", "career"))
         for rx, label in BAD_PATTERNS:
             m = rx.search(blob)
             if m:
@@ -79,10 +84,17 @@ def validate(people):
     return problems, warnings
 
 
+def role_badge(p):
+    role = p.get("role")
+    if not role:
+        return ""
+    return f'<span class="role-badge">{esc(role)}</span>'
+
+
 def row_html(p):
     return (
         "        <tr>\n"
-        f'          <td class="c-name" data-label="이름">{esc(p["name"])}</td>\n'
+        f'          <td class="c-name" data-label="이름"><span class="c-name-text">{esc(p["name"])}</span>{role_badge(p)}</td>\n'
         f'          <td data-label="지역">{esc(p["region"])}</td>\n'
         f'          <td class="c-years" data-label="경력연수">{esc(p["years"])}</td>\n'
         f'          <td class="c-career" data-label="경력내용">{esc(p["career"])}</td>\n'
@@ -151,7 +163,7 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css?v=20261208c">
-<link rel="stylesheet" href="assets/css/coordinators.css?v=20261208a">
+<link rel="stylesheet" href="assets/css/coordinators.css?v=20261208b">
 </head>
 <body id="top">
 
@@ -187,7 +199,7 @@ TEMPLATE = """<!DOCTYPE html>
       <h1>엑스포메이트 <span class="hl">코디·통역 인력</span> 현황</h1>
       <p class="coord-lead">CES를 비롯한 국제 전시회에서 활동하는 코디·통역 인력 현황입니다. 국내 인력과 미주 현지 인력으로 나눠 지역·경력연수·경력내용을 정리했습니다. 배정·섭외 문의는 상담 폼으로 주시면 가능한 인력과 일정을 확인해 회신드립니다.</p>
       <ul class="coord-stats">{stats}</ul>
-      <p class="coord-updated">기준일 {updated} · 이름은 개인정보 보호를 위해 성만 표기했습니다.</p>
+      <p class="coord-updated">기준일 {updated} · 이름은 개인정보 보호를 위해 성만 표기했습니다. 지원 희망 분야가 확인된 인력은 이름 아래에 표기했습니다.</p>
     </div>
   </section>
 
@@ -234,7 +246,7 @@ TEMPLATE = """<!DOCTYPE html>
 </footer>
 
 <script src="assets/js/main.js?v=20261208c" defer></script>
-<script src="assets/js/coordinators.js?v=20261208a" defer></script>
+<script src="assets/js/coordinators.js?v=20261208b" defer></script>
 </body>
 </html>
 """

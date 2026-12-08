@@ -4,15 +4,34 @@
   "use strict";
 
   var LABELS = { domestic: "국내 인력", us: "미주 현지 인력" };
+  var ROLES = ["코디", "통역", "코디·통역"];
 
   function esc(value) {
     return String(value == null ? "" : value);
   }
 
+  function buildNameCell(person) {
+    var td = document.createElement("td");
+    td.setAttribute("data-label", "이름");
+    td.className = "c-name";
+    var name = document.createElement("span");
+    name.className = "c-name-text";
+    name.textContent = esc(person.name);
+    td.appendChild(name);
+    var role = person.role;
+    if (role && ROLES.indexOf(role) !== -1) {
+      var badge = document.createElement("span");
+      badge.className = "role-badge";
+      badge.textContent = role;
+      td.appendChild(badge);
+    }
+    return td;
+  }
+
   function buildRow(person) {
     var tr = document.createElement("tr");
+    tr.appendChild(buildNameCell(person));
     var cells = [
-      ["name", "이름", "c-name"],
       ["region", "지역", ""],
       ["years", "경력연수", "c-years"],
       ["career", "경력내용", "c-career"]
@@ -53,7 +72,7 @@
 
     var updatedEl = document.querySelector(".coord-updated");
     if (updatedEl && data.updated) {
-      updatedEl.textContent = "기준일 " + data.updated + " · 이름은 개인정보 보호를 위해 성만 표기했습니다.";
+      updatedEl.textContent = "기준일 " + data.updated + " · 이름은 개인정보 보호를 위해 성만 표기했습니다. 지원 희망 분야가 확인된 인력은 이름 아래에 표기했습니다.";
     }
 
     document.documentElement.setAttribute("data-coordinators-source", "json");

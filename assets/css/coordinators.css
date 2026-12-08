@@ -139,6 +139,24 @@
 }
 .coord-table .c-career { line-height: 1.62; }
 
+/* 지원 희망 분야 배지 (코디 / 통역 / 코디·통역) */
+.role-badge {
+  display: block;
+  width: -moz-fit-content;
+  width: fit-content;
+  margin: 5px 0 0;
+  padding: 2px 8px;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--brand);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
 /* ---------- 하단 CTA ---------- */
 .coord-cta {
   margin: 64px 0 0;
@@ -225,6 +243,10 @@
     margin: 0;
     font-size: .72rem;
     color: var(--muted);
+  }
+  .coord-table .c-name .role-badge {
+    display: inline-block;
+    margin: 0 0 0 auto;
   }
   .coord-table .c-years {
     display: inline-block;
