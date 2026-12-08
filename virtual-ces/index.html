@@ -306,8 +306,8 @@ ul{margin:0;padding:0;list-style:none}
   background-size:26px 26px;
 }
 .vc-fp-hall::after{
-  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(120% 80% at 50% 0, rgba(255,255,255,.045), transparent 62%);
+  content:"HALL " attr(data-hall);position:absolute;left:13px;bottom:24px;z-index:-1;pointer-events:none;
+  font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1;color:var(--hc);opacity:.11;white-space:nowrap;
 }
 .vc-fp-hall.is-off{border-color:rgba(255,255,255,.1);opacity:.62}
 .vc-fp-hall-head{display:flex;align-items:center;gap:8px;flex:none}
@@ -499,7 +499,7 @@ body.panel-open .vc-hint{opacity:0}
   .vc-fp-body{padding:10px 12px}
   .vc-fp-map{gap:8px}
   .vc-fp-hall{padding:9px 10px;border-radius:13px}
-  .vc-fp-hall::after{display:none}
+  .vc-fp-hall::after{left:10px;bottom:20px;font-size:17px;opacity:.12}
   .vc-fp-hall-name{font-size:12.5px}
   .vc-fp-hall-count{font-size:10px}
   .vc-fp-booths{margin-top:8px;gap:6px;grid-template-columns:1fr;align-content:start}
