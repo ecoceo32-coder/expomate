@@ -89,7 +89,7 @@
     var name = $("#r-name");
     var subject = "[엑스포메이트] 코디·현지 통역 지원" + (name && name.value ? " - " + name.value : "");
     var body = pairs.map(function (p) { return p[0] + ": " + p[1]; }).join("\n");
-    return "mailto:ecoceo32@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    return "mailto:info@expomate.co.kr?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
   function clearTimers() {

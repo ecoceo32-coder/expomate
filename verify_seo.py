@@ -217,7 +217,7 @@ ALL_HTML = [p for p in tracked
 no_mail = []
 for rel in ALL_HTML:
     body = open(os.path.join(ROOT, rel), encoding="utf-8").read()
-    if "ecoceo32@gmail.com" not in body:
+    if "info@expomate.co.kr" not in body:
         no_mail.append(rel)
 check("모든 페이지에 이메일 표기", not no_mail, no_mail)
 
@@ -237,7 +237,7 @@ for rel in ALL_HTML:
         menu_bad.append(f"{rel} nav={nav_ok} footer={foot_ok}")
 check("모든 페이지 내비·푸터에 '코디·통역 현황' 1개", not menu_bad, menu_bad)
 check("모든 페이지 이메일 문의 링크", all(
-    "mailto:ecoceo32@gmail.com" in open(os.path.join(ROOT, rel), encoding="utf-8").read() for rel in ALL_HTML), "")
+    "mailto:info@expomate.co.kr" in open(os.path.join(ROOT, rel), encoding="utf-8").read() for rel in ALL_HTML), "")
 
 # ---------- coordinators.html 색인 허용 ----------
 coord = soup_of("coordinators.html")
@@ -265,9 +265,9 @@ check("terms 목차 15개·앵커 대상 존재",
 biz_el = terms.select_one(".legal-biz")
 biz = biz_el.get_text(" ", strip=True) if biz_el else ""
 for token in ["글로벌씨엔에스", "정주필", "211-08-02448", "제2012-서울서초-1425호",
-              "서울특별시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차)", "ecoceo32@gmail.com"]:
+              "서울특별시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차)", "info@expomate.co.kr"]:
     check(f"terms 사업자 정보: {token[:16]}", token in biz, biz[:100])
-check("terms text 에 이메일", "ecoceo32@gmail.com" in terms.get_text(" "), "")
+check("terms text 에 이메일", "info@expomate.co.kr" in terms.get_text(" "), "")
 bad_tokens = [t for t in ["tel:", "카카오톡", "카톡", "3445-0599", "3445", "대표전화"] if t in raw_terms]
 check("terms 전화·카톡·옛 번호 0건", not bad_tokens, bad_tokens)
 canon_terms = terms.find("link", attrs={"rel": "canonical"})

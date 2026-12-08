@@ -236,7 +236,7 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
     <div class="footer-info">
       <p>운영 글로벌씨엔에스 · 대표 정주필 · 사업자등록번호 211-08-02448 · 통신판매업신고 제 2012-서울서초-1425호</p>
-      <p>서울시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차) · 이메일 <a href="mailto:ecoceo32@gmail.com">ecoceo32@gmail.com</a></p>
+      <p>서울시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차) · 이메일 <a href="mailto:info@expomate.co.kr">info@expomate.co.kr</a></p>
     </div>
     <div class="footer-links">
       <a href="/#about">소개</a>
@@ -247,7 +247,7 @@ TEMPLATE = """<!DOCTYPE html>
       <a href="blog/">블로그</a>
       <a href="recruit/">코디·통역 지원</a>
       <a href="coordinators.html">코디·통역 현황</a>
-      <a href="mailto:ecoceo32@gmail.com">이메일 문의</a>
+      <a href="mailto:info@expomate.co.kr">이메일 문의</a>
     </div>
   </div>
   <div class="container footer-bottom">

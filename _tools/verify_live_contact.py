@@ -61,7 +61,7 @@ for path in PAGES:
     hits = [b for b in BANNED if b in body]
     if hits:
         problems.append((path, "banned", hits))
-    if "ecoceo32@gmail.com" not in body:
+    if "info@expomate.co.kr" not in body:
         pages_no_mail.append(path)
     if path not in ("/thanks.html", "/recruit/thanks.html"):
         has_form = ("formspree.io/f/" in body) or ('id="apply"' in body) or ("#apply" in body)
@@ -92,7 +92,7 @@ m = re.search(r'<meta name="robots" content="([^"]*)"', coord)
 canon = re.search(r'<link rel="canonical" href="([^"]*)"', coord)
 check("coordinators meta robots 없음/색인 허용", (m is None) or ("noindex" not in m.group(1)), m.group(1) if m else "none")
 check("coordinators canonical", bool(canon) and canon.group(1) == BASE + "/coordinators.html", canon.group(1) if canon else None)
-check("coordinators 이메일·폼 안내", "ecoceo32@gmail.com" in coord and "#apply" in coord, "")
+check("coordinators 이메일·폼 안내", "info@expomate.co.kr" in coord and "#apply" in coord, "")
 
 st, robots = get("/robots.txt")
 check("robots.txt 200 · sitemap 안내", st == 200 and "sitemap.xml" in robots, robots.replace("\n", " ")[:80])

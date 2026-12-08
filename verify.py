@@ -432,7 +432,7 @@ with sync_playwright() as p:
         hits = [b for b in BANNED if b in st["html"] or b in st["text"]]
         if hits or resp is None or resp.status != 200:
             bad_contact.append((path, hits, resp.status if resp else None))
-        if "ecoceo32@gmail.com" not in st["html"]:
+        if "info@expomate.co.kr" not in st["html"]:
             no_mail.append(path)
         if path in ("/thanks.html", "/recruit/thanks.html"):
             continue
@@ -507,7 +507,7 @@ with sync_playwright() as p:
           [h.split()[0] for h in tst["heads"][:14]] == [f"제{i}조" for i in range(1, 15)], tst["heads"][:3])
     check("terms 부칙 렌더", tst["heads"][-1] == "부칙" and len(tst["closings"]) == 3, (tst["heads"][-1:], tst["closings"]))
     biz_ok = all(t in tst["biz"] for t in ["글로벌씨엔에스", "정주필", "211-08-02448",
-                                           "제2012-서울서초-1425호", "강남대로 365, 1709호", "ecoceo32@gmail.com"])
+                                           "제2012-서울서초-1425호", "강남대로 365, 1709호", "info@expomate.co.kr"])
     check("terms 사업자 정보·이메일 표시", biz_ok, tst["biz"][:120])
     check("terms 전화(tel:)·카톡·3445 0건", not tst["tel"] and not tst["kakao"] and not tst["old"],
           (tst["tel"], tst["kakao"], tst["old"]))

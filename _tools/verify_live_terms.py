@@ -52,7 +52,7 @@ def main():
           toc_links)
 
     biz_tokens = ["글로벌씨엔에스", "정주필", "211-08-02448", "제2012-서울서초-1425호",
-                  "서울특별시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차)", "ecoceo32@gmail.com"]
+                  "서울특별시 서초구 강남대로 365, 1709호 (서초동, 도씨에빛1차)", "info@expomate.co.kr"]
     check("terms 사업자 정보·이메일", all(t in html for t in biz_tokens),
           [t for t in biz_tokens if t not in html])
     bad = [t for t in BANNED if t in html]

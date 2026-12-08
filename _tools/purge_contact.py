@@ -1,7 +1,7 @@
 """purge_contact.py — 전화번호·카카오톡 문의 제거 (2026-12-08 정주필 님 지시 "메일만")
 
 HTML 페이지·JS·CSS·llms.txt·feed.xml 에서 전화번호와 카카오톡 안내를 지우고
-이메일(ecoceo32@gmail.com)만 남긴다. i18n 사전(_tools/i18n/*.json)은 별도 스크립트에서 처리.
+이메일(info@expomate.co.kr)만 남긴다. i18n 사전(_tools/i18n/*.json)은 별도 스크립트에서 처리.
 """
 import os
 import re
@@ -9,7 +9,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
-MAIL = "ecoceo32@gmail.com"
+MAIL = "info@expomate.co.kr"
 
 # ---------------------------------------------------------------- 치환 규칙
 LITERAL = [

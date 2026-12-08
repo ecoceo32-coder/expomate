@@ -527,7 +527,7 @@
       var company = $("#f-company");
       var subject = "[엑스포메이트] 대리참관 신청" + (company && company.value ? " - " + company.value : "");
       var body = pairs.map(function (p) { return p[0] + ": " + p[1]; }).join("\n");
-      return "mailto:ecoceo32@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      return "mailto:info@expomate.co.kr?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     }
 
     function clearTimers() {

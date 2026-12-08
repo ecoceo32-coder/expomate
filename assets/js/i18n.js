@@ -270,7 +270,7 @@
   "6개월": "6 months",
   "동의 거부": "Refusal",
   "동의를 거부할 수 있으며, 이 경우 신청 접수와 서비스 수행이 제한됩니다.": "You may refuse; in that case we cannot accept the request or perform the service.",
-  "개인정보 관련 문의는 이메일(ecoceo32@gmail.com)로 주십시오.": "For privacy inquiries, email us at ecoceo32@gmail.com.",
+  "개인정보 관련 문의는 이메일(info@expomate.co.kr)로 주십시오.": "For privacy inquiries, email us at info@expomate.co.kr.",
   "전시회 7일 전까지": "Up to 7 days before",
   "취소하면 전액 환불합니다.": "cancellation is fully refunded.",
   "7일 이내": "Within 7 days",
@@ -852,7 +852,7 @@
   "6개월": "6个月",
   "동의 거부": "拒绝同意",
   "동의를 거부할 수 있으며, 이 경우 신청 접수와 서비스 수행이 제한됩니다.": "可拒绝同意，此时申请受理与服务执行将受限。",
-  "개인정보 관련 문의는 이메일(ecoceo32@gmail.com)로 주십시오.": "个人信息相关咨询请发送邮件至 ecoceo32@gmail.com。",
+  "개인정보 관련 문의는 이메일(info@expomate.co.kr)로 주십시오.": "个人信息相关咨询请发送邮件至 info@expomate.co.kr。",
   "전시회 7일 전까지": "展会7天前",
   "취소하면 전액 환불합니다.": "取消全额退款。",
   "7일 이내": "7天以内",
@@ -1434,7 +1434,7 @@
   "6개월": "6か月",
   "동의 거부": "同意の拒否",
   "동의를 거부할 수 있으며, 이 경우 신청 접수와 서비스 수행이 제한됩니다.": "同意を拒否できますが、その場合申込みの受付とサービスの遂行が制限されます。",
-  "개인정보 관련 문의는 이메일(ecoceo32@gmail.com)로 주십시오.": "個人情報に関するお問い合わせはメール（ecoceo32@gmail.com）へ。",
+  "개인정보 관련 문의는 이메일(info@expomate.co.kr)로 주십시오.": "個人情報に関するお問い合わせはメール（info@expomate.co.kr）へ。",
   "전시회 7일 전까지": "展示会7日前まで",
   "취소하면 전액 환불합니다.": "キャンセルなら全額返金します。",
   "7일 이내": "7日以内",
@@ -2016,7 +2016,7 @@
   "6개월": "6 tháng",
   "동의 거부": "Từ chối",
   "동의를 거부할 수 있으며, 이 경우 신청 접수와 서비스 수행이 제한됩니다.": "Bạn có thể từ chối; khi đó chúng tôi không thể nhận yêu cầu hoặc thực hiện dịch vụ.",
-  "개인정보 관련 문의는 이메일(ecoceo32@gmail.com)로 주십시오.": "Mọi thắc mắc về thông tin cá nhân xin gửi email tới ecoceo32@gmail.com.",
+  "개인정보 관련 문의는 이메일(info@expomate.co.kr)로 주십시오.": "Mọi thắc mắc về thông tin cá nhân xin gửi email tới info@expomate.co.kr.",
   "전시회 7일 전까지": "Trước triển lãm 7 ngày",
   "취소하면 전액 환불합니다.": "hủy sẽ được hoàn toàn bộ.",
   "7일 이내": "Trong 7 ngày",
@@ -2374,10 +2374,10 @@
   "vi": "<p>Trong ngày, chúng tôi gửi trước ảnh gian hàng và ghi chú bằng email. Gói cơ bản có danh sách nhà triển lãm (Excel), gói vàng thêm báo cáo từng công ty, cả hai <strong>trong 2 ngày làm việc sau triển lãm</strong>. Gói cao cấp gồm báo cáo tư vấn thực tế.</p>"
  },
  "home.privacy": {
-  "en": "<h4>What we collect</h4><p>Company, contact name, phone, email, exhibition, package, number of booths and requests. This includes business-card details (name, company, phone) collected on site.</p><h4>Purpose</h4><p>Quotes and consultation, performing the visit, delivering results. Card details collected on site are used only to deliver to the requesting client.</p><h4>Retention</h4><p>Destroyed without delay <strong>6 months</strong> after collection, unless law requires longer retention.</p><h4>Refusal</h4><p>You may refuse; in that case we cannot accept the request or perform the service.</p><p class=\"modal-small\">For privacy inquiries, email us at ecoceo32@gmail.com.</p>",
-  "zh": "<h4>收集项目</h4><p>公司名、负责人、联系电话、邮箱、展会名称、套餐、目标企业数、需求事项。包括现场获取的名片信息（负责人·所属·联系方式）。</p><h4>利用目的</h4><p>报价与咨询、执行代参观、交付成果。现场获取的名片信息仅用于向申请客户转交。</p><h4>保存期限</h4><p>自收集日起<strong>6个月</strong>后立即销毁。法律要求保存时按该期间保管。</p><h4>拒绝同意</h4><p>可拒绝同意，此时申请受理与服务执行将受限。</p><p class=\"modal-small\">个人信息相关咨询请发送邮件至 ecoceo32@gmail.com。</p>",
-  "ja": "<h4>収集項目</h4><p>会社名、担当者名、連絡先、メール、展示会名、パッケージ、希望企業数、ご要望。現場で確保した名刺情報（担当者・所属・連絡先）を含みます。</p><h4>利用目的</h4><p>見積案内と商談、代理視察の遂行、成果物の納品。現場の名刺情報は申込顧客への伝達目的にのみ使用します。</p><h4>保管期間</h4><p>収集日から<strong>6か月</strong>後に速やかに破棄します。法令に保存義務がある場合はその期間保管します。</p><h4>同意の拒否</h4><p>同意を拒否できますが、その場合申込みの受付とサービスの遂行が制限されます。</p><p class=\"modal-small\">個人情報に関するお問い合わせはメール（ecoceo32@gmail.com）へ。</p>",
-  "vi": "<h4>Thông tin thu thập</h4><p>Tên công ty, người liên hệ, điện thoại, email, triển lãm, gói, số công ty và yêu cầu. Bao gồm thông tin danh thiếp thu tại chỗ (tên, công ty, số điện thoại).</p><h4>Mục đích</h4><p>Báo giá và tư vấn, thực hiện tham quan, giao kết quả. Thông tin danh thiếp chỉ dùng để chuyển cho khách hàng yêu cầu.</p><h4>Thời gian lưu</h4><p>Hủy ngay <strong>6 tháng</strong> sau khi thu thập, trừ khi pháp luật yêu cầu lâu hơn.</p><h4>Từ chối</h4><p>Bạn có thể từ chối; khi đó chúng tôi không thể nhận yêu cầu hoặc thực hiện dịch vụ.</p><p class=\"modal-small\">Mọi thắc mắc về thông tin cá nhân xin gửi email tới ecoceo32@gmail.com.</p>"
+  "en": "<h4>What we collect</h4><p>Company, contact name, phone, email, exhibition, package, number of booths and requests. This includes business-card details (name, company, phone) collected on site.</p><h4>Purpose</h4><p>Quotes and consultation, performing the visit, delivering results. Card details collected on site are used only to deliver to the requesting client.</p><h4>Retention</h4><p>Destroyed without delay <strong>6 months</strong> after collection, unless law requires longer retention.</p><h4>Refusal</h4><p>You may refuse; in that case we cannot accept the request or perform the service.</p><p class=\"modal-small\">For privacy inquiries, email us at info@expomate.co.kr.</p>",
+  "zh": "<h4>收集项目</h4><p>公司名、负责人、联系电话、邮箱、展会名称、套餐、目标企业数、需求事项。包括现场获取的名片信息（负责人·所属·联系方式）。</p><h4>利用目的</h4><p>报价与咨询、执行代参观、交付成果。现场获取的名片信息仅用于向申请客户转交。</p><h4>保存期限</h4><p>自收集日起<strong>6个月</strong>后立即销毁。法律要求保存时按该期间保管。</p><h4>拒绝同意</h4><p>可拒绝同意，此时申请受理与服务执行将受限。</p><p class=\"modal-small\">个人信息相关咨询请发送邮件至 info@expomate.co.kr。</p>",
+  "ja": "<h4>収集項目</h4><p>会社名、担当者名、連絡先、メール、展示会名、パッケージ、希望企業数、ご要望。現場で確保した名刺情報（担当者・所属・連絡先）を含みます。</p><h4>利用目的</h4><p>見積案内と商談、代理視察の遂行、成果物の納品。現場の名刺情報は申込顧客への伝達目的にのみ使用します。</p><h4>保管期間</h4><p>収集日から<strong>6か月</strong>後に速やかに破棄します。法令に保存義務がある場合はその期間保管します。</p><h4>同意の拒否</h4><p>同意を拒否できますが、その場合申込みの受付とサービスの遂行が制限されます。</p><p class=\"modal-small\">個人情報に関するお問い合わせはメール（info@expomate.co.kr）へ。</p>",
+  "vi": "<h4>Thông tin thu thập</h4><p>Tên công ty, người liên hệ, điện thoại, email, triển lãm, gói, số công ty và yêu cầu. Bao gồm thông tin danh thiếp thu tại chỗ (tên, công ty, số điện thoại).</p><h4>Mục đích</h4><p>Báo giá và tư vấn, thực hiện tham quan, giao kết quả. Thông tin danh thiếp chỉ dùng để chuyển cho khách hàng yêu cầu.</p><h4>Thời gian lưu</h4><p>Hủy ngay <strong>6 tháng</strong> sau khi thu thập, trừ khi pháp luật yêu cầu lâu hơn.</p><h4>Từ chối</h4><p>Bạn có thể từ chối; khi đó chúng tôi không thể nhận yêu cầu hoặc thực hiện dịch vụ.</p><p class=\"modal-small\">Mọi thắc mắc về thông tin cá nhân xin gửi email tới info@expomate.co.kr.</p>"
  },
  "home.refund": {
   "en": "<ul class=\"refund-list\"><li><strong>Up to 7 days before the event day</strong>: full refund of the contract amount.</li><li><strong>6 to 3 days before</strong>: 30% of the contract amount is deducted and the rest refunded.</li><li><strong>2 to 1 day before</strong>: 50% of the contract amount is deducted and the rest refunded.</li><li><strong>On the event day</strong>: cancellation or no-show is not refunded.</li><li><strong>If we cannot perform the service for reasons attributable to us</strong>, or the contract is terminated due to <strong>force majeure</strong> (natural disaster, the organizer cancelling or postponing the show, etc.) or because the service differs from what was advertised or agreed, we refund in full.</li><li><strong>Overseas shows</strong>: actual airfare, lodging and admission costs already incurred are deducted in addition to the above.</li><li>If deliverables fall short of the agreed scope, we correct and re-deliver them; where correction does not resolve it, we refund the amount corresponding to that part.</li></ul><p class=\"modal-small\">Periods are counted from the event day and include Saturdays, Sundays and public holidays. Details follow Article 8 of the Terms of Service.</p>",
@@ -2416,10 +2416,10 @@
   "vi": "<p>Thù lao được thỏa thuận theo dự án, ngôn ngữ và phạm vi, quy tắc quyết toán được thông báo bằng văn bản trước khi làm. Sau khi duyệt báo cáo, chúng tôi quyết toán <strong>trong thời hạn đã hứa</strong>. Vé vào cửa do công ty hỗ trợ.</p>"
  },
  "recruit.privacy": {
-  "en": "<h4>What we collect</h4><p>Name, phone, email, area and venues you can cover, languages and interpretation level, background.</p><h4>Purpose</h4><p>Reviewing applications, interviews, matching shows, assigning work and settlement.</p><h4>Retention</h4><p>Destroyed without delay <strong>6 months</strong> after collection, unless law requires longer retention.</p><h4>Refusal</h4><p>You may refuse; in that case we cannot accept your application or assign work.</p><p class=\"modal-small\">For privacy inquiries, email us at ecoceo32@gmail.com.</p>",
-  "zh": "<h4>收集项目</h4><p>姓名、电话、邮箱、居住地区与可参与展馆、可用外语与翻译水平、经历与自我介绍。</p><h4>利用目的</h4><p>应聘审核与面谈、展会日程匹配、现场工作分配及结算。</p><h4>保存期限</h4><p>自收集日起<strong>6个月</strong>后立即销毁。法律要求保存时按该期间保管。</p><h4>拒绝同意</h4><p>可拒绝同意，此时应聘受理与工作分配将受限。</p><p class=\"modal-small\">个人信息相关咨询请发送邮件至 ecoceo32@gmail.com。</p>",
-  "ja": "<h4>収集項目</h4><p>氏名、連絡先、メール、居住地域・活動可能な会場、可能な外国語と通訳レベル、経歴・自己紹介。</p><h4>利用目的</h4><p>応募確認と面談、展示会日程のマッチング、現場活動の割当および精算。</p><h4>保管期間</h4><p>収集日から<strong>6か月</strong>後に速やかに破棄します。法令に保存義務がある場合はその期間保管します。</p><h4>同意の拒否</h4><p>同意を拒否できますが、その場合応募の受付と割当が制限されます。</p><p class=\"modal-small\">個人情報に関するお問い合わせはメール（ecoceo32@gmail.com）へ。</p>",
-  "vi": "<h4>Thông tin thu thập</h4><p>Họ tên, điện thoại, email, khu vực và hội chợ có thể đi, ngoại ngữ và trình độ, kinh nghiệm.</p><h4>Mục đích</h4><p>Xem hồ sơ, phỏng vấn, ghép lịch triển lãm, phân công và quyết toán.</p><h4>Thời gian lưu</h4><p>Hủy ngay <strong>6 tháng</strong> sau khi thu thập, trừ khi pháp luật yêu cầu lâu hơn.</p><h4>Từ chối</h4><p>Bạn có thể từ chối; khi đó chúng tôi không thể nhận hồ sơ hoặc phân công.</p><p class=\"modal-small\">Mọi thắc mắc về thông tin cá nhân xin gửi email tới ecoceo32@gmail.com.</p>"
+  "en": "<h4>What we collect</h4><p>Name, phone, email, area and venues you can cover, languages and interpretation level, background.</p><h4>Purpose</h4><p>Reviewing applications, interviews, matching shows, assigning work and settlement.</p><h4>Retention</h4><p>Destroyed without delay <strong>6 months</strong> after collection, unless law requires longer retention.</p><h4>Refusal</h4><p>You may refuse; in that case we cannot accept your application or assign work.</p><p class=\"modal-small\">For privacy inquiries, email us at info@expomate.co.kr.</p>",
+  "zh": "<h4>收集项目</h4><p>姓名、电话、邮箱、居住地区与可参与展馆、可用外语与翻译水平、经历与自我介绍。</p><h4>利用目的</h4><p>应聘审核与面谈、展会日程匹配、现场工作分配及结算。</p><h4>保存期限</h4><p>自收集日起<strong>6个月</strong>后立即销毁。法律要求保存时按该期间保管。</p><h4>拒绝同意</h4><p>可拒绝同意，此时应聘受理与工作分配将受限。</p><p class=\"modal-small\">个人信息相关咨询请发送邮件至 info@expomate.co.kr。</p>",
+  "ja": "<h4>収集項目</h4><p>氏名、連絡先、メール、居住地域・活動可能な会場、可能な外国語と通訳レベル、経歴・自己紹介。</p><h4>利用目的</h4><p>応募確認と面談、展示会日程のマッチング、現場活動の割当および精算。</p><h4>保管期間</h4><p>収集日から<strong>6か月</strong>後に速やかに破棄します。法令に保存義務がある場合はその期間保管します。</p><h4>同意の拒否</h4><p>同意を拒否できますが、その場合応募の受付と割当が制限されます。</p><p class=\"modal-small\">個人情報に関するお問い合わせはメール（info@expomate.co.kr）へ。</p>",
+  "vi": "<h4>Thông tin thu thập</h4><p>Họ tên, điện thoại, email, khu vực và hội chợ có thể đi, ngoại ngữ và trình độ, kinh nghiệm.</p><h4>Mục đích</h4><p>Xem hồ sơ, phỏng vấn, ghép lịch triển lãm, phân công và quyết toán.</p><h4>Thời gian lưu</h4><p>Hủy ngay <strong>6 tháng</strong> sau khi thu thập, trừ khi pháp luật yêu cầu lâu hơn.</p><h4>Từ chối</h4><p>Bạn có thể từ chối; khi đó chúng tôi không thể nhận hồ sơ hoặc phân công.</p><p class=\"modal-small\">Mọi thắc mắc về thông tin cá nhân xin gửi email tới info@expomate.co.kr.</p>"
  },
  "home.cost1": {
   "en": "approx. ₩410,000",
