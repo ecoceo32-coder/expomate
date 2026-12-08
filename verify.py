@@ -107,9 +107,36 @@ with sync_playwright() as p:
         banned: /10곳|10개 업체|5곳당/.test(document.body.innerText)
     })""")
     check("CES section heading", "CES 2027" in ces["h2"] and "카테고리" in ces["h2"], ces["h2"])
-    check("CES prices 150/200", ces["amounts"] == ["1,500,000", "2,000,000"], ces["amounts"])
-    check("CES categories 6", len(ces["cats"]) == 6, ces["cats"])
-    check("CES three plans", ces["plans"] == ["라이트", "스탠다드", "풀패키지"], ces["plans"])
+    check("CES prices 10만/150/200", ces["amounts"] == ["100,000", "1,500,000", "2,000,000"], ces["amounts"])
+    check("CES categories 8", len(ces["cats"]) == 8, ces["cats"])
+    check("CES new categories", "에너지·기후테크·배터리" in ces["cats"] and "반도체·컴퓨팅·보안" in ces["cats"], ces["cats"])
+    check("CES four plans", ces["plans"] == ["리포트", "라이트", "스탠다드", "풀패키지"], ces["plans"])
+    rep = page.evaluate("""() => ({
+        first: document.querySelector('.ces-plan').getAttribute('class'),
+        title: document.querySelector('.ces-plan h3').innerText.trim(),
+        text: document.querySelector('.ces-plan').innerText.replace(/\\s+/g,' '),
+        cols: getComputedStyle(document.querySelector('.ces-plans')).gridTemplateColumns,
+        count: document.querySelectorAll('.ces-plans .ces-plan').length
+    })""")
+    check("report card first", "ces-plan-entry" in rep["first"] and rep["count"] == 3, rep["count"])
+    check("report card 10만·PDF·48시간", "100,000" in rep["text"] and "PDF" in rep["text"] and "48시간" in rep["text"], rep["text"][:120])
+    check("ces-plans 3 columns desktop", len(rep["cols"].split()) == 3, rep["cols"])
+    sel = page.evaluate("""() => ({cat: Array.from(document.querySelectorAll('#f-category option')).map(o => o.value), pkg: Array.from(document.querySelectorAll('#f-package option')).map(o => o.value)})""")
+    check("form category options 8", len(sel["cat"]) == 9 and "에너지·기후테크·배터리" in sel["cat"] and "반도체·컴퓨팅·보안" in sel["cat"], sel["cat"])
+    check("form package has report", any("현장 리포트" in p and "10만원" in p for p in sel["pkg"]), sel["pkg"])
+    ld = page.evaluate("""() => {
+        const out = {offers: [], faq: ''};
+        document.querySelectorAll('script[type="application/ld+json"]').forEach(s => {
+            const g = JSON.parse(s.textContent)['@graph'] || [];
+            g.forEach(n => {
+                if (n['@type'] === 'Service' && n.offers) out.offers = n.offers.map(o => o.name + '|' + o.price);
+                if (n['@type'] === 'FAQPage') (n.mainEntity || []).forEach(q => { if (q.name.indexOf('카테고리별') > -1) out.faq = q.acceptedAnswer.text; });
+            });
+        });
+        return out;
+    }""")
+    check("json-ld report offer", any("CES 2027 카테고리 현장 리포트|100000" == o for o in ld["offers"]), ld["offers"])
+    check("json-ld faq 7+1 cats", "에너지·기후테크·배터리" in ld["faq"] and "반도체·컴퓨팅·보안" in ld["faq"] and "현장 리포트 10만원" in ld["faq"], ld["faq"][:120])
     check("CES VAT note", "VAT 별도" in ces["note"], ces["note"])
     check("no old booth cap wording", not ces["banned"], ces["banned"])
 
@@ -118,11 +145,26 @@ with sync_playwright() as p:
     st = page.evaluate("""() => ({cat: document.querySelector('#f-category').value, press: document.querySelector('[data-ces-cat=\"스타트업·유레카파크\"]').getAttribute('aria-pressed'), etc: !document.querySelector('#f-category-etc-wrap').hidden})""")
     check("CES category fills form", st["cat"] == "스타트업·유레카파크" and st["press"] == "true" and not st["etc"], st)
 
+    page.click('[data-ces-cat="에너지·기후테크·배터리"]')
+    page.wait_for_timeout(200)
+    st = page.evaluate("""() => ({cat: document.querySelector('#f-category').value, press: document.querySelector('[data-ces-cat=\"에너지·기후테크·배터리\"]').getAttribute('aria-pressed'), prev: document.querySelector('[data-ces-cat=\"스타트업·유레카파크\"]').getAttribute('aria-pressed'), etc: !document.querySelector('#f-category-etc-wrap').hidden})""")
+    check("new category fills form", st["cat"] == "에너지·기후테크·배터리" and st["press"] == "true" and st["prev"] == "false" and not st["etc"], st)
+
+    page.click('[data-ces-cat="반도체·컴퓨팅·보안"]')
+    page.wait_for_timeout(200)
+    st = page.evaluate("""() => ({cat: document.querySelector('#f-category').value, press: document.querySelector('[data-ces-cat=\"반도체·컴퓨팅·보안\"]').getAttribute('aria-pressed')})""")
+    check("2nd new category fills form", st["cat"] == "반도체·컴퓨팅·보안" and st["press"] == "true", st)
+
     page.click('[data-ces-cat="기타"]')
     page.wait_for_timeout(200)
     st = page.evaluate("""() => ({cat: document.querySelector('#f-category').value, etc: !document.querySelector('#f-category-etc-wrap').hidden})""")
     check("CES other field shows input", "직접 입력" in st["cat"] and st["etc"], st)
     page.fill("#f-category-etc", "기후테크")
+
+    page.click('[data-ces-plan="리포트"]')
+    page.wait_for_timeout(900)
+    st = page.evaluate("""() => ({expo: document.querySelector('#f-expo').value, pkg: document.querySelector('#f-package').value, cat: document.querySelector('#f-category').value})""")
+    check("report plan fills form", st["expo"] == "CES 2027" and "현장 리포트" in st["pkg"] and "10만원" in st["pkg"], st)
 
     page.click('[data-ces-plan="스탠다드"]')
     page.wait_for_timeout(900)
