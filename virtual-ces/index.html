@@ -321,7 +321,6 @@ ul{margin:0;padding:0;list-style:none}
   border:1px solid rgba(255,255,255,.13);background:rgba(6,11,20,.62);
   transition:transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .2s ease, opacity .2s ease;
 }
-.vc-fp-booth:hover{transform:translateY(-1px);border-color:var(--bc);background:rgba(255,255,255,.08)}
 .vc-fp-booth.is-basket{border-color:rgba(147,197,253,.62);background:rgba(37,99,235,.16)}
 .vc-fp-booth.is-current{box-shadow:0 0 0 2px var(--bc), 0 12px 26px rgba(0,0,0,.4)}
 .vc-fp-booth.is-dim{opacity:.3}
@@ -350,6 +349,9 @@ ul{margin:0;padding:0;list-style:none}
 .vc-fp-legend span{display:inline-flex;align-items:center;gap:5px}
 .vc-fp-legend i{width:8px;height:8px;border-radius:2px;display:block}
 .vc-fp-legend .is-basket i{border:1px solid #93c5fd;background:rgba(37,99,235,.35)}
+@media (hover:hover){
+  .vc-fp-booth:hover{transform:translateY(-1px);border-color:var(--bc);background:rgba(255,255,255,.08)}
+}
 
 /* ---------- Hint + jump chips ---------- */
 .vc-hint{
