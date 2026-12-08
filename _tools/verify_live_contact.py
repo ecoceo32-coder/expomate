@@ -40,7 +40,8 @@ def get(path):
 status, sm = get("/sitemap.xml")
 check("sitemap 200", status == 200, status)
 locs = re.findall(r"<loc>(.*?)</loc>", sm)
-check("sitemap 10 URLs", len(locs) == 10, locs)
+check("sitemap 주요 URL 포함", len(locs) >= 10 and all(f"{BASE}{p}" in locs for p in
+      ["/", "/terms.html", "/recruit/", "/coordinators.html", "/blog/"]), locs)
 check("coordinators in sitemap", f"{BASE}/coordinators.html" in locs, len(locs))
 
 PAGES = [u.replace(BASE, "") or "/" for u in locs] + ["/thanks.html", "/recruit/thanks.html"]
