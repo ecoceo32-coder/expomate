@@ -44,7 +44,7 @@
   var phoneInput = $("#r-phone");
   if (!form || !submitBtn) return;
 
-  var FS_AJAX = "https://formsubmit.co/ajax/ecoceo32@gmail.com";
+  var FS_AJAX = "https://formspree.io/f/mgayvzqz";
   var SEND_TIMEOUT = 150000;
   var NOTE_DEFAULT = t("지원서를 확인한 뒤 개별로 연락드립니다. 지원만으로 근무가 확정되지는 않습니다.");
   var NOTE_SENDING = t("신청서를 보내는 중입니다. 창을 닫지 말아 주세요.");
@@ -55,7 +55,6 @@
   var SUBMIT_LABEL = submitBtn.textContent;
   var formFallback = $("#form-fallback");
   var fallbackMail = $("#fallback-mail");
-  var replyTo = $("#r-replyto");
   var emailCopy = $("#r-email-copy");
   var emailInput = $("#r-email");
   var submitting = false;
@@ -80,7 +79,7 @@
     var pairs = [];
     $$("input[name], select[name], textarea[name]", form).forEach(function (el) {
       if (el.type === "checkbox" && !el.checked) return;
-      if (el.name === "_honey" || el.name === "_next") return;
+      if (el.name === "_gotcha" || el.name === "_honey" || el.name === "_next") return;
       pairs.push([el.name, el.value]);
     });
     return pairs;
@@ -147,7 +146,7 @@
       return res.text().then(function (text) {
         var data = null;
         try { data = JSON.parse(text); } catch (err) { data = null; }
-        if (res.ok && data && String(data.success) === "true") return true;
+        if (res.ok && data && (data.ok === true || String(data.success) === "true")) return true;
         throw new Error("submit_failed");
       });
     }).then(function () {
@@ -171,7 +170,7 @@
       showNote(t("필수 항목을 확인해 주세요."), true);
       return;
     }
-    if (replyTo && emailInput) replyTo.value = emailInput.value.trim();
+    // Formspree는 name="email" 필드의 주소를 알림 메일 Reply-To로 쓴다
     if (emailCopy && emailInput) emailCopy.value = emailInput.value.trim();
 
     if (nativeFallback) {

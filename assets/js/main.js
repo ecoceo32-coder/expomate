@@ -480,7 +480,7 @@
       native: "다른 경로로 보내는 중입니다. 페이지가 바뀔 때까지 기다려 주세요.",
       error: "전송이 확인되지 않았습니다. 다시 한 번 눌러 주세요. 계속 안 되면 아래 이메일로 보내 주세요."
     };
-    var FS_AJAX = "https://formsubmit.co/ajax/ecoceo32@gmail.com";
+    var FS_AJAX = "https://formspree.io/f/xoewvlbw";
     var SEND_TIMEOUT = 150000;
     var NOTE_DEFAULT = t(defaults.note);
     var NOTE_SENDING = t(defaults.sending);
@@ -491,7 +491,6 @@
     var SUBMIT_LABEL = submitBtn.textContent;
     var formFallback = $("#form-fallback");
     var fallbackMail = $("#fallback-mail");
-    var replyTo = $("#f-replyto");
     var emailCopy = $("#f-email-copy");
     var emailInput = $("#f-email");
     var submitting = false;
@@ -517,7 +516,7 @@
       var pairs = [];
       $$("input[name], select[name], textarea[name]", form).forEach(function (el) {
         if (el.type === "checkbox" && !el.checked) return;
-        if (el.name === "_honey" || el.name === "_next") return;
+        if (el.name === "_gotcha" || el.name === "_honey" || el.name === "_next") return;
         pairs.push([el.name, el.value]);
       });
       return pairs;
@@ -586,7 +585,7 @@
         return res.text().then(function (text) {
           var data = null;
           try { data = JSON.parse(text); } catch (err) { data = null; }
-          if (res.ok && data && String(data.success) === "true") return true;
+          if (res.ok && data && (data.ok === true || String(data.success) === "true")) return true;
           throw new Error("submit_failed");
         });
       }).then(function () {
@@ -616,8 +615,7 @@
         showNote(t("필수 항목을 확인해 주세요."), true);
         return;
       }
-      if (replyTo && emailInput) replyTo.value = emailInput.value.trim();
-      // FormSubmit 자동회신(_autoresponse)은 name="email" 필드의 주소로 발송된다
+      // Formspree는 name="email" 필드의 주소를 알림 메일 Reply-To로 쓴다
       if (emailCopy && emailInput) emailCopy.value = emailInput.value.trim();
 
       // 두 번째 시도는 브라우저 기본 전송(POST → thanks.html)으로 경로를 바꾼다

@@ -64,7 +64,7 @@ for path in PAGES:
     if "ecoceo32@gmail.com" not in body:
         pages_no_mail.append(path)
     if path not in ("/thanks.html", "/recruit/thanks.html"):
-        has_form = ("formsubmit.co/ecoceo32@gmail.com" in body) or ('id="apply"' in body) or ("#apply" in body)
+        has_form = ("formspree.io/f/" in body) or ('id="apply"' in body) or ("#apply" in body)
         if not has_form:
             pages_no_form.append(path)
     if path not in ("/thanks.html", "/recruit/thanks.html"):

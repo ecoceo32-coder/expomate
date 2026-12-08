@@ -233,7 +233,7 @@ with sync_playwright() as p:
     page.fill("#f-expo", "소프트웨이브 2026")
     page.check('input[name="개인정보 수집·이용 동의"]')
     st = page.evaluate("""() => ({valid: document.querySelector('#apply-form').checkValidity(), action: document.querySelector('#apply-form').action})""")
-    check("filled form valid + action", st["valid"] and "formsubmit.co/ecoceo32@gmail.com" in st["action"], st)
+    check("filled form valid + action", st["valid"] and "formspree.io/f/xoewvlbw" in st["action"], st)
 
     # ---------- blog (desktop) ----------
     ctx.close()
