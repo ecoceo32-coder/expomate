@@ -1,0 +1,227 @@
+[
+ {
+  "check": "HTTP 200",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "check": "card title 현장 리포트",
+  "ok": true,
+  "detail": "현장 리포트"
+ },
+ {
+  "check": "price number 100,000",
+  "ok": true,
+  "detail": "100,000"
+ },
+ {
+  "check": "price unit 원",
+  "ok": true,
+  "detail": "원"
+ },
+ {
+  "check": "price note VAT 별도 + 카드 결제 110,000원",
+  "ok": true,
+  "detail": "VAT 별도 (카드 결제 110,000원)"
+ },
+ {
+  "check": "CTA is anchor",
+  "ok": true,
+  "detail": "A"
+ },
+ {
+  "check": "CTA href = smartstore product",
+  "ok": true,
+  "detail": "https://smartstore.naver.com/globaltrans/products/13934725774"
+ },
+ {
+  "check": "CTA target=_blank",
+  "ok": true,
+  "detail": "_blank"
+ },
+ {
+  "check": "CTA rel noopener",
+  "ok": true,
+  "detail": "noopener"
+ },
+ {
+  "check": "CTA label",
+  "ok": true,
+  "detail": "현장 리포트로 바로 결제"
+ },
+ {
+  "check": "other 2 plan buttons intact (폼 이동 유지)",
+  "ok": true,
+  "detail": "['라이트로 사전예약', '스탠다드로 사전예약']"
+ },
+ {
+  "check": "section note explains smartstore payment",
+  "ok": true,
+  "detail": "표시 금액은 VAT 별도입니다. 현장 리포트는 스마트스토어에서 카드로 바로 결제하실 수 있습니다(110,000원). 라이트·스탠다드와 풀패키지는 신청 후 상담에서 포함 범위와 금액을 확정합니다."
+ },
+ {
+  "check": "GA4 gtag.js G-H2X9TV93GW intact",
+  "ok": true,
+  "detail": "gtag=True dataLayer=True"
+ },
+ {
+  "check": "desktop no horizontal overflow",
+  "ok": true,
+  "detail": "[1280, 1280]"
+ },
+ {
+  "check": "라이트 버튼 → 신청 폼 연동 유지",
+  "ok": true,
+  "detail": "{'expo': 'CES 2027', 'pkg': 'CES 2027 라이트 (150만원)'}"
+ },
+ {
+  "check": "스탠다드 버튼 → 신청 폼 연동 유지",
+  "ok": true,
+  "detail": "{'expo': 'CES 2027', 'pkg': 'CES 2027 스탠다드 (200만원)'}"
+ },
+ {
+  "check": "CTA opens smartstore in new tab",
+  "ok": true,
+  "detail": "https://smartstore.naver.com/globaltrans/products/13934725774"
+ },
+ {
+  "check": "console errors 0 (desktop)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "no 4xx/5xx (desktop)",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "[ko] CTA label",
+  "ok": true,
+  "detail": "현장 리포트로 바로 결제"
+ },
+ {
+  "check": "[ko] no horizontal overflow",
+  "ok": true,
+  "detail": "[1280, 1280]"
+ },
+ {
+  "check": "[en] CTA text translated (no Korean)",
+  "ok": true,
+  "detail": "Pay for the on-site report"
+ },
+ {
+  "check": "[en] price note translated (no Korean)",
+  "ok": true,
+  "detail": "VAT excluded (₩110,000 by card)"
+ },
+ {
+  "check": "[en] section note translated (no Korean)",
+  "ok": true,
+  "detail": "Prices exclude VAT. The on-site report can be paid by card right away on Naver Smart Store (₩110,000); for Light, Standard and the full package, the scope and price are confirmed at the consultation after you apply."
+ },
+ {
+  "check": "[en] CTA href intact",
+  "ok": true,
+  "detail": "https://smartstore.naver.com/globaltrans/products/13934725774"
+ },
+ {
+  "check": "[en] no horizontal overflow",
+  "ok": true,
+  "detail": "[1280, 1280]"
+ },
+ {
+  "check": "[zh] CTA text translated (no Korean)",
+  "ok": true,
+  "detail": "立即支付现场报告"
+ },
+ {
+  "check": "[zh] price note translated (no Korean)",
+  "ok": true,
+  "detail": "另计增值税（刷卡 110,000韩元）"
+ },
+ {
+  "check": "[zh] section note translated (no Korean)",
+  "ok": true,
+  "detail": "标示金额不含增值税。现场报告可在Naver智能商店直接用卡支付（110,000韩元），轻量、标准及全套套餐则在申请后的咨询中确认包含范围与金额。"
+ },
+ {
+  "check": "[zh] CTA href intact",
+  "ok": true,
+  "detail": "https://smartstore.naver.com/globaltrans/products/13934725774"
+ },
+ {
+  "check": "[zh] no horizontal overflow",
+  "ok": true,
+  "detail": "[1280, 1280]"
+ },
+ {
+  "check": "[ja] CTA text translated (no Korean)",
+  "ok": true,
+  "detail": "現地レポートをすぐ決済"
+ },
+ {
+  "check": "[ja] price note translated (no Korean)",
+  "ok": true,
+  "detail": "VAT別（カード決済110,000ウォン）"
+ },
+ {
+  "check": "[ja] section note translated (no Korean)",
+  "ok": true,
+  "detail": "表示金額はVAT別途です。現地レポートはNaverスマートストアでカード決済（110,000ウォン）ができます。ライト・スタンダード・フルパッケージは、お申し込み後のご相談で含まれる範囲と金額を確定します。"
+ },
+ {
+  "check": "[ja] CTA href intact",
+  "ok": true,
+  "detail": "https://smartstore.naver.com/globaltrans/products/13934725774"
+ },
+ {
+  "check": "[ja] no horizontal overflow",
+  "ok": true,
+  "detail": "[1280, 1280]"
+ },
+ {
+  "check": "[vi] CTA text translated (no Korean)",
+  "ok": true,
+  "detail": "Thanh toán báo cáo hiện trường"
+ },
+ {
+  "check": "[vi] price note translated (no Korean)",
+  "ok": true,
+  "detail": "Chưa gồm VAT (thanh toán thẻ 110.000 KRW)"
+ },
+ {
+  "check": "[vi] section note translated (no Korean)",
+  "ok": true,
+  "detail": "Giá hiển thị chưa gồm VAT. Báo cáo hiện trường có thể thanh toán bằng thẻ ngay trên Naver Smart Store (110.000 KRW); gói Light, Standard và trọn bộ sẽ được xác nhận phạm vi và giá trong buổi tư vấn sau khi đăng ký."
+ },
+ {
+  "check": "[vi] CTA href intact",
+  "ok": true,
+  "detail": "https://smartstore.naver.com/globaltrans/products/13934725774"
+ },
+ {
+  "check": "[vi] no horizontal overflow",
+  "ok": true,
+  "detail": "[1280, 1280]"
+ },
+ {
+  "check": "mobile CTA href intact",
+  "ok": true,
+  "detail": "https://smartstore.naver.com/globaltrans/products/13934725774"
+ },
+ {
+  "check": "mobile price note visible",
+  "ok": true,
+  "detail": "VAT 별도 (카드 결제 110,000원)"
+ },
+ {
+  "check": "mobile no horizontal overflow",
+  "ok": true,
+  "detail": "[390, 390]"
+ },
+ {
+  "check": "console errors 0 (mobile)",
+  "ok": true,
+  "detail": "[]"
+ }
+]
