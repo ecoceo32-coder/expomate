@@ -97,7 +97,7 @@ with sync_playwright() as p:
         ],
         d["cats"],
     )
-    check("plan buttons 4", d["plans"] == ["리포트", "라이트", "스탠다드", "풀패키지"], d["plans"])
+    check("plan buttons 3 (리포트는 스마트스토어 바로 결제)", d["plans"] == ["라이트", "스탠다드", "풀패키지"], d["plans"])
     check("plan cards 3", len(d["cards"]) == 3, len(d["cards"]))
     first = d["cards"][0] if d["cards"] else {}
     check("entry card first = 현장 리포트", "ces-plan-entry" in (first.get("cls") or "") and first.get("h3") == "현장 리포트", first)
@@ -136,13 +136,21 @@ with sync_playwright() as p:
         click_report.append({"cat": label, **st, "ok": ok})
         check(f"click {label} -> form", ok and st["pressed"] == "true" and st["pressedCount"] == 1, st)
 
-    # 리포트 버튼 → 폼 패키지
-    page.click('[data-ces-plan="리포트"]')
-    page.wait_for_timeout(900)
+    # 리포트 카드 CTA → 스마트스토어 바로 결제 링크
     st = page.evaluate(
-        """() => ({expo: document.querySelector('#f-expo').value, pkg: document.querySelector('#f-package').value})"""
+        """() => { const a = document.querySelector('.ces-plan-entry a.btn');
+          return { tag: a ? a.tagName : 'MISSING', href: a ? a.getAttribute('href') : '',
+                   target: a ? a.getAttribute('target') : '',
+                   small: document.querySelector('.ces-plan-entry .price small').innerText.trim() }; }"""
     )
-    check("현장 리포트 button -> form", st["expo"] == "CES 2027" and st["pkg"] == "CES 2027 현장 리포트 (10만원)", st)
+    check(
+        "현장 리포트 card -> smartstore payment link",
+        st["tag"] == "A"
+        and st["href"] == "https://smartstore.naver.com/globaltrans/products/13934725774"
+        and st["target"] == "_blank"
+        and "110,000" in st["small"],
+        st,
+    )
 
     # JSON-LD
     ld = page.evaluate(

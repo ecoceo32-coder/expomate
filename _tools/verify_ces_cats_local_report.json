@@ -15,9 +15,9 @@
       "detail": "['AI·로보틱스', '모빌리티·자율주행', '디지털 헬스·웰니스', '스마트홈·가전·IoT', '스타트업·유레카파크', '에너지·기후테크·배터리', '반도체·컴퓨팅·보안', '기타 희망 분야']"
     },
     {
-      "check": "plan buttons 4",
+      "check": "plan buttons 3 (리포트는 스마트스토어 바로 결제)",
       "ok": true,
-      "detail": "['리포트', '라이트', '스탠다드', '풀패키지']"
+      "detail": "['라이트', '스탠다드', '풀패키지']"
     },
     {
       "check": "plan cards 3",
@@ -27,7 +27,7 @@
     {
       "check": "entry card first = 현장 리포트",
       "ok": true,
-      "detail": "{'cls': 'price-card ces-plan ces-plan-entry reveal is-in', 'h3': '현장 리포트', 'price': '100,000', 'text': '카테고리 하나, 사진과 요약 현장 리포트 100,000 원 VAT 별도 직접 가기 어려울 때, 사진과 요약만 받고 싶을 때 현지 리포터가 선택한 1개 카테고리의 핵심 부스를 직접 촬영한 사진 주요 제품·카탈로그 요약 전시 종료 후 48시간 내 현장 트렌드 PDF 리포트 현장 리포트로 신청'}"
+      "detail": "{'cls': 'price-card ces-plan ces-plan-entry reveal is-in', 'h3': '현장 리포트', 'price': '100,000', 'text': '카테고리 하나, 사진과 요약 현장 리포트 100,000 원 VAT 별도 (카드 결제 110,000원) 직접 가기 어려울 때, 사진과 요약만 받고 싶을 때 현지 리포터가 선택한 1개 카테고리의 핵심 부스를 직접 촬영한 사진 주요 제품·카탈로그 요약 전시 종료 후 48시간 내 현장 트렌드 PDF 리포트 현장 리포트로 바로 결제'}"
     },
     {
       "check": "entry card 100,000원",
@@ -37,7 +37,7 @@
     {
       "check": "entry card includes photo/카탈로그/PDF/48시간",
       "ok": true,
-      "detail": "카테고리 하나, 사진과 요약 현장 리포트 100,000 원 VAT 별도 직접 가기 어려울 때, 사진과 요약만 받고 싶을 때 현지 리포터가 선택한 1개 카테고리의 핵심 부스를 직접 촬영한 사진 주요 제품·카탈로그 요약 전시 종료 후 48시간 내 현장 트렌드 PDF 리포트 현장 리포트로 신청"
+      "detail": "카테고리 하나, 사진과 요약 현장 리포트 100,000 원 VAT 별도 (카드 결제 110,000원) 직접 가기 어려울 때, 사진과 요약만 받고 싶을 때 현지 리포터가 선택한 1개 카테고리의 핵심 부스를 직접 촬영한 사진 주요 제품·카탈로그 요약 전시 종료 후 48시간 내 현장 트렌드 PDF 리포트 현장 리포트로 바로 결제"
     },
     {
       "check": "3 columns on desktop",
@@ -110,9 +110,9 @@
       "detail": "{'sel': '기타 (직접 입력)', 'pressed': 'true', 'pressedCount': 1, 'etcVisible': True}"
     },
     {
-      "check": "현장 리포트 button -> form",
+      "check": "현장 리포트 card -> smartstore payment link",
       "ok": true,
-      "detail": "{'expo': 'CES 2027', 'pkg': 'CES 2027 현장 리포트 (10만원)'}"
+      "detail": "{'tag': 'A', 'href': 'https://smartstore.naver.com/globaltrans/products/13934725774', 'target': '_blank', 'small': 'VAT 별도 (카드 결제 110,000원)'}"
     },
     {
       "check": "JSON-LD parses",

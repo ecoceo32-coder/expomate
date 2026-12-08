@@ -567,7 +567,21 @@
   "사진·명함·보고서를 한 번에 정리합니다.": "Photos, business cards and a report, organized in one go.",
   "해외 전시회는 현지 통역과 함께 상담합니다.": "Overseas shows are covered together with local interpreters.",
   "해외는 KOTRA가 있지만 국내 전시회를 전문으로 대신 도는 서비스는 없었습니다. 엑스포메이트는 코엑스·킨텍스에서 시작해, 현장을 직접 뛰는 코디·통역 인력과 함께 움직입니다.": "KOTRA covers overseas shows, but no service specialized in walking Korean exhibitions for you. ExpoMate starts at COEX and KINTEX, working with coordinators and interpreters who run the floor themselves.",
-  "이용약관": "Terms of Service"
+  "이용약관": "Terms of Service",
+  "VAT 별도 (카드 결제 110,000원)": "VAT excluded (₩110,000 by card)",
+  "에너지·기후테크·배터리": "Energy, Climate Tech & Batteries",
+  "반도체·컴퓨팅·보안": "Semiconductors, Computing & Security",
+  "카테고리 하나, 사진과 요약": "One category, photos and a summary",
+  "직접 가기 어려울 때, 사진과 요약만 받고 싶을 때": "When you cannot go yourself and want just the photos and a summary",
+  "현지 리포터가 선택한 1개 카테고리의 핵심 부스를 직접 촬영한 사진": "Photos our local reporter takes at key booths in the one category you choose",
+  "주요 제품·카탈로그 요약": "Summary of key products and catalogues",
+  "전시 종료 후 48시간 내 현장 트렌드 PDF 리포트": "An on-site trend PDF report within 48 hours of the show closing",
+  "현장 리포트로 신청": "Request the on-site report",
+  "현장 리포트로 바로 결제": "Pay for the on-site report",
+  "표시 금액은 VAT 별도입니다. 현장 리포트는 스마트스토어에서 카드로 바로 결제하실 수 있습니다(110,000원). 라이트·스탠다드와 풀패키지는 신청 후 상담에서 포함 범위와 금액을 확정합니다.": "Prices exclude VAT. The on-site report can be paid by card right away on Naver Smart Store (₩110,000); for Light, Standard and the full package, the scope and price are confirmed at the consultation after you apply.",
+  "CES 2027은 카테고리별 현장 리포트 10만 원, 라이트 150만 원·스탠다드 200만 원(VAT 별도)으로 따로 접수합니다. 그 밖의 해외 전시회는 위 패키지 기준에 항공·숙박·입장료 실비를 더해 별도 견적을 냅니다.": "CES 2027 is booked separately as a category product: an on-site report at ₩100,000, Light ₩1.5M or Standard ₩2.0M (VAT excluded). For other overseas shows, the packages above plus actual airfare, accommodation and admission are quoted separately.",
+  "라스베이거스. 카테고리별 현장 리포트 10만 원부터.": "Las Vegas. Category on-site report from ₩100,000.",
+  "CES 2027 현장 리포트 (10만원)": "CES 2027 On-site report (₩100,000)"
  },
  "block": {
   "home.faq1": "<p>We visit the exhibition for you and your sales team, go to the booths you choose, and deliver photos, business cards, per-company reports and consultation results. Korean shows are run as a <strong>one-day visit</strong> at COEX, KINTEX and similar venues.</p>",

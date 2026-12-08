@@ -567,7 +567,21 @@
   "사진·명함·보고서를 한 번에 정리합니다.": "Ảnh, danh thiếp và báo cáo được tổng hợp một lần.",
   "해외 전시회는 현지 통역과 함께 상담합니다.": "Triển lãm nước ngoài được tư vấn cùng phiên dịch địa phương.",
   "해외는 KOTRA가 있지만 국내 전시회를 전문으로 대신 도는 서비스는 없었습니다. 엑스포메이트는 코엑스·킨텍스에서 시작해, 현장을 직접 뛰는 코디·통역 인력과 함께 움직입니다.": "Ở nước ngoài đã có KOTRA, nhưng chưa có dịch vụ chuyên tham quan triển lãm trong nước thay bạn. ExpoMate bắt đầu từ COEX và KINTEX, cùng làm việc với đội ngũ điều phối và phiên dịch trực tiếp tại hiện trường.",
-  "이용약관": "Điều khoản sử dụng"
+  "이용약관": "Điều khoản sử dụng",
+  "VAT 별도 (카드 결제 110,000원)": "Chưa gồm VAT (thanh toán thẻ 110.000 KRW)",
+  "에너지·기후테크·배터리": "Năng lượng, Công nghệ khí hậu & Pin",
+  "반도체·컴퓨팅·보안": "Bán dẫn, Điện toán & Bảo mật",
+  "카테고리 하나, 사진과 요약": "Một lĩnh vực, ảnh và tóm tắt",
+  "직접 가기 어려울 때, 사진과 요약만 받고 싶을 때": "Khi không thể đi và chỉ muốn nhận ảnh cùng bản tóm tắt",
+  "현지 리포터가 선택한 1개 카테고리의 핵심 부스를 직접 촬영한 사진": "Ảnh do phóng viên địa phương trực tiếp chụp tại các gian hàng chính của 1 lĩnh vực bạn chọn",
+  "주요 제품·카탈로그 요약": "Tóm tắt sản phẩm và catalogue chính",
+  "전시 종료 후 48시간 내 현장 트렌드 PDF 리포트": "Báo cáo xu hướng PDF tại chỗ trong vòng 48 giờ sau khi triển lãm kết thúc",
+  "현장 리포트로 신청": "Đăng ký báo cáo hiện trường",
+  "현장 리포트로 바로 결제": "Thanh toán báo cáo hiện trường",
+  "표시 금액은 VAT 별도입니다. 현장 리포트는 스마트스토어에서 카드로 바로 결제하실 수 있습니다(110,000원). 라이트·스탠다드와 풀패키지는 신청 후 상담에서 포함 범위와 금액을 확정합니다.": "Giá hiển thị chưa gồm VAT. Báo cáo hiện trường có thể thanh toán bằng thẻ ngay trên Naver Smart Store (110.000 KRW); gói Light, Standard và trọn bộ sẽ được xác nhận phạm vi và giá trong buổi tư vấn sau khi đăng ký.",
+  "CES 2027은 카테고리별 현장 리포트 10만 원, 라이트 150만 원·스탠다드 200만 원(VAT 별도)으로 따로 접수합니다. 그 밖의 해외 전시회는 위 패키지 기준에 항공·숙박·입장료 실비를 더해 별도 견적을 냅니다.": "CES 2027 được tiếp nhận riêng theo lĩnh vực: báo cáo hiện trường 100.000 KRW, Light 1,5 triệu KRW, Standard 2 triệu KRW (chưa gồm VAT). Các triển lãm nước ngoài khác được báo giá riêng trên cơ sở gói nêu trên cộng vé máy bay, khách sạn và vé vào cửa thực tế.",
+  "라스베이거스. 카테고리별 현장 리포트 10만 원부터.": "Las Vegas. Báo cáo hiện trường theo lĩnh vực từ 100.000 KRW.",
+  "CES 2027 현장 리포트 (10만원)": "CES 2027 Báo cáo hiện trường (100.000 KRW)"
  },
  "block": {
   "home.faq1": "<p>Chúng tôi đến hội chợ thay bạn và đội kinh doanh, thăm các gian hàng bạn chọn và giao ảnh, danh thiếp, báo cáo từng công ty và kết quả tư vấn. Triển lãm trong nước được thực hiện theo <strong>một ngày tham quan</strong> tại COEX, KINTEX, v.v.</p>",
