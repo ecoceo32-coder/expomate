@@ -237,6 +237,120 @@ ul{margin:0;padding:0;list-style:none}
 .vc-clear-all{border:0;background:none;color:#8fa3c0;font-size:11.5px;cursor:pointer;padding:4px 2px}
 .vc-clear-all:hover{color:#fca5a5}
 
+/* ---------- Floor plan ---------- */
+.vc-filters-bar{display:flex;align-items:center;gap:8px;margin-top:10px}
+.vc-filters-bar .vc-filters-row{margin-top:0}
+.vc-fp-open-btn{
+  flex:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;
+  border-radius:999px;border:1px solid rgba(96,165,250,.42);background:rgba(37,99,235,.2);
+  color:#e6efff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;
+  transition:background .16s, border-color .16s, transform .16s;white-space:nowrap;
+}
+.vc-fp-open-btn svg{width:15px;height:15px;stroke:#bfdbfe;fill:none;stroke-width:1.7}
+.vc-fp-open-btn:hover{background:rgba(37,99,235,.34);border-color:rgba(147,197,253,.75);transform:translateY(-1px)}
+.vc-fp-open-btn[aria-expanded="true"]{background:linear-gradient(180deg,#3b82f6,#2563eb);border-color:#93c5fd}
+.vc-fp-open-btn[aria-expanded="true"] svg{stroke:#fff}
+
+#vc-floorplan{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:rgba(4,7,13,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;transition:opacity .22s ease, visibility 0s linear .22s;
+}
+#vc-floorplan.is-open{opacity:1;visibility:visible;transition:opacity .22s ease, visibility 0s}
+.vc-fp-shell{
+  width:100%;max-width:1120px;height:min(calc(100dvh - 48px),720px);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(180deg, rgba(13,21,36,.985), rgba(7,11,20,.985));
+  border:1px solid rgba(147,197,253,.22);border-radius:22px;
+  box-shadow:0 40px 90px rgba(0,0,0,.62);
+}
+.vc-fp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 22px 14px;border-bottom:1px solid rgba(255,255,255,.07);flex:none}
+.vc-fp-heading{min-width:0}
+.vc-fp-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#7f92ae}
+.vc-fp-title{font-size:22px;line-height:1.25;font-weight:800;letter-spacing:-.03em;color:#fff;margin-top:3px}
+.vc-fp-sub{font-size:12px;color:#93a4bf;letter-spacing:0;margin-top:4px}
+.vc-fp-sub-state{color:#bfdbfe;font-weight:700}
+.vc-fp-actions{display:flex;align-items:center;gap:8px;flex:none;padding-top:2px}
+.vc-fp-reset{
+  height:36px;padding:0 13px;border-radius:10px;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.06);color:#cfe0ff;font-size:12px;font-weight:700;cursor:pointer;
+  transition:background .16s, color .16s;white-space:nowrap;
+}
+.vc-fp-reset:hover{background:rgba(255,255,255,.13);color:#fff}
+.vc-fp-back{
+  display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;
+  border:1px solid rgba(147,197,253,.42);background:rgba(37,99,235,.2);color:#e6efff;
+  font-size:12.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;
+  transition:background .16s, border-color .16s;
+}
+.vc-fp-back:hover{background:rgba(37,99,235,.36);border-color:rgba(191,219,254,.8)}
+.vc-fp-back svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.vc-fp-back-short{display:none}
+.vc-fp-body{flex:1;min-height:0;padding:16px 22px;display:flex;overflow:auto}
+.vc-fp-map{
+  flex:1;min-height:0;display:grid;gap:12px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));
+}
+.vc-fp-hall{
+  position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;isolation:isolate;
+  padding:12px 13px;border:1px solid var(--hc-line);border-radius:16px;
+  background:linear-gradient(155deg, var(--hc-soft), rgba(8,13,23,.55) 58%, rgba(8,13,23,.8));
+  transition:opacity .24s ease, border-color .24s ease;
+}
+.vc-fp-hall::before{
+  content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(200,222,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,222,255,.05) 1px, transparent 1px);
+  background-size:26px 26px;
+}
+.vc-fp-hall::after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 0, rgba(255,255,255,.045), transparent 62%);
+}
+.vc-fp-hall.is-off{border-color:rgba(255,255,255,.1);opacity:.62}
+.vc-fp-hall-head{display:flex;align-items:center;gap:8px;flex:none}
+.vc-fp-hall-dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.vc-fp-hall-name{font-size:14px;font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.vc-fp-hall-count{margin-left:auto;font-size:11px;color:#9fb2cd;letter-spacing:0;white-space:nowrap}
+.vc-fp-booths{position:relative;flex:1;min-height:0;margin-top:10px;display:grid;gap:8px;align-content:start;grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}
+.vc-fp-booth{
+  position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;padding:11px 12px;
+  text-align:left;cursor:pointer;font-family:inherit;color:inherit;border-radius:12px;
+  border:1px solid rgba(255,255,255,.13);background:rgba(6,11,20,.62);
+  transition:transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.vc-fp-booth:hover{transform:translateY(-1px);border-color:var(--bc);background:rgba(255,255,255,.08)}
+.vc-fp-booth.is-basket{border-color:rgba(147,197,253,.62);background:rgba(37,99,235,.16)}
+.vc-fp-booth.is-current{box-shadow:0 0 0 2px var(--bc), 0 12px 26px rgba(0,0,0,.4)}
+.vc-fp-booth.is-dim{opacity:.3}
+.vc-fp-booth-top{display:flex;align-items:center;gap:7px;min-width:0}
+.vc-fp-booth-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.vc-fp-booth-name{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc-fp-booth-no{font-size:11.5px;font-weight:700;color:#bfdbfe;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc-fp-booth-cat{font-size:11px;color:#8fa3c0;letter-spacing:0;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vc-fp-booth-tag{font-size:10.5px;color:#74879f;letter-spacing:0;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc-fp-aisle{
+  flex:none;margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:12px;
+  font-size:9px;font-weight:800;letter-spacing:.18em;color:#6f83a0;line-height:1;
+}
+.vc-fp-aisle::before,.vc-fp-aisle::after{
+  content:"";flex:1;height:1px;
+  background:repeating-linear-gradient(90deg, rgba(190,214,255,.24) 0 5px, transparent 5px 11px);
+}
+.vc-fp-booth-badge{
+  position:absolute;top:9px;right:9px;display:none;padding:2px 7px;border-radius:999px;
+  background:#93c5fd;color:#0b1220;font-size:9.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;
+}
+.vc-fp-booth.is-basket .vc-fp-booth-badge{display:inline-block}
+.vc-fp-booth.is-basket .vc-fp-booth-top{padding-right:34px}
+.vc-fp-foot{flex:none;display:flex;align-items:center;gap:12px;padding:11px 22px 13px;border-top:1px solid rgba(255,255,255,.07);background:rgba(6,10,18,.6);font-size:11.5px;line-height:1.5;color:#8fa3c0;letter-spacing:0}
+.vc-fp-legend{display:flex;align-items:center;gap:12px;margin-left:auto;flex-wrap:wrap;font-size:10.5px;color:#9fb2cd;letter-spacing:0}
+.vc-fp-legend span{display:inline-flex;align-items:center;gap:5px}
+.vc-fp-legend i{width:8px;height:8px;border-radius:2px;display:block}
+.vc-fp-legend .is-basket i{border:1px solid #93c5fd;background:rgba(37,99,235,.35)}
+
 /* ---------- Hint + jump chips ---------- */
 .vc-hint{
   position:fixed;left:22px;top:116px;bottom:auto;z-index:30;display:flex;flex-wrap:wrap;gap:6px 14px;
@@ -312,6 +426,7 @@ body.panel-open .vc-hint{opacity:0}
 .vc-fallback-item strong{font-size:14.5px;color:#fff}
 .vc-fallback-item em{font-style:normal;font-size:11.5px;color:#93a4bf;letter-spacing:0}
 .vc-fallback-item a{font-size:12px;color:var(--brand-3);border-bottom:1px solid rgba(147,197,253,.35)}
+.vc-fallback-item.is-focus{border-color:rgba(147,197,253,.75);background:rgba(37,99,235,.22)}
 
 #vc-toast{
   position:fixed;left:50%;top:122px;transform:translate(-50%,-10px);z-index:90;
@@ -363,6 +478,43 @@ body.panel-open .vc-hint{opacity:0}
   .vc-legal{font-size:9.5px;padding:6px 12px calc(6px + env(safe-area-inset-bottom));text-align:left;line-height:1.5}
   #vc-toast{bottom:auto;top:150px}
   #vc-fallback{padding-top:150px}
+  .vc-filters-bar{margin-top:8px;gap:6px}
+  .vc-fp-open-btn{height:32px;padding:0 11px;font-size:12px;gap:6px}
+  .vc-fp-open-btn svg{width:14px;height:14px}
+  #vc-floorplan{padding:0;background:rgba(4,7,13,.94)}
+  .vc-fp-shell{max-width:none;height:100dvh;border:0;border-radius:0}
+  .vc-fp-head{padding:12px 14px 10px;gap:10px;align-items:center}
+  .vc-fp-eyebrow{display:none}
+  .vc-fp-title{font-size:17.5px;margin-top:0}
+  .vc-fp-sub{font-size:10.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vc-fp-sub-state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vc-fp-actions{gap:6px;padding-top:0}
+  .vc-fp-reset{height:32px;padding:0 10px;font-size:11px}
+  .vc-fp-back{height:32px;padding:0 10px;font-size:11.5px}
+  .vc-fp-back-full{display:none}
+  .vc-fp-back-short{display:inline}
+  .vc-fp-back svg{width:14px;height:14px}
+  .vc-fp-body{padding:10px 12px}
+  .vc-fp-map{gap:8px}
+  .vc-fp-hall{padding:9px 10px;border-radius:13px}
+  .vc-fp-hall::after{display:none}
+  .vc-fp-hall-name{font-size:12.5px}
+  .vc-fp-hall-count{font-size:10px}
+  .vc-fp-booths{margin-top:8px;gap:6px;grid-template-columns:1fr;align-content:start}
+  .vc-fp-booth{padding:8px 9px;border-radius:10px}
+  .vc-fp-booth-name{font-size:12px}
+  .vc-fp-booth-no{font-size:10px}
+  .vc-fp-booth-cat{font-size:10px;-webkit-line-clamp:1}
+  .vc-fp-booth-tag{display:none}
+  .vc-fp-aisle{padding-top:8px;font-size:8px;letter-spacing:.14em}
+  .vc-fp-booth-badge{top:7px;right:7px;font-size:9px;padding:1px 6px}
+  .vc-fp-foot{padding:8px 14px calc(9px + env(safe-area-inset-bottom));font-size:10px;gap:8px}
+  .vc-fp-legend{display:none}
+}
+@media (max-width:420px){
+  .vc-fp-open-btn{padding:0 10px}
+  .vc-fp-title{font-size:16px}
+  .vc-fp-back{padding:0 9px}
 }
 @media (max-width:420px){
   .vc-brand-title strong{max-width:150px;overflow:hidden;text-overflow:ellipsis}
@@ -411,13 +563,19 @@ body.panel-open .vc-hint{opacity:0}
     </div>
   </div>
 
-  <div class="vc-filters-row" role="group" aria-label="홀 필터">
-    <button class="vc-filter is-active" type="button" data-hall="ALL" aria-pressed="true">전체</button>
-    <button class="vc-filter" type="button" data-hall="B" aria-pressed="false">Hall B</button>
-    <button class="vc-filter" type="button" data-hall="NN" aria-pressed="false">Hall NN</button>
-    <button class="vc-filter" type="button" data-hall="TT" aria-pressed="false">Hall TT</button>
-    <button class="vc-filter" type="button" data-hall="X" aria-pressed="false">Hall X</button>
-    <span id="vc-filter-count" class="vc-filter-count" aria-live="polite">5개 부스</span>
+  <div class="vc-filters-bar">
+    <div class="vc-filters-row" role="group" aria-label="홀 필터">
+      <button class="vc-filter is-active" type="button" data-hall="ALL" aria-pressed="true">전체</button>
+      <button class="vc-filter" type="button" data-hall="B" aria-pressed="false">Hall B</button>
+      <button class="vc-filter" type="button" data-hall="NN" aria-pressed="false">Hall NN</button>
+      <button class="vc-filter" type="button" data-hall="TT" aria-pressed="false">Hall TT</button>
+      <button class="vc-filter" type="button" data-hall="X" aria-pressed="false">Hall X</button>
+      <span id="vc-filter-count" class="vc-filter-count" aria-live="polite">5개 부스</span>
+    </div>
+    <button id="vc-fp-open" class="vc-fp-open-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="vc-floorplan" title="전시장 평면도 보기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.4"></rect><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.4"></rect><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.4"></rect><rect x="13" y="13" width="7.5" height="7.5" rx="1.4"></rect></svg>
+      <span>평면도</span>
+    </button>
   </div>
 </header>
 
@@ -486,6 +644,35 @@ body.panel-open .vc-hint{opacity:0}
     </button>
   </div>
 </aside>
+
+<div id="vc-floorplan" role="dialog" aria-modal="true" aria-labelledby="vc-fp-title" aria-hidden="true">
+  <div class="vc-fp-shell" role="document">
+    <div class="vc-fp-head">
+      <div class="vc-fp-heading">
+        <p class="vc-fp-eyebrow">CES 2027 VIRTUAL EXPO</p>
+        <h2 class="vc-fp-title" id="vc-fp-title">전시장 평면도</h2>
+        <p class="vc-fp-sub"><span>4개 홀 · 5개 부스</span><span id="vc-fp-sub-state" class="vc-fp-sub-state" hidden></span></p>
+      </div>
+      <div class="vc-fp-actions">
+        <button class="vc-fp-reset" id="vc-fp-reset" type="button" hidden>필터 초기화</button>
+        <button class="vc-fp-back" id="vc-fp-back" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"></path><path d="M4 12l5-5M4 12l5 5"></path></svg>
+          <span class="vc-fp-back-full">3D 뷰로 돌아가기</span><span class="vc-fp-back-short">3D 뷰</span>
+        </button>
+        <button class="vc-close" id="vc-fp-close" type="button" aria-label="평면도 닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="vc-fp-body">
+      <div class="vc-fp-map" id="vc-fp-map" role="group" aria-label="홀별 부스 배치 평면도"></div>
+    </div>
+    <div class="vc-fp-foot">
+      <span>부스를 선택하면 3D 전시장의 해당 부스로 이동하고 기업 상세 카드가 열립니다.</span>
+      <span class="vc-fp-legend" id="vc-fp-legend" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
 
 <div id="vc-fallback" hidden>
   <div class="vc-fallback-inner">
@@ -606,6 +793,7 @@ window.CES_CAT_KO = {
   window.CES_BOOTHS.forEach(function (b) {
     var li = document.createElement('li');
     li.className = 'vc-fallback-item';
+    li.dataset.booth = b.id;
     var host = b.website.replace(/^https?:\/\//, '').replace(/\/$/, '');
     var cat = b.cats.map(function (c) { return cats[c] || c; }).slice(0, 3).join(' · ');
     li.innerHTML = '<strong></strong><em></em><a target="_blank" rel="noopener noreferrer"></a>';
@@ -617,6 +805,214 @@ window.CES_CAT_KO = {
     list.appendChild(li);
   });
   window.__expoFallbackReady = true;
+})();
+</script>
+
+<script>
+/* 2D 평면도 뷰: 데이터만으로 홀·부스를 그리고, 3D 모듈과는 이벤트로 연결합니다. */
+(function () {
+  var halls = window.CES_HALLS || [];
+  var booths = window.CES_BOOTHS || [];
+  var catKo = window.CES_CAT_KO || {};
+  var overlay = document.getElementById('vc-floorplan');
+  var mapEl = document.getElementById('vc-fp-map');
+  if (!overlay || !mapEl || !halls.length || !booths.length) return;
+
+  var openBtn = document.getElementById('vc-fp-open');
+  var closeBtn = document.getElementById('vc-fp-close');
+  var backBtn = document.getElementById('vc-fp-back');
+  var resetBtn = document.getElementById('vc-fp-reset');
+  var subState = document.getElementById('vc-fp-sub-state');
+  var legendEl = document.getElementById('vc-fp-legend');
+
+  var state = { hall: 'ALL', query: '', match: null, selected: null, basket: [] };
+  var boothEls = [];
+  var lastFocus = null;
+
+  function hexA(hex, a) {
+    var h = String(hex).replace('#', '');
+    var n = parseInt(h, 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function catLine(b) {
+    return b.cats.slice(0, 2).map(function (c) { return catKo[c] || c; }).join(' · ');
+  }
+
+  halls.forEach(function (h) {
+    var list = booths.filter(function (b) { return b.hall === h.id; });
+    var sec = document.createElement('section');
+    sec.className = 'vc-fp-hall';
+    sec.dataset.hall = h.id;
+    sec.style.setProperty('--hc', h.color);
+    sec.style.setProperty('--hc-line', hexA(h.color, 0.45));
+    sec.style.setProperty('--hc-soft', hexA(h.color, 0.14));
+
+    var head = document.createElement('div');
+    head.className = 'vc-fp-hall-head';
+    head.innerHTML = '<span class="vc-fp-hall-dot"></span><span class="vc-fp-hall-name"></span><span class="vc-fp-hall-count"></span>';
+    head.querySelector('.vc-fp-hall-dot').style.background = h.color;
+    head.querySelector('.vc-fp-hall-dot').style.color = h.color;
+    head.querySelector('.vc-fp-hall-name').textContent = 'Hall ' + h.id;
+    head.querySelector('.vc-fp-hall-count').textContent = list.length + '개 부스';
+    sec.appendChild(head);
+
+    var wrap = document.createElement('div');
+    wrap.className = 'vc-fp-booths';
+    list.forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vc-fp-booth';
+      btn.dataset.booth = b.id;
+      btn.style.setProperty('--bc', b.color);
+      btn.innerHTML = '<span class="vc-fp-booth-top"><span class="vc-fp-booth-dot"></span><span class="vc-fp-booth-name"></span></span>' +
+        '<span class="vc-fp-booth-no"></span><span class="vc-fp-booth-cat"></span><span class="vc-fp-booth-tag"></span>' +
+        '<span class="vc-fp-booth-badge">담음</span>';
+      btn.querySelector('.vc-fp-booth-dot').style.background = b.color;
+      btn.querySelector('.vc-fp-booth-name').textContent = b.short;
+      btn.querySelector('.vc-fp-booth-no').textContent = 'Booth ' + b.boothShort;
+      btn.querySelector('.vc-fp-booth-cat').textContent = catLine(b);
+      btn.querySelector('.vc-fp-booth-tag').textContent = b.tagline;
+      btn.title = b.name + ' · Hall ' + b.hall + ' · Booth ' + b.booth;
+      btn.setAttribute('aria-label', b.name + ' Hall ' + b.hall + ' 부스 ' + b.boothShort + ' 위치로 이동');
+      btn.addEventListener('click', function () { choose(b.id); });
+      wrap.appendChild(btn);
+      boothEls.push({ id: b.id, hall: b.hall, el: btn });
+    });
+    sec.appendChild(wrap);
+
+    var aisle = document.createElement('div');
+    aisle.className = 'vc-fp-aisle';
+    aisle.setAttribute('aria-hidden', 'true');
+    aisle.innerHTML = '<span>통로</span>';
+    sec.appendChild(aisle);
+
+    mapEl.appendChild(sec);
+  });
+
+  halls.forEach(function (h) {
+    var item = document.createElement('span');
+    item.innerHTML = '<i></i><span></span>';
+    item.querySelector('i').style.background = h.color;
+    item.querySelector('span').textContent = 'Hall ' + h.id;
+    legendEl.appendChild(item);
+  });
+  var basketItem = document.createElement('span');
+  basketItem.className = 'is-basket';
+  basketItem.innerHTML = '<i></i><span>담은 부스</span>';
+  legendEl.appendChild(basketItem);
+
+  function choose(id) {
+    close();
+    if (window.__expo3D) {
+      document.dispatchEvent(new CustomEvent('expo:select-booth', { detail: { id: id } }));
+      return;
+    }
+    /* 3D 모듈이 아직 초기화 중이면 준비되는 대로 선택하도록 넘깁니다. */
+    window.__expoPendingSelect = id;
+    var item = document.querySelector('#vc-fallback-list li[data-booth="' + id + '"]');
+    if (item) {
+      item.scrollIntoView({ block: 'center' });
+      item.classList.add('is-focus');
+      setTimeout(function () { item.classList.remove('is-focus'); }, 2000);
+    }
+  }
+
+  function open() {
+    if (overlay.classList.contains('is-open')) return;
+    lastFocus = document.activeElement;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('fp-open');
+    render();
+    setTimeout(function () {
+      var el = null;
+      boothEls.forEach(function (it) { if (it.id === state.selected) el = it.el; });
+      if (!el) el = mapEl.querySelector('.vc-fp-booth');
+      if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    }, 80);
+  }
+  function close() {
+    if (!overlay.classList.contains('is-open')) return;
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('fp-open');
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+  }
+  function toggle() {
+    if (overlay.classList.contains('is-open')) close(); else open();
+  }
+  function isOpen() { return overlay.classList.contains('is-open'); }
+
+  function sync(next) {
+    if (!next) return;
+    if (next.hall !== undefined) state.hall = next.hall;
+    if (next.query !== undefined) state.query = next.query;
+    if (next.matchIds !== undefined) state.match = next.matchIds;
+    render();
+  }
+  function setSelected(id) { state.selected = id || null; render(); }
+  function setBasket(list) { state.basket = (list || []).slice(); render(); }
+
+  function render() {
+    var hasFilter = state.hall !== 'ALL' || !!state.query;
+    if (resetBtn) resetBtn.hidden = !hasFilter;
+    if (subState) {
+      subState.hidden = !hasFilter;
+      if (hasFilter) {
+        subState.textContent = ' · ' + (state.hall === 'ALL' ? '전체 홀' : 'Hall ' + state.hall) +
+          (state.query ? ' · "' + state.query + '" 검색' : '');
+      }
+    }
+    boothEls.forEach(function (it) {
+      var inHall = state.hall === 'ALL' || it.hall === state.hall;
+      var inSearch = !state.match || state.match.indexOf(it.id) > -1;
+      it.el.classList.toggle('is-dim', !(inHall && inSearch));
+      it.el.classList.toggle('is-basket', state.basket.indexOf(it.id) > -1);
+      it.el.classList.toggle('is-current', state.selected === it.id);
+      if (state.selected === it.id) it.el.setAttribute('aria-current', 'true');
+      else it.el.removeAttribute('aria-current');
+    });
+    mapEl.querySelectorAll('.vc-fp-hall').forEach(function (sec) {
+      sec.classList.toggle('is-off', state.hall !== 'ALL' && state.hall !== sec.dataset.hall);
+    });
+  }
+
+  if (openBtn) openBtn.addEventListener('click', toggle);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (backBtn) backBtn.addEventListener('click', close);
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    document.dispatchEvent(new CustomEvent('expo:reset-filters'));
+  });
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+
+  window.addEventListener('keydown', function (e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      close();
+      return;
+    }
+    if (e.key === 'Tab') {
+      var focusables = overlay.querySelectorAll('.vc-fp-booth, .vc-fp-back, .vc-close, .vc-fp-reset');
+      var list = [];
+      focusables.forEach(function (el) { if (!el.hidden && el.offsetParent !== null) list.push(el); });
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, true);
+
+  render();
+
+  window.EXPO_FP = {
+    open: open, close: close, toggle: toggle, isOpen: isOpen,
+    sync: sync, setSelected: setSelected, setBasket: setBasket
+  };
 })();
 </script>
 <script type="importmap">
@@ -1256,6 +1652,7 @@ async function init() {
   }, { passive: false });
 
   window.addEventListener('keydown', (e) => {
+    if (window.EXPO_FP && window.EXPO_FP.isOpen()) return;
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -1439,6 +1836,7 @@ async function init() {
     selected = null;
     closePanel('vc-detail');
     document.querySelectorAll('.vc-jump-chip.is-active').forEach(el => el.classList.remove('is-active'));
+    if (window.EXPO_FP) window.EXPO_FP.setSelected(null);
   }
 
   function selectBooth(id, openCard) {
@@ -1449,6 +1847,7 @@ async function init() {
     document.querySelectorAll('.vc-jump-chip').forEach(el => {
       el.classList.toggle('is-active', el.dataset.booth === id);
     });
+    if (window.EXPO_FP) window.EXPO_FP.setSelected(id);
     flyTo({
       target: new THREE.Vector3(g.position.x, 3.1, g.position.z),
       yaw: 0.06, pitch: 0.33, radius: portrait ? 26 : 22
@@ -1571,6 +1970,7 @@ async function init() {
     badge.textContent = String(count);
     badge.classList.toggle('is-zero', count === 0);
     $('vc-basket-title-count').textContent = '(' + count + ')';
+    if (window.EXPO_FP) window.EXPO_FP.setBasket(basket);
     const list = $('vc-basket-list');
     list.innerHTML = '';
     if (!count) {
@@ -1656,14 +2056,19 @@ async function init() {
   function applyFilter() {
     const q = query.trim().toLowerCase();
     let visible = 0;
+    const matched = [];
     BOOTHS.forEach(b => {
       const on = (activeHall === 'ALL' || b.hall === activeHall) && matches(b, q);
       if (on) visible++;
+      if (q && matches(b, q)) matched.push(b.id);
       setDim(groups.get(b.id), !on);
       const chip = document.querySelector('.vc-jump-chip[data-booth="' + b.id + '"]');
       if (chip) chip.style.opacity = on ? '' : '0.35';
     });
     $('vc-filter-count').textContent = visible + '개 부스';
+    if (window.EXPO_FP) {
+      window.EXPO_FP.sync({ hall: activeHall, query: query.trim(), matchIds: q ? matched : null });
+    }
     if (selected) {
       const g = groups.get(selected);
       if (g && g.userData.dim) clearSelection();
@@ -1770,6 +2175,19 @@ async function init() {
     btn.addEventListener('click', () => setHall(btn.dataset.hall));
   });
 
+  /* 2D 평면도에서 부스를 고르면 3D 카메라를 그 부스로 보내고 상세 카드를 엽니다. */
+  document.addEventListener('expo:select-booth', (e) => {
+    const id = e.detail && e.detail.id;
+    const g = id ? groups.get(id) : null;
+    if (!g) return;
+    if (g.userData.dim) resetFilters();
+    selectBooth(id, true);
+  });
+  document.addEventListener('expo:reset-filters', () => {
+    resetFilters();
+    if (window.EXPO_FP) window.EXPO_FP.setSelected(selected);
+  });
+
   /* jump chips */
   const jumpRow = $('vc-jump-row');
   const overviewChip = document.createElement('button');
@@ -1866,12 +2284,18 @@ async function init() {
   applyCamera();
   renderer.setAnimationLoop(frame);
 
+  window.__expo3D = true;
+  if (window.__expoPendingSelect) {
+    const pending = window.__expoPendingSelect;
+    window.__expoPendingSelect = null;
+    if (groups.get(pending)) selectBooth(pending, true);
+  }
+
   /* test hooks (harmless in production) */
   window.__expoDebug = {
     cam,
     booths: BOOTHS,
-    get selected() { return selected; },
-    get basket() { return basket.slice(); },
+    get selected() { return selected; },    get basket() { return basket.slice(); },
     positions: () => {
       const out = {};
       groups.forEach((g, id) => { out[id] = { x: +g.position.x.toFixed(2), z: +g.position.z.toFixed(2) }; });
