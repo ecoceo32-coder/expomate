@@ -40,14 +40,16 @@ with sync_playwright() as p:
         robots: (document.querySelector('meta[name=robots]')||{}).content||''
     })""")
     check("live rendered from json", st["src"] == "json", st["src"])
-    check("live rows 24/6", st["counts"] == {"domestic": 24, "us": 6}, st["counts"])
-    check("live sections", st["h2s"] == ["국내 인력 24명", "미주 현지 인력 6명"], st["h2s"])
+    exp = json.load(open("/workspace/work/expomate/data/coordinators.json", encoding="utf-8"))["people"]
+    exp_counts = {"domestic": sum(1 for p in exp if p["group"] == "domestic"), "us": sum(1 for p in exp if p["group"] == "us")}
+    check(f"live rows {exp_counts['domestic']}/{exp_counts['us']}", st["counts"] == exp_counts, st["counts"])
+    check("live sections", st["h2s"] == [f"국내 인력 {exp_counts['domestic']}명", f"미주 현지 인력 {exp_counts['us']}명"], st["h2s"])
     check("live columns", st["cols"] == ["이름", "지역", "경력연수", "경력내용"], st["cols"])
     check("live names masked", all(re.fullmatch(r"[가-힣A-Za-z]\*\*", r[0]) for r in st["rows"]), [r[0] for r in st["rows"]][:6])
     leak = re.findall(r"(01\d[-. ]?\d{3,4}[-. ]?\d{4}|\d{2,3}-\d{3,4}-\d{4}|[\w.+-]+@[\w-]+\.[\w.-]+|https?://|www\.|카톡|카카오|인스타|@[A-Za-z0-9_]{3,})", st["main"])
     check("live no contact strings in main", not leak, leak[:5])
     check("live no emoji", not re.findall("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\u2b00-\u2bff\ufe0f]", st["main"]), "")
-    check("live not in nav/footer", not any("coordinators" in n for n in st["nav"]), st["nav"][:4])
+    check("live nav+footer link once each", sum(1 for n in st["nav"] if n.endswith("coordinators.html")) == 2, st["nav"][-4:])
     check("live noindex", "noindex" in st["robots"], st["robots"])
     check("live console clean", not errs, errs[:3])
     page.screenshot(path=os.path.join(OUT, "live-coordinators-desktop-1280.png"))
@@ -74,7 +76,7 @@ with sync_playwright() as p:
     hp = hctx.new_page()
     hp.goto("https://expomate.co.kr/", wait_until="load", timeout=60000)
     html = hp.content()
-    check("live home has no coordinators link", "coordinators" not in html, "")
+    check("live home links coordinators", "coordinators.html" in html, "")
     hctx.close()
 
     browser.close()
