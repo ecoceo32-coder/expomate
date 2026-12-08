@@ -8,7 +8,7 @@ JS 가 없어도 표가 그대로 보이고, JS 가 있으면 같은 데이터�
 - 이름 마스킹(성 1자 + **)
 - 연락처·이메일·URL·SNS 핸들 0건
 - 이모지 0건
-- role 값은 코디 / 통역 / 코디·통역 중 하나(선택)
+- role 값은 코디 / 통역 / 코디·통역 / 미구분 중 하나(선택, 미구분은 배지 없음)
 - 경력내용 길이 경고
 
 사용:
@@ -24,7 +24,9 @@ DATA = ROOT / "data" / "coordinators.json"
 OUT = ROOT / "coordinators.html"
 
 MASK_RE = re.compile(r"^[가-힣A-Za-z]\*\*$")
-ROLES = ("코디", "통역", "코디·통역")
+ROLE_DISPLAY = ("코디", "통역", "코디·통역")
+# 시트·자동화에서 쓰는 허용값. '미구분'은 받아 두되 배지는 달지 않는다.
+ROLE_ALLOWED = ROLE_DISPLAY + ("미구분",)
 BAD_PATTERNS = [
     (re.compile(r"\d{2,4}-\d{3,4}-\d{4}"), "전화번호"),
     (re.compile(r"0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}"), "전화번호"),
@@ -64,8 +66,8 @@ def validate(people):
         if p.get("group") not in ("domestic", "us"):
             problems.append(f"group 오류: {name} -> {p.get('group')!r}")
         role = p.get("role")
-        if role not in (None, "") and role not in ROLES:
-            problems.append(f"role 오류: {name} -> {role!r} (허용: {', '.join(ROLES)})")
+        if role not in (None, "") and role not in ROLE_ALLOWED:
+            problems.append(f"role 오류: {name} -> {role!r} (허용: {', '.join(ROLE_ALLOWED)})")
         blob = " ".join(str(p.get(k, "")) for k in ("name", "role", "region", "years", "career"))
         for rx, label in BAD_PATTERNS:
             m = rx.search(blob)
@@ -86,7 +88,7 @@ def validate(people):
 
 def role_badge(p):
     role = p.get("role")
-    if not role:
+    if role not in ROLE_DISPLAY:
         return ""
     return f'<span class="role-badge">{esc(role)}</span>'
 
