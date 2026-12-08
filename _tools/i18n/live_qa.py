@@ -72,15 +72,15 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     check("vi persists after reload", pg.evaluate("document.documentElement.lang") == "vi", pg.evaluate("document.documentElement.lang"))
 
-    # 폼 제출 경로 검증: formsubmit.co 요청을 가로채 실제 메일이 나가지 않게 함
+    # 폼 제출 경로 검증: formspree.io 요청을 가로채 실제 메일이 나가지 않게 함
     sent = {}
 
     def handle(route):
         sent["url"] = route.request.url
         sent["post"] = route.request.post_data
-        route.fulfill(status=200, content_type="application/json", body='{"success":"true"}')
+        route.fulfill(status=200, content_type="application/json", body='{"ok":true}')
 
-    pg.route("**formsubmit.co/**", handle)
+    pg.route("**formspree.io/f/**", handle)
     pg.goto(BASE + "/recruit/?lang=ko", wait_until="networkidle")
     pg.wait_for_timeout(300)
     pg.fill("#r-name", "QA 테스트")
@@ -94,7 +94,7 @@ with sync_playwright() as p:
     except Exception:
         pass
     print("INTERCEPTED:", json.dumps({k: (v[:300] if isinstance(v, str) else v) for k, v in sent.items()}, ensure_ascii=False))
-    check("submit triggered formsubmit POST (intercepted, no mail sent)", "formsubmit.co" in sent.get("url", ""), sent.get("url"))
+    check("submit triggered formspree POST (intercepted, no mail sent)", "formspree.io" in sent.get("url", ""), sent.get("url"))
     check("post data carries form fields", sent.get("post") and "QA%20" in (sent.get("post") or "") or "QA" in (sent.get("post") or ""), (sent.get("post") or "")[:200])
     check("current url is thanks", pg.url.endswith("/recruit/thanks.html") or "thanks" in pg.url, pg.url)
 

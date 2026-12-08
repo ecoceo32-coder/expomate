@@ -85,7 +85,7 @@ with sync_playwright() as p:
             check("recruit nav link on " + path, any("recruit" in (h or "") for h in hrefs), hrefs)
 
     # 6. 폼 제출 후 thanks 이동(모킹) - 영어 상태에서
-    pg.route("https://formsubmit.co/ajax/**", lambda r: r.fulfill(status=200, content_type="application/json", body='{"success":"true"}'))
+    pg.route("https://formspree.io/f/**", lambda r: r.fulfill(status=200, content_type="application/json", body='{"ok":true}'))
     pg.goto(BASE + "/recruit/?lang=en", wait_until="networkidle")
     pg.fill("#r-name", "Jane Doe")
     pg.fill("#r-phone", "010-1111-2222")

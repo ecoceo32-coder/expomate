@@ -19,7 +19,7 @@ def handle(route):
     req = route.request
     captured["body"] = req.post_data
     captured["headers"] = dict(req.headers)
-    route.fulfill(status=200, content_type="application/json", body='{"success":"true","message":"ok"}')
+    route.fulfill(status=200, content_type="application/json", body='{"ok":true,"next":"/thanks"}')
 
 
 with sync_playwright() as p:
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-    pg.route("https://formsubmit.co/ajax/**", handle)
+    pg.route("https://formspree.io/f/**", handle)
 
     pg.goto(BASE + "/recruit/", wait_until="networkidle")
 
@@ -57,7 +57,7 @@ with sync_playwright() as p:
 
     data = urllib.parse.parse_qs(captured.get("body", ""))
     picked = {k: v[0] for k, v in data.items() if k in (
-        "_subject", "_template", "_next", "_replyto", "email", "지원 구분", "성함", "연락처",
+        "subject", "_next", "email", "지원 구분", "성함", "연락처",
         "이메일", "거주 지역·활동 가능 전시장", "가능 외국어", "통역 수준", "경력·자기소개",
         "개인정보 수집·이용 동의", "유입경로")}
     print("payload:", json.dumps(picked, ensure_ascii=False, indent=1))

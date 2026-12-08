@@ -9,7 +9,7 @@
 
 ```
 index.html                     메인 랜딩 (CES 2027 사전예약·소개·패키지·견적 계산기·전시회·리포트·FAQ·신청)
-thanks.html                    신청 완료 페이지 (FormSubmit _next)
+thanks.html                    신청 완료 페이지 (폼 전송 성공 후 이동)
 terms.html                     이용약관 (제1~14조·부칙, 사업자 정보)
 blog/index.html                블로그 목록
 blog/exhibition-proxy-guide/   칼럼 1 — 전시회 대리참관 완전 가이드
@@ -44,9 +44,10 @@ python3 -m http.server 8080
   - 신청서의 패키지 셀렉트에 `CES 2027 라이트 (150만원)`, `CES 2027 스탠다드 (200만원)`, `CES 2027 풀패키지 (맞춤 견적)` 옵션이 추가되어 있음.
 - **전시회 카드**: 업종 필터 + 카드 클릭 시 신청서의 전시회명 자동 입력(CES는 CES 라이트 패키지로 전환).
 - **모달**: 샘플 보고서 3종(기본 엑셀/골드/프리미엄), 개인정보, 환불 규정. ESC·배경 클릭으로 닫힘.
-- **신청 폼**: FormSubmit(`https://formsubmit.co/ecoceo32@gmail.com`) POST.
-  - `_next`는 `https://expomate.co.kr/thanks.html` — **도메인이 바뀌면 이 값도 바꿔야 합니다.**
-  - FormSubmit은 첫 제출 후 수신 메일함에서 **활성화 링크를 한 번 눌러야** 이후 발송됩니다.
+- **신청 폼**: Formspree(`https://formspree.io/f/xoewvlbw`) POST. 폼 처리 JS는 `assets/js/main.js`의 `FS_AJAX`.
+  - 코디·통역 지원 폼은 별도 폼(`https://formspree.io/f/mgayvzqz`, `assets/js/recruit.js`).
+  - `_next`는 `https://expomate.co.kr/thanks.html` — **도메인이 바뀌면 이 값도 바꿔야 합니다.** (JS가 꺼진 브라우저가 Formspree 기본 전송로를 탈 때 쓰입니다.)
+  - 계정·무료 한도·알림 메일 형식·접수 후처리: `tools/HANDOVER.md` 참고. 2026-12-08 FormSubmit(Cloudflare 521 장애)에서 Formspree로 교체했습니다.
 
 ## 수정할 때
 
