@@ -50,7 +50,7 @@ with sync_playwright() as p:
     check("live no contact strings in main", not leak, leak[:5])
     check("live no emoji", not re.findall("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\u2b00-\u2bff\ufe0f]", st["main"]), "")
     check("live nav+footer link once each", sum(1 for n in st["nav"] if n.endswith("coordinators.html")) == 2, st["nav"][-4:])
-    check("live noindex", "noindex" in st["robots"], st["robots"])
+    check("live indexable (noindex 없음)", "noindex" not in st["robots"], st["robots"] or "none")
     check("live console clean", not errs, errs[:3])
     page.screenshot(path=os.path.join(OUT, "live-coordinators-desktop-1280.png"))
     page.screenshot(path=os.path.join(OUT, "live-coordinators-desktop-full.png"), full_page=True)
