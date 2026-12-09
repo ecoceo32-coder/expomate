@@ -9,13 +9,24 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 23:40:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
       <title>엑스포메이트 블로그</title>
       <link>https://expomate.co.kr/blog/</link>
     </image>
+
+
+    <item>
+      <title>CES 2027 한국기업 590곳, 어디서 뭘 보여줄까 (부스·업종 정리)</title>
+      <link>https://expomate.co.kr/blog/ces-2027-korea-booth-map/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/ces-2027-korea-booth-map/</guid>
+      <pubDate>Wed, 09 Dec 2026 23:40:00 +0900</pubDate>
+      <category>해외 전시회</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>CES 2027(1월 6~9일, 라스베이거스) 공식 전시업체 디렉터리 기준 국내 주소 참가기업 590곳을 AI·로보틱스, 스마트홈·IoT, 산업·에너지, 헬스·바이오, 모빌리티·드론, 엔터프라이즈·XR로 나누고, 부스·홀까지 담은 전체 명단으로 연결했습니다.</description>
+    </item>
 
 
     <item>
