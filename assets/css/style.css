@@ -155,28 +155,24 @@ fieldset { border: 0; margin: 0; padding: 0; }
   gap: 22px;
 }
 
-/* 로고 — Expo(네이비) + Mate(오렌지) + 하단 태그라인 */
+/* 로고 — EXPOMATE 워드마크 이미지 + 하단 태그라인 */
 .brand {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
+  gap: 4px;
   flex-shrink: 0;
-  --logo-fs: 32px;
+  --logo-h: 32px;
 }
-.brand-word {
-  display: flex;
-  align-items: baseline;
-  font-size: var(--logo-fs);
-  font-weight: 800;
-  line-height: .9;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
+.brand-logo {
+  display: block;
+  height: var(--logo-h);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
-.brand-word .bw-expo { color: #162647; }
-.brand-word .bw-mate { color: #e25b21; }
 .brand-tag {
-  font-size: calc(var(--logo-fs) * .29);
+  font-size: 9.5px;
   font-weight: 600;
   line-height: 1.1;
   color: #485367;
@@ -1395,7 +1391,7 @@ input[type="range"]::-moz-range-thumb {
   align-items: start;
 }
 .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.footer-brand .brand { --logo-fs: 36px; }
+.footer-brand .brand { --logo-h: 34px; }
 .footer-blurb { font-size: .82rem; color: var(--muted); line-height: 1.6; }
 .footer-info p { font-size: .78rem; color: var(--muted); line-height: 1.75; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: flex-end; }
@@ -1679,7 +1675,8 @@ input[type="range"]::-moz-range-thumb {
   .main-nav .nav-cta-mobile { display: inline-flex; margin-top: 8px; justify-content: center; }
   .nav-toggle { display: flex; }
   .header-cta { display: inline-flex; margin-left: auto; }
-  .brand { --logo-fs: 30px; }
+  .brand { --logo-h: 28px; }
+  .brand-tag { font-size: 9px; }
   .header-inner { gap: 12px; }
   .lang-switch { padding: 3px 6px; }
   .lang-globe { display: none; }
@@ -1823,7 +1820,8 @@ input[type="range"]::-moz-range-thumb {
   .hero-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .hero-facts li:last-child { grid-column: 1 / -1; }
   .trust-list { grid-template-columns: 1fr; }
-  .brand { --logo-fs: 28px; }
+  .brand { --logo-h: 26px; }
+  .brand-tag { font-size: 8.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

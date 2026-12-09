@@ -82,9 +82,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 .vc-head-row{display:grid;grid-template-columns:auto minmax(200px,1fr) auto;align-items:center;gap:18px}
 .vc-brand{display:flex;align-items:center;gap:14px;min-width:0}
-.wm{display:flex;align-items:baseline;font-size:21px;font-weight:800;letter-spacing:-.045em;line-height:1}
-.wm-expo{color:#f2f6ff}
-.wm-mate{color:#ff7a3d}
+.vc-logo{display:block;height:20px;width:auto;flex:none}
 .vc-brand-div{width:1px;height:26px;background:var(--line-2);flex:none}
 .vc-brand-title{display:flex;flex-direction:column;gap:1px;min-width:0}
 .vc-brand-title strong{font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
@@ -457,7 +455,7 @@ body.panel-open .vc-hint{opacity:0}
   .vc-head{padding:10px 14px 8px}
   .vc-head-row{grid-template-columns:1fr auto;gap:10px}
   .vc-brand{gap:10px}
-  .wm{font-size:19px}
+  .vc-logo{height:18px}
   .vc-brand-div{height:22px}
   .vc-brand-title strong{font-size:12.5px}
   .vc-searchbox{grid-column:1 / -1;grid-row:2;max-width:none;margin-top:8px}
@@ -548,7 +546,7 @@ body.panel-open .vc-hint{opacity:0}
 <header class="vc-head">
   <div class="vc-head-row">
     <a class="vc-brand" href="https://expomate.co.kr/" aria-label="엑스포메이트 홈페이지로 이동">
-      <span class="wm" aria-hidden="true"><span class="wm-expo">Expo</span><span class="wm-mate">Mate</span></span>
+      <img class="vc-logo" src="../assets/expomate-logo-light.png" alt="EXPOMATE" width="908" height="300" decoding="async">
       <span class="vc-brand-div" aria-hidden="true"></span>
       <span class="vc-brand-title">
         <strong>CES 2027 Virtual Expo</strong>

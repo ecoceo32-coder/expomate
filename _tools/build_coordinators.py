@@ -181,7 +181,7 @@ TEMPLATE = """<!DOCTYPE html>
 <header class="site-header" id="header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="엑스포메이트 ExpoMate 홈">
-      <span class="brand-word" aria-hidden="true"><span class="bw-expo">Expo</span><span class="bw-mate">Mate</span></span>
+      <img class="brand-logo" src="assets/expomate-logo.png" alt="EXPOMATE" width="908" height="300" decoding="async">
       <span class="brand-tag" aria-hidden="true">엑스포메이트 · 전시회 대리참관 서비스</span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="주 메뉴">
@@ -229,7 +229,7 @@ TEMPLATE = """<!DOCTYPE html>
   <div class="container footer-inner">
     <div class="footer-brand">
       <span class="brand">
-        <span class="brand-word" aria-hidden="true"><span class="bw-expo">Expo</span><span class="bw-mate">Mate</span></span>
+        <img class="brand-logo" src="assets/expomate-logo.png" alt="EXPOMATE" width="908" height="300" decoding="async">
         <span class="brand-tag" aria-hidden="true">엑스포메이트 · 전시회 대리참관 서비스</span>
       </span>
       <p class="footer-blurb">바쁜 대표님 대신, 전시장을 뜁니다</p>
