@@ -2152,6 +2152,22 @@ html[lang="zh"] body { word-break: normal; }
 .ces-plan .price > span { color: var(--slate); }
 .ces-plan .price-list { margin: 20px 0 22px; padding-top: 18px; }
 .ces-plan > .btn { margin-top: auto; }
+.ces-sample-link {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 78, 216, .28);
+  text-underline-offset: 3px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.ces-sample-link svg { flex-shrink: 0; }
+.ces-sample-link:hover { color: var(--brand-600); text-decoration-color: var(--brand-600); }
 .ces-plan .price-ribbon { top: -14px; }
 .ces-plan-entry {
   border: 1.5px solid rgba(29, 78, 216, .28);
