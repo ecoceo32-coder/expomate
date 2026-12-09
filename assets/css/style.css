@@ -2209,3 +2209,275 @@ html[lang="zh"] body { word-break: normal; }
   .ces-full-btn { width: 100%; }
   .ces-plan .price strong { font-size: 1.8rem; }
 }
+
+/* =========================================================
+   함께 보면 좋은 서비스 — 글로벌번역 · 아포스티유코리아
+   A안(기본값): 솔리드 컬러 카드
+   B안: html[data-svc="tint"] — 틴트 카드 + 왼쪽 4px 액센트
+   이모지·외부 이미지 없이 CSS·인라인 SVG만 사용.
+   ========================================================= */
+
+/* ---------- 공통 ---------- */
+.svc-section {
+  padding: 64px 0 76px;
+  border-top: 1px solid var(--line-soft);
+  background: #fff;
+}
+.svc-head { max-width: 660px; margin-bottom: 26px; }
+.svc-head .eyebrow { margin-bottom: 10px; }
+.svc-head h2 {
+  font-size: clamp(1.18rem, 1.9vw, 1.42rem);
+  line-height: 1.42;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  color: var(--ink);
+}
+.svc-lead { margin-top: 9px; font-size: .9rem; line-height: 1.7; color: var(--slate); }
+
+.svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+.svc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 22px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+/* 아래쪽 살짝 어둡게 — 글자 대비를 올리고 카드에 깊이를 준다 */
+.svc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(4, 12, 34, .16), rgba(4, 12, 34, 0) 56%);
+}
+.svc-card > * { position: relative; z-index: 1; }
+.svc-card:focus-visible { outline: 3px solid rgba(37, 99, 235, .45); outline-offset: 3px; }
+
+.svc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.svc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  flex: 0 0 auto;
+}
+.svc-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.svc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.svc-title { display: block; font-size: 1.06rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.45; }
+.svc-desc { display: block; margin-top: 7px; font-size: .86rem; line-height: 1.72; flex: 1 1 auto; }
+.svc-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 18px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: .79rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transition: background .22s ease, color .22s ease, transform .22s ease;
+}
+.svc-go svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .22s ease;
+}
+.svc-card:hover .svc-go svg { transform: translateX(2px); }
+.svc-note { margin-top: 16px; font-size: .78rem; line-height: 1.65; color: var(--muted); }
+
+/* =========================================================
+   A안 — 솔리드 컬러 카드
+   글로벌번역 #1e40af → #1d4ed8 → #2563eb (블루)
+   아포스티유 #0a4f49 → #0f766e → #0e8274 (딥 틸)
+   ========================================================= */
+.svc-card--trans {
+  background: linear-gradient(140deg, #1e40af 0%, #1d4ed8 55%, #2563eb 100%);
+  box-shadow: 0 10px 26px rgba(29, 78, 216, .20);
+}
+.svc-card--apostille {
+  background: linear-gradient(140deg, #0a4f49 0%, #0f766e 55%, #0e8274 100%);
+  box-shadow: 0 10px 26px rgba(15, 118, 110, .20);
+}
+/* 오른쪽 아래 장식 링 — 빈 공간을 채우고 카드에 깊이를 준다 */
+.svc-card--trans::before,
+.svc-card--apostille::before {
+  content: "";
+  position: absolute;
+  right: -78px;
+  bottom: -104px;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .20);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .15), rgba(255, 255, 255, 0) 66%);
+  z-index: 0;
+  pointer-events: none;
+}
+.svc-card--trans .svc-icon,
+.svc-card--apostille .svc-icon {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .30);
+}
+.svc-card--trans .svc-icon svg,
+.svc-card--apostille .svc-icon svg { stroke: #fff; }
+.svc-card--trans .svc-tag,
+.svc-card--apostille .svc-tag { color: rgba(255, 255, 255, .94); }
+.svc-card--trans .svc-tag::before,
+.svc-card--apostille .svc-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .9;
+}
+.svc-card--trans .svc-title,
+.svc-card--apostille .svc-title { color: #fff; }
+.svc-card--trans .svc-desc,
+.svc-card--apostille .svc-desc { color: rgba(255, 255, 255, .92); }
+.svc-card--trans .svc-go {
+  background: #fff;
+  color: #1d4ed8;
+  box-shadow: 0 8px 18px rgba(4, 12, 40, .22);
+}
+.svc-card--apostille .svc-go {
+  background: #fff;
+  color: #0f766e;
+  box-shadow: 0 8px 18px rgba(4, 12, 40, .22);
+}
+.svc-card--trans:hover { transform: translateY(-4px); box-shadow: 0 22px 46px rgba(29, 78, 216, .34); }
+.svc-card--apostille:hover { transform: translateY(-4px); box-shadow: 0 22px 46px rgba(15, 118, 110, .34); }
+
+/* =========================================================
+   B안 — 틴트 카드 (5% 배경 + 왼쪽 4px 액센트)
+   ========================================================= */
+html[data-svc="tint"] .svc-card { box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+html[data-svc="tint"] .svc-card--trans::before,
+html[data-svc="tint"] .svc-card--apostille::before { display: none; }
+html[data-svc="tint"] .svc-card::after { background: none; }
+html[data-svc="tint"] .svc-card--trans {
+  background: linear-gradient(180deg, #f7faff 0%, #eef4ff 100%);
+  border: 1px solid #dbe6fa;
+  border-left: 4px solid #1d4ed8;
+  padding-left: 21px;
+}
+html[data-svc="tint"] .svc-card--apostille {
+  background: linear-gradient(180deg, #f5fbf9 0%, #ebf7f2 100%);
+  border: 1px solid #d5ebe3;
+  border-left: 4px solid #0f766e;
+  padding-left: 21px;
+}
+html[data-svc="tint"] .svc-card--trans .svc-icon { background: #dbeafe; border: 0; }
+html[data-svc="tint"] .svc-card--apostille .svc-icon { background: #d3f1e6; border: 0; }
+html[data-svc="tint"] .svc-card--trans .svc-icon svg { stroke: #1d4ed8; }
+html[data-svc="tint"] .svc-card--apostille .svc-icon svg { stroke: #0f766e; }
+html[data-svc="tint"] .svc-card--trans .svc-tag { background: #e6eeff; color: #1a43bf; padding: 4px 10px; border-radius: 999px; }
+html[data-svc="tint"] .svc-card--apostille .svc-tag { background: #dff5ea; color: #0b5f59; padding: 4px 10px; border-radius: 999px; }
+html[data-svc="tint"] .svc-card--trans .svc-tag::before,
+html[data-svc="tint"] .svc-card--apostille .svc-tag::before { display: none; }
+html[data-svc="tint"] .svc-title { color: var(--ink); }
+html[data-svc="tint"] .svc-desc { color: #475569; }
+html[data-svc="tint"] .svc-card--trans .svc-go {
+  background: #1d4ed8;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(29, 78, 216, .24);
+}
+html[data-svc="tint"] .svc-card--apostille .svc-go {
+  background: #0f766e;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(15, 118, 110, .24);
+}
+html[data-svc="tint"] .svc-card--trans:hover { transform: translateY(-4px); border-color: #c3d6f5; border-left-color: #1d4ed8; box-shadow: 0 16px 34px rgba(29, 78, 216, .14); }
+html[data-svc="tint"] .svc-card--apostille:hover { transform: translateY(-4px); border-color: #bfe3d8; border-left-color: #0f766e; box-shadow: 0 16px 34px rgba(15, 118, 110, .14); }
+
+/* =========================================================
+   블로그 본문 하단용(축소형)
+   ========================================================= */
+.svc-inline { margin-top: 46px; }
+.svc-inline-head { margin-bottom: 18px; }
+.svc-inline-title {
+  margin: 0 0 5px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.svc-inline-lead { margin: 0; font-size: .86rem; line-height: 1.7; color: var(--muted); }
+.article-body .svc-inline-title { margin: 0 0 5px; font-size: 1.02rem; }
+.article-body .svc-inline-lead { margin: 0; font-size: .86rem; }
+
+.svc-inline .svc-grid { gap: 14px; }
+.svc-inline .svc-card { padding: 18px 18px 17px; border-radius: 16px; }
+html[data-svc="tint"] .svc-inline .svc-card--trans,
+html[data-svc="tint"] .svc-inline .svc-card--apostille { padding-left: 15px; }
+.svc-inline .svc-top { margin-bottom: 14px; }
+.svc-inline .svc-icon { width: 38px; height: 38px; border-radius: 11px; }
+.svc-inline .svc-icon svg { width: 19px; height: 19px; }
+.svc-inline .svc-title { font-size: .94rem; }
+.svc-inline .svc-desc { font-size: .8rem; line-height: 1.68; }
+.svc-inline .svc-go { margin-top: 15px; padding: 7px 13px; font-size: .75rem; }
+
+/* 블로그 본문 링크 밑줄·색 상속 차단 */
+.article-body a.svc-card:not(.btn),
+.article-body a.svc-card:not(.btn):hover { text-decoration: none; }
+
+/* =========================================================
+   반응형
+   ========================================================= */
+@media (max-width: 760px) {
+  .svc-section { padding: 44px 0 54px; }
+  .svc-head { margin-bottom: 20px; }
+  .svc-lead { font-size: .87rem; }
+  .svc-grid { grid-template-columns: 1fr; gap: 12px; }
+  .svc-card { padding: 20px 19px 18px; }
+  .svc-icon { width: 42px; height: 42px; border-radius: 12px; }
+  .svc-icon svg { width: 21px; height: 21px; }
+  .svc-title { font-size: 1rem; }
+  .svc-desc { font-size: .85rem; }
+  html[data-svc="tint"] .svc-card--trans,
+  html[data-svc="tint"] .svc-card--apostille { padding-left: 16px; }
+  .svc-inline { margin-top: 38px; }
+  .svc-inline .svc-card { padding: 16px 16px 15px; }
+  html[data-svc="tint"] .svc-inline .svc-card--trans,
+  html[data-svc="tint"] .svc-inline .svc-card--apostille { padding-left: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-card, .svc-go, .svc-go svg { transition: none; }
+  .svc-card:hover, html[data-svc="tint"] .svc-card:hover { transform: none; }
+}

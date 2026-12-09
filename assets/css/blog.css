@@ -246,3 +246,16 @@
 }
 .aside-card ol a { color: var(--slate); }
 .aside-card ol a:hover { color: var(--brand); }
+
+/* ---------- 함께 보면 좋은 서비스 배너 — 본문 링크 스타일 상속 차단 ---------- */
+.article-body a.svc-card,
+.article-body a.svc-card:not(.btn),
+.article-body a.svc-card:hover,
+.article-body a.svc-card:focus-visible {
+  text-decoration: none;
+  text-underline-offset: 0;
+}
+.article-body a.svc-card .svc-tag,
+.article-body a.svc-card .svc-title,
+.article-body a.svc-card .svc-desc,
+.article-body a.svc-card .svc-go { text-decoration: none; }
