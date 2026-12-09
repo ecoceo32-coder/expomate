@@ -173,14 +173,14 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261208c">
+<link rel="stylesheet" href="assets/css/style.css?v=20261209c">
 <link rel="stylesheet" href="assets/css/coordinators.css?v=20261208b">
 </head>
 <body id="top">
 
 <header class="site-header" id="header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="엑스포메이트 ExpoMate 홈">
+    <a class="brand" href="/" aria-label="엑스포메이트 EXPOMATE 홈">
       <img class="brand-logo" src="assets/expomate-logo.png" alt="EXPOMATE" width="908" height="300" decoding="async">
       <span class="brand-tag" aria-hidden="true">엑스포메이트 · 전시회 대리참관 서비스</span>
     </a>
@@ -251,7 +251,7 @@ TEMPLATE = """<!DOCTYPE html>
     </div>
   </div>
   <div class="container footer-bottom">
-    <p>© <span id="year">2026</span> ExpoMate. All rights reserved.</p>
+    <p>© <span id="year">2026</span> EXPOMATE. All rights reserved.</p>
     <p class="footer-legal"><a class="link-btn" href="/terms.html">이용약관</a></p>
   </div>
 </footer>
