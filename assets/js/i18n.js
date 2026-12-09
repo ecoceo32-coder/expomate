@@ -534,8 +534,8 @@
   "반도체·컴퓨팅·보안": "Semiconductors, Computing & Security",
   "기타 희망 분야": "Other field",
   "카테고리를 고르면 신청서의 희망 카테고리에 자동으로 들어갑니다. 여러 분야를 함께 보시려면 풀패키지로 상담해 주십시오.": "Choose a category and it is filled into the request form automatically. To cover several fields together, please ask about the full package.",
-  "카테고리 하나, 사진과 요약": "One category, photos and a summary",
-  "직접 가기 어려울 때, 사진과 요약만 받고 싶을 때": "When you cannot go yourself and want just the photos and a summary",
+  "카테고리 하나, 상세소개와 요약": "One category, detailed profiles and a summary",
+  "직접 가기 어려울 때, 사진과 상세소개로 받고 싶을 때": "When you cannot go yourself and want the photos and detailed profiles",
   "현지 리포터가 선택한 1개 카테고리 약 250개 업체 상세소개": "Detailed profiles of about 250 companies in the one category you choose",
   "주요 제품·카탈로그 요약": "Summary of key products and catalogues",
   "전시 종료 후 48시간 내 현장 트렌드 PDF 리포트": "An on-site trend PDF report within 48 hours of the show closing",
@@ -1118,8 +1118,8 @@
   "반도체·컴퓨팅·보안": "半导体·计算·安全",
   "기타 희망 분야": "其他领域",
   "카테고리를 고르면 신청서의 희망 카테고리에 자동으로 들어갑니다. 여러 분야를 함께 보시려면 풀패키지로 상담해 주십시오.": "选择领域后会自动填入申请表的希望领域。如需同时查看多个领域，请咨询全套套餐。",
-  "카테고리 하나, 사진과 요약": "一个领域，照片与摘要",
-  "직접 가기 어려울 때, 사진과 요약만 받고 싶을 때": "无法亲自前往，只想收到照片与摘要时",
+  "카테고리 하나, 상세소개와 요약": "一个领域，详细介绍与摘要",
+  "직접 가기 어려울 때, 사진과 상세소개로 받고 싶을 때": "无法亲自前往，想收到照片与详细介绍时",
   "현지 리포터가 선택한 1개 카테고리 약 250개 업체 상세소개": "您所选1个领域约250家企业的详细介绍",
   "주요 제품·카탈로그 요약": "主要产品·目录摘要",
   "전시 종료 후 48시간 내 현장 트렌드 PDF 리포트": "展会闭幕后48小时内提供现场趋势PDF报告",
@@ -1702,8 +1702,8 @@
   "반도체·컴퓨팅·보안": "半導体・コンピューティング・セキュリティ",
   "기타 희망 분야": "その他の分野",
   "카테고리를 고르면 신청서의 희망 카테고리에 자동으로 들어갑니다. 여러 분야를 함께 보시려면 풀패키지로 상담해 주십시오.": "カテゴリーを選ぶと申請フォームの希望カテゴリーに自動で入ります。複数の分野を一緒に見る場合はフルパッケージでご相談ください。",
-  "카테고리 하나, 사진과 요약": "1カテゴリーだけ、写真と要約",
-  "직접 가기 어려울 때, 사진과 요약만 받고 싶을 때": "自分では行けず、写真と要約だけ受け取りたいとき",
+  "카테고리 하나, 상세소개와 요약": "1カテゴリーだけ、詳細紹介と要約",
+  "직접 가기 어려울 때, 사진과 상세소개로 받고 싶을 때": "自分では行けず、写真と詳細紹介で受け取りたいとき",
   "현지 리포터가 선택한 1개 카테고리 약 250개 업체 상세소개": "現地記者が選んだ1カテゴリーの約250社の詳細紹介",
   "주요 제품·카탈로그 요약": "主要製品・カタログの要約",
   "전시 종료 후 48시간 내 현장 트렌드 PDF 리포트": "展示会終了後48時間以内に現地トレンドPDFレポート",
@@ -2286,8 +2286,8 @@
   "반도체·컴퓨팅·보안": "Bán dẫn, Điện toán & Bảo mật",
   "기타 희망 분야": "Lĩnh vực khác",
   "카테고리를 고르면 신청서의 희망 카테고리에 자동으로 들어갑니다. 여러 분야를 함께 보시려면 풀패키지로 상담해 주십시오.": "Chọn lĩnh vực sẽ được tự động điền vào mục lĩnh vực mong muốn trong đơn đăng ký. Nếu muốn xem nhiều lĩnh vực cùng lúc, vui lòng hỏi về gói trọn bộ.",
-  "카테고리 하나, 사진과 요약": "Một lĩnh vực, ảnh và tóm tắt",
-  "직접 가기 어려울 때, 사진과 요약만 받고 싶을 때": "Khi không thể đi và chỉ muốn nhận ảnh cùng bản tóm tắt",
+  "카테고리 하나, 상세소개와 요약": "Một lĩnh vực, giới thiệu chi tiết và tóm tắt",
+  "직접 가기 어려울 때, 사진과 상세소개로 받고 싶을 때": "Khi không thể đi và muốn nhận ảnh cùng giới thiệu chi tiết",
   "현지 리포터가 선택한 1개 카테고리 약 250개 업체 상세소개": "Giới thiệu chi tiết về khoảng 250 doanh nghiệp trong 1 lĩnh vực bạn chọn",
   "주요 제품·카탈로그 요약": "Tóm tắt sản phẩm và catalogue chính",
   "전시 종료 후 48시간 내 현장 트렌드 PDF 리포트": "Báo cáo xu hướng PDF tại chỗ trong vòng 48 giờ sau khi triển lãm kết thúc",
@@ -2462,10 +2462,10 @@
   }
  },
  "home.faq7": {
-  "en": "<p>A CES 2027 product where a local coordinator in Las Vegas visits only the booths of <strong>one category you choose</strong>. <strong>On-site report ₩100,000</strong> (photos of key booths in the category you choose, a summary of key products and catalogues, and an on-site trend PDF report within 48 hours of the show closing), <strong>Light ₩1,500,000</strong> (key booth visits, catalogues, business cards, QR scans, on-site photos and a summary report within 48 hours) and <strong>Standard ₩2,000,000</strong> (in-depth visits, competitor and promising-company interviews with video, a detailed analysis report and a video debrief); all exclude VAT. The category is one of AI &amp; Robotics, Mobility &amp; Autonomous Driving, Digital Health &amp; Wellness, Smart Home, Appliances &amp; IoT, Startups &amp; Eureka Park, Energy, Climate Tech &amp; Batteries, Semiconductors, Computing &amp; Security, or another field you enter. The dedicated-coordinator full package is quoted separately.</p>",
-  "zh": "<p>由拉斯维加斯当地协调员只集中走访<strong>您指定的一个领域</strong>展位的CES 2027专用商品。<strong>现场报告10万韩元</strong>（所选1个领域核心展位现场照片、主要产品·目录摘要、展会闭幕后48小时内的现场趋势PDF报告）、<strong>轻量150万韩元</strong>（核心展位参访、目录·名片·QR扫描、现场照片与48小时内摘要报告）、<strong>标准200万韩元</strong>（深度参访、竞争对手·有潜力企业采访与视频拍摄、详细分析报告与视频汇报），均不含增值税。领域可选AI·机器人、移动出行·自动驾驶、数字健康·养生、智能家居·家电·IoT、初创企业·尤里卡公园、能源·气候科技·电池、半导体·计算·安全或其他希望领域。专属协调员全套套餐另行报价。</p>",
-  "ja": "<p>ラスベガス現地のコーディネーターが<strong>指定した1つのカテゴリー</strong>のブースだけを集中的に訪問するCES 2027専用商品です。<strong>現地レポート10万ウォン</strong>（選んだ1カテゴリーの主要ブースの現場写真、主要製品・カタログの要約、展示会終了後48時間以内の現地トレンドPDFレポート）、<strong>ライト150万ウォン</strong>（主要ブース訪問、カタログ・名刺・QRスキャン、現場写真と48時間以内の要約レポート）、<strong>スタンダード200万ウォン</strong>（深掘り訪問、競合・有望企業へのインタビューと動画撮影、詳細分析レポートとオンライン説明会）、いずれもVAT別途です。カテゴリーはAI・ロボティクス、モビリティ・自動運転、デジタルヘルス・ウェルネス、スマートホーム・家電・IoT、スタートアップ・ユーレカパーク、エネルギー・気候テック・バッテリー、半導体・コンピューティング・セキュリティ、その他の希望分野から選べます。専任コーディネーターのフルパッケージは別途見積です。</p>",
-  "vi": "<p>Sản phẩm dành riêng cho CES 2027, trong đó điều phối viên tại Las Vegas chỉ tập trung thăm các gian hàng thuộc <strong>một lĩnh vực bạn chỉ định</strong>. <strong>Báo cáo hiện trường 100.000 KRW</strong> (ảnh tại chỗ các gian hàng chính của lĩnh vực bạn chọn, tóm tắt sản phẩm và catalogue chính, báo cáo xu hướng PDF trong 48 giờ sau khi triển lãm kết thúc), <strong>Light 1,5 triệu KRW</strong> (tham quan gian hàng chính, catalogue, danh thiếp, quét QR, ảnh hiện trường và báo cáo tóm tắt trong 48 giờ), <strong>Standard 2 triệu KRW</strong> (tham quan chuyên sâu, phỏng vấn và quay video đối thủ và doanh nghiệp tiềm năng, báo cáo phân tích chi tiết và buổi trao đổi trực tuyến); tất cả chưa gồm VAT. Lĩnh vực chọn trong AI &amp; Robot, Di chuyển &amp; Tự hành, Sức khỏe số &amp; Chăm sóc sức khỏe, Nhà thông minh, Gia dụng &amp; IoT, Khởi nghiệp &amp; Eureka Park, Năng lượng, Công nghệ khí hậu &amp; Pin, Bán dẫn, Điện toán &amp; Bảo mật hoặc lĩnh vực khác do bạn nhập. Gói trọn bộ có điều phối viên riêng được báo giá riêng.</p>"
+  "en": "<p>A CES 2027 product where a local coordinator in Las Vegas visits only the booths of <strong>one category you choose</strong>. <strong>On-site report ₩100,000</strong> (photos and detailed profiles of key booths in the category you choose, a summary of key products and catalogues, and an on-site trend PDF report within 48 hours of the show closing), <strong>Light ₩1,500,000</strong> (key booth visits, catalogues, business cards, QR scans, on-site photos and a summary report within 48 hours) and <strong>Standard ₩2,000,000</strong> (in-depth visits, competitor and promising-company interviews with video, a detailed analysis report and a video debrief); all exclude VAT. The category is one of AI &amp; Robotics, Mobility &amp; Autonomous Driving, Digital Health &amp; Wellness, Smart Home, Appliances &amp; IoT, Startups &amp; Eureka Park, Energy, Climate Tech &amp; Batteries, Semiconductors, Computing &amp; Security, or another field you enter. The dedicated-coordinator full package is quoted separately.</p>",
+  "zh": "<p>由拉斯维加斯当地协调员只集中走访<strong>您指定的一个领域</strong>展位的CES 2027专用商品。<strong>现场报告10万韩元</strong>（所选1个领域核心展位照片与详细介绍、主要产品·目录摘要、展会闭幕后48小时内的现场趋势PDF报告）、<strong>轻量150万韩元</strong>（核心展位参访、目录·名片·QR扫描、现场照片与48小时内摘要报告）、<strong>标准200万韩元</strong>（深度参访、竞争对手·有潜力企业采访与视频拍摄、详细分析报告与视频汇报），均不含增值税。领域可选AI·机器人、移动出行·自动驾驶、数字健康·养生、智能家居·家电·IoT、初创企业·尤里卡公园、能源·气候科技·电池、半导体·计算·安全或其他希望领域。专属协调员全套套餐另行报价。</p>",
+  "ja": "<p>ラスベガス現地のコーディネーターが<strong>指定した1つのカテゴリー</strong>のブースだけを集中的に訪問するCES 2027専用商品です。<strong>現地レポート10万ウォン</strong>（選んだ1カテゴリーの主要ブースの写真と詳細紹介、主要製品・カタログの要約、展示会終了後48時間以内の現地トレンドPDFレポート）、<strong>ライト150万ウォン</strong>（主要ブース訪問、カタログ・名刺・QRスキャン、現場写真と48時間以内の要約レポート）、<strong>スタンダード200万ウォン</strong>（深掘り訪問、競合・有望企業へのインタビューと動画撮影、詳細分析レポートとオンライン説明会）、いずれもVAT別途です。カテゴリーはAI・ロボティクス、モビリティ・自動運転、デジタルヘルス・ウェルネス、スマートホーム・家電・IoT、スタートアップ・ユーレカパーク、エネルギー・気候テック・バッテリー、半導体・コンピューティング・セキュリティ、その他の希望分野から選べます。専任コーディネーターのフルパッケージは別途見積です。</p>",
+  "vi": "<p>Sản phẩm dành riêng cho CES 2027, trong đó điều phối viên tại Las Vegas chỉ tập trung thăm các gian hàng thuộc <strong>một lĩnh vực bạn chỉ định</strong>. <strong>Báo cáo hiện trường 100.000 KRW</strong> (ảnh và giới thiệu chi tiết các gian hàng chính của lĩnh vực bạn chọn, tóm tắt sản phẩm và catalogue chính, báo cáo xu hướng PDF trong 48 giờ sau khi triển lãm kết thúc), <strong>Light 1,5 triệu KRW</strong> (tham quan gian hàng chính, catalogue, danh thiếp, quét QR, ảnh hiện trường và báo cáo tóm tắt trong 48 giờ), <strong>Standard 2 triệu KRW</strong> (tham quan chuyên sâu, phỏng vấn và quay video đối thủ và doanh nghiệp tiềm năng, báo cáo phân tích chi tiết và buổi trao đổi trực tuyến); tất cả chưa gồm VAT. Lĩnh vực chọn trong AI &amp; Robot, Di chuyển &amp; Tự hành, Sức khỏe số &amp; Chăm sóc sức khỏe, Nhà thông minh, Gia dụng &amp; IoT, Khởi nghiệp &amp; Eureka Park, Năng lượng, Công nghệ khí hậu &amp; Pin, Bán dẫn, Điện toán &amp; Bảo mật hoặc lĩnh vực khác do bạn nhập. Gói trọn bộ có điều phối viên riêng được báo giá riêng.</p>"
  }
 };
 
