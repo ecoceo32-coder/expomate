@@ -246,15 +246,3 @@
 }
 .aside-card ol a { color: var(--slate); }
 .aside-card ol a:hover { color: var(--brand); }
-
-/* ---------- 함께 보면 좋은 서비스 배너 (본문 링크 스타일 상속 차단) ---------- */
-.article-body a.svc-card,
-.article-body a.svc-card:not(.btn) {
-  color: var(--ink);
-  text-decoration: none;
-}
-.article-body a.svc-card:hover { color: var(--ink); border-color: #cfdcee; }
-.article-body a.svc-card .svc-tag { color: var(--muted); }
-.article-body a.svc-card .svc-title { color: var(--ink); }
-.article-body a.svc-card .svc-desc { color: var(--slate); }
-.article-body a.svc-card .svc-go { color: var(--brand); text-decoration: none; }
