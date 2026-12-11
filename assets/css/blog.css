@@ -259,3 +259,21 @@
 .article-body a.svc-card .svc-title,
 .article-body a.svc-card .svc-desc,
 .article-body a.svc-card .svc-go { text-decoration: none; }
+
+/* ---------- 본문 이미지(figure) ---------- */
+.article-body figure { margin: 26px 0 30px; }
+.article-body figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.article-body figure.is-narrow { max-width: 420px; margin-left: auto; margin-right: auto; }
+.article-body figcaption {
+  margin-top: 10px;
+  font-size: .78rem;
+  line-height: 1.65;
+  color: var(--muted);
+}

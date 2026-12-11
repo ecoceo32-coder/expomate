@@ -9,13 +9,35 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Wed, 09 Dec 2026 23:40:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:40:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
       <title>엑스포메이트 블로그</title>
       <link>https://expomate.co.kr/blog/</link>
     </image>
+
+
+    <item>
+      <title>K-DEX 2026 마감, 501개사 중 주목할 기업 TOP 3</title>
+      <link>https://expomate.co.kr/blog/kdex-2026-top3-companies/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/kdex-2026-top3-companies/</guid>
+      <pubDate>Fri, 11 Dec 2026 10:40:00 +0900</pubDate>
+      <category>국내 전시회</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>12월 8일부터 11일까지 킨텍스 제2전시장에서 열린 K-DEX 2026(대한민국 국제지상군방위산업전). 참가기업 목록 기준 501개사 가운데 성능을 정하는 부품을 만드는 파이버프로(광섬유 자이로), 웨이브피아(GaN 반도체), 이오에스티(열영상 조준경)를 업종·부스 번호와 함께 정리했습니다.</description>
+    </item>
+
+
+    <item>
+      <title>전시회에서 받은 명함, 2주 안에 후속 접촉하는 방법</title>
+      <link>https://expomate.co.kr/blog/follow-up-after-exhibition/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/follow-up-after-exhibition/</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <category>후속 관리</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>전시회·박람회에서 받은 명함을 1순위·확인 필요·보류로 나누고 D+0부터 D+14까지 일정으로 정리하는 방법. 첫 메일 세 문장과 해외 전시 시차 계산까지 담았습니다.</description>
+    </item>
 
 
     <item>

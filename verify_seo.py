@@ -13,6 +13,8 @@ PAGES = [
     "index.html",
     "thanks.html",
     "blog/index.html",
+    "blog/kdex-2026-top3-companies/index.html",
+    "blog/follow-up-after-exhibition/index.html",
     "blog/exhibition-proxy-guide/index.html",
     "blog/ces-2027-remote-scouting/index.html",
     "blog/ces-2027-proxy-visit-cost/index.html",
@@ -40,11 +42,16 @@ tree = ET.parse(sm_path)
 ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 locs = [u.find("s:loc", ns).text for u in tree.getroot().findall("s:url", ns)]
 check("sitemap well-formed", True, f"{len(locs)} urls")
-check("sitemap has 11 urls", len(locs) == 11, locs)
+check("sitemap has 16 urls", len(locs) == 16, locs)
 expected = {
     "https://expomate.co.kr/": "index.html",
     "https://expomate.co.kr/exhibitions/": "exhibitions/index.html",
     "https://expomate.co.kr/blog/": "blog/index.html",
+    "https://expomate.co.kr/blog/kdex-2026-top3-companies/": "blog/kdex-2026-top3-companies/index.html",
+    "https://expomate.co.kr/blog/follow-up-after-exhibition/": "blog/follow-up-after-exhibition/index.html",
+    "https://expomate.co.kr/blog/ces-2027-korea-booth-map/": "blog/ces-2027-korea-booth-map/index.html",
+    "https://expomate.co.kr/blog/ces-2027-korea-exhibitors/": "blog/ces-2027-korea-exhibitors/index.html",
+    "https://expomate.co.kr/blog/exhibition-report-template/": "blog/exhibition-report-template/index.html",
     "https://expomate.co.kr/blog/booth-visit-priority/": "blog/booth-visit-priority/index.html",
     "https://expomate.co.kr/blog/ces-2027-proxy-visit-cost/": "blog/ces-2027-proxy-visit-cost/index.html",
     "https://expomate.co.kr/recruit/": "recruit/index.html",
@@ -55,6 +62,8 @@ expected = {
     "https://expomate.co.kr/terms.html": "terms.html",
 }
 check("sitemap urls match pages", set(locs) == set(expected), locs)
+check("sitemap 대상 파일 존재", all(os.path.exists(os.path.join(ROOT, p)) for p in expected.values()),
+      [p for p in expected.values() if not os.path.exists(os.path.join(ROOT, p))])
 
 robots = open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read()
 check("robots allows all + sitemap", "Allow: /" in robots and "sitemap.xml" in robots, robots.replace("\n", " "))
@@ -159,11 +168,12 @@ check("calculator packages", calc_btns == ["기본", "골드", "프리미엄", "
 # ---------- blog ----------
 blog = soup_of("blog/index.html")
 cards = blog.select(".post-grid .post-card")
-check("blog has 5 post cards", len(cards) == 5, len(cards))
+check("blog has 9 post cards", len(cards) == 9, len(cards))
 card_links = [c.select_one("h2 a")["href"] for c in cards]
 check("blog card links", all(l.endswith("/") for l in card_links), card_links)
 
 for rel, qcount in [
+    ("blog/kdex-2026-top3-companies/index.html", 3),
     ("blog/exhibition-proxy-guide/index.html", 3),
     ("blog/ces-2027-remote-scouting/index.html", 3),
     ("blog/ces-2027-proxy-visit-cost/index.html", 5),

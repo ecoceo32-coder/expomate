@@ -286,7 +286,7 @@ with sync_playwright() as p:
     bp.goto("http://127.0.0.1:8781/blog/", wait_until="load", timeout=45000)
     bp.wait_for_timeout(700)
     cards = bp.evaluate("document.querySelectorAll('.post-grid .post-card').length")
-    check("blog lists 5 posts", cards == 5, cards)
+    check("blog lists 9 posts", cards == 9, cards)
     bp.click('.post-card h2 a[href="exhibition-proxy-guide/"]')
     bp.wait_for_load_state("load")
     bp.wait_for_timeout(500)
@@ -417,7 +417,8 @@ with sync_playwright() as p:
     jctx.close()
 
     # ---------- 전화·카카오톡 제거 · 이메일 노출 · 메뉴 항목 (라이브) ----------
-    PAGES_CHK = ["/", "/terms.html", "/exhibitions/", "/blog/", "/blog/exhibition-proxy-guide/", "/blog/ces-2027-remote-scouting/",
+    PAGES_CHK = ["/", "/terms.html", "/exhibitions/", "/blog/", "/blog/kdex-2026-top3-companies/", "/blog/follow-up-after-exhibition/",
+                 "/blog/exhibition-proxy-guide/", "/blog/ces-2027-remote-scouting/",
                  "/blog/ces-2027-proxy-visit-cost/", "/blog/b2b-exhibition-roi-cost/", "/blog/booth-visit-priority/",
                  "/recruit/", "/coordinators.html", "/thanks.html", "/recruit/thanks.html"]
     BANNED = ["3445", "tel:", "pf.kakao.com", "open.kakao.com", "카카오", "카톡", "대표전화",
