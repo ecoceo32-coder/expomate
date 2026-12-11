@@ -1201,6 +1201,8 @@ input[type="range"]::-moz-range-thumb {
 .faq-answer { padding: 0 4px 24px; }
 .faq-answer p { font-size: .93rem; color: var(--slate); line-height: 1.8; }
 .faq-answer strong { color: var(--ink); font-weight: 700; }
+.faq-answer a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.faq-answer a:hover { color: var(--brand-600); }
 
 /* ---------- Apply ---------- */
 .section-apply {

@@ -33,16 +33,23 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=20261210b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261211a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": "https://expomate.co.kr/#org",
       "name": "글로벌씨엔에스",
+      "legalName": "글로벌씨엔에스",
+      "alternateName": "엑스포메이트",
       "url": "https://expomate.co.kr/",
+      "logo": "https://expomate.co.kr/assets/expomate-logo.png",
+      "image": "https://expomate.co.kr/assets/hero.jpg",
+      "description": "전시회 대리참관 서비스 엑스포메이트를 운영하는 B2B 용역 기업입니다. 코엑스·킨텍스 등 국내 전시회와 CES 2027 현장에서 고객이 고른 희망 업체 부스를 대신 방문해 사진·명함·보고서·상담 결과를 전달합니다.",
+      "email": "info@expomate.co.kr",
+      "taxID": "211-08-02448",
       "brand": {
         "@type": "Brand",
         "name": "엑스포메이트",
@@ -55,6 +62,31 @@
         "addressRegion": "서울특별시",
         "addressCountry": "KR"
       },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "고객 문의",
+        "email": "info@expomate.co.kr",
+        "areaServed": "KR",
+        "availableLanguage": ["ko", "en"],
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      },
+      "knowsAbout": [
+        "전시회 대리참관",
+        "박람회 참관 대행",
+        "전시회 현장 리포트",
+        "부스 조사",
+        "CES 2027 대리참관",
+        "전시회 코디·통역 매칭"
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      },
       "sameAs": [
         "https://www.ceotoday.kr/",
         "https://www.ai-today.kr/",
@@ -62,23 +94,46 @@
       ]
     },
     {
+      "@type": "WebSite",
+      "@id": "https://expomate.co.kr/#website",
+      "url": "https://expomate.co.kr/",
+      "name": "엑스포메이트 ExpoMate",
+      "alternateName": "엑스포메이트",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://expomate.co.kr/#org" }
+    },
+    {
       "@type": "Service",
       "@id": "https://expomate.co.kr/#service",
       "name": "전시회 대리참관 서비스",
       "alternateName": "박람회 참관 대행",
       "serviceType": "전시회 대리참관",
-      "description": "바쁜 대표와 영업팀을 대신해 전시회에 참관하고, 고객이 고른 희망 업체 부스를 방문해 사진·명함·업체별 보고서·상담 결과를 전달하는 서비스입니다.",
+      "url": "https://expomate.co.kr/#pricing",
+      "description": "바쁜 대표와 영업팀을 대신해 전시회에 참관하고, 고객이 고른 희망 업체 부스를 방문해 사진·명함·업체별 보고서·상담 결과를 전달하는 서비스입니다. 국내 전시회는 1일 참관 기준으로 진행합니다.",
       "provider": { "@id": "https://expomate.co.kr/#org" },
       "areaServed": { "@type": "Country", "name": "대한민국" },
       "audience": {
         "@type": "BusinessAudience",
         "name": "중소·중견기업 대표, B2B 영업팀, 기획·마케팅팀"
       },
+      "serviceOutput": [
+        "부스·제품 사진",
+        "담당자 명함",
+        "참가 업체 리스트 엑셀",
+        "업체별 일반 보고서",
+        "상담 결과 보고서"
+      ],
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://expomate.co.kr/#apply",
+        "availableLanguage": ["ko", "en"]
+      },
+      "termsOfService": "https://expomate.co.kr/terms.html",
       "offers": [
         {
           "@type": "Offer",
           "name": "기본 패키지",
-          "description": "희망 업체 부스 방문, 사진·명함 확보, 참가 업체 리스트 엑셀",
+          "description": "희망 업체 부스 방문, 부스·제품 사진, 담당자 명함, 참가 업체 리스트 엑셀, 당일 사진 속보",
           "price": "300000",
           "priceCurrency": "KRW",
           "valueAddedTaxIncluded": false
@@ -98,7 +153,31 @@
           "price": "1000000",
           "priceCurrency": "KRW",
           "valueAddedTaxIncluded": false
-        },
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://expomate.co.kr/#ces2027",
+      "name": "CES 2027 카테고리별 참관·현장 리포트",
+      "serviceType": "해외 전시회 대리참관",
+      "url": "https://expomate.co.kr/#ces",
+      "description": "미국 라스베이거스 CES 2027(2027년 1월 6일~9일) 현장에 현지 코디가 들어가, 지정한 1개 카테고리의 핵심 부스를 집중 참관하고 사진·카탈로그·명함·리포트로 정리해 전달합니다. 항공·숙박 없이 사전예약으로 신청합니다.",
+      "provider": { "@id": "https://expomate.co.kr/#org" },
+      "areaServed": { "@type": "Country", "name": "미국" },
+      "audience": {
+        "@type": "BusinessAudience",
+        "name": "CES 참관을 검토하는 중소·중견기업 대표, 사업개발·기술전략 담당자"
+      },
+      "serviceOutput": [
+        "카테고리별 부스 사진과 상세소개",
+        "제품·카탈로그 요약",
+        "현장 트렌드 PDF 리포트",
+        "경쟁사 인터뷰·동영상",
+        "상세 분석 리포트와 화상 디브리핑"
+      ],
+      "termsOfService": "https://expomate.co.kr/terms.html",
+      "offers": [
         {
           "@type": "Offer",
           "name": "CES 2027 카테고리 현장 리포트",
@@ -128,6 +207,7 @@
     {
       "@type": "FAQPage",
       "@id": "https://expomate.co.kr/#faq",
+      "isPartOf": { "@id": "https://expomate.co.kr/#website" },
       "mainEntity": [
         {
           "@type": "Question",
@@ -147,10 +227,26 @@
         },
         {
           "@type": "Question",
+          "name": "기본 30만원에는 무엇이 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본 패키지 30만원(VAT 별도, 1일 기준)에는 희망 업체 부스 방문, 부스·제품 사진 촬영, 담당자 명함 확보, 우리 업종에 맞춰 걸러낸 참가 업체 리스트 엑셀, 당일 사진 속보가 포함됩니다. 희망 업체 수에 따른 추가 요금은 없고, 골드 50만원은 업체별 일반 보고서가, 프리미엄 100만원은 실제 상담과 상담 결과 보고서가 더해집니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "희망 업체는 몇 곳까지 신청할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "희망 업체 수에 정해진 제한은 없습니다. 패키지(기본 30만·골드 50만·프리미엄 100만원, VAT 별도) 기준으로 희망 업체를 자유롭게 요청하실 수 있으며, 현장 동선과 상담 일정에 맞춰 신청 후 최종 조율합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "신청하면 언제 연락을 받고, 절차는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "신청서를 보내주시면 1영업일 안에 연락드립니다. 참가 업체 리스트를 함께 보며 희망 업체 우선순위와 질문지를 정하고, 현장 요원이 확정된 부스를 순서대로 방문합니다. 당일 오후에 주요 부스 사진과 현장 분위기를 이메일로 먼저 보내고, 전시회 종료 후 2영업일 안에 참가 업체 엑셀과 업체별 보고서를 전달합니다."
           }
         },
         {
@@ -179,10 +275,26 @@
         },
         {
           "@type": "Question",
+          "name": "CES 2027 코디·통역은 어떻게 매칭하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국내 인력 40명과 미주 현지 인력 21명, 모두 61명의 코디·통역 인력을 지역·경력연수·경력내용과 함께 코디·통역 인력 현황 페이지에 공개하고 있습니다(2026년 12월 11일 기준). 신청서에 희망 카테고리와 일정을 적어 주시면 가능한 인력과 일정을 확인해 회신드립니다. 미주 현지 인력은 CES 2027을 비롯한 미주 전시회 현장에서 통역·바이어 상담·참관을 맡고, 국내 인력은 코엑스·킨텍스 현장에서 부스 방문·통역·상담을 맡습니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "보고서는 언제, 어떤 형식으로 받나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "전시회 당일 부스 사진과 현장 분위기를 이메일로 먼저 보내드리고, 기본 패키지는 참가 업체 리스트 엑셀을, 골드는 업체별 일반 보고서를 전시회 종료 후 2영업일 이내에 전달합니다. 프리미엄은 실제 상담 결과 보고서까지 포함합니다."
+            "text": "전시회 당일 부스 사진과 현장 분위기를 이메일로 먼저 보내드리고, 기본 패키지는 참가 업체 리스트 엑셀을, 골드는 업체별 일반 보고서를 전시회 종료 후 2영업일 이내에 전달합니다. 프리미엄은 실제 상담 결과 보고서까지 포함합니다. CES 2027 현장 리포트는 PDF로 전시 종료 후 48시간 안에 보내드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결제는 언제 하나요? 세금계산서와 환불 규정은?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "신청 단계에서는 결제하지 않습니다. 희망 업체와 패키지를 확정한 뒤 금액을 안내드리고, 세금계산서 발행을 요청하실 수 있습니다. 고객 사정으로 취소하면 행사일 7일 전까지는 전액, 6일 전부터 3일 전까지는 계약금액의 30%, 2일 전부터 1일 전까지는 50%를 공제하고 환불하며, 당일 취소나 불참은 환불되지 않습니다. 환불은 취소 의사를 받은 날부터 3영업일 안에 같은 결제수단으로 진행합니다."
           }
         }
       ]
@@ -803,8 +915,16 @@
           <div class="faq-answer" data-i18n-block="home.faq2"><p>중소기업 직원 한 명이 하루 다녀오면 <strong>약 41만원</strong>(경총 2026 상반기 임금, 코엑스 주차요금 기준 추정)이 듭니다. 엑스포메이트 기본 패키지는 <strong>30만원(VAT 별도)</strong>이고, 직원의 하루 일손을 비우지 않아도 되며 부스별 사진과 정리된 보고서가 남습니다.</p></div>
         </details>
         <details class="faq-item">
+          <summary><span>기본 30만원에는 무엇이 포함되나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer" data-i18n-block="home.faq8"><p>기본 패키지 <strong>30만원(VAT 별도, 1일 기준)</strong>에는 희망 업체 부스 방문, 부스·제품 사진 촬영, 담당자 명함 확보, 우리 업종에 맞춰 걸러낸 <strong>참가 업체 리스트 엑셀</strong>, 당일 사진 속보가 포함됩니다. 희망 업체 수에 따른 추가 요금은 없고, 골드 50만원은 업체별 일반 보고서가, 프리미엄 100만원은 실제 상담과 상담 결과 보고서가 더해집니다.</p></div>
+        </details>
+        <details class="faq-item">
           <summary><span>희망 업체는 몇 곳까지 신청할 수 있나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
           <div class="faq-answer" data-i18n-block="home.faq3"><p>희망 업체 수에 정해진 제한은 없습니다. 패키지(기본 30만·골드 50만·프리미엄 100만원, VAT 별도) 기준으로 희망 업체를 자유롭게 요청하실 수 있으며, 현장 동선과 상담 일정에 맞춰 신청 후 최종 조율합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>신청하면 언제 연락을 받고, 절차는 어떻게 되나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer" data-i18n-block="home.faq9"><p>신청서를 보내주시면 <strong>1영업일 안에</strong> 연락드립니다. 참가 업체 리스트를 함께 보며 희망 업체 우선순위와 질문지를 정하고, 현장 요원이 확정된 부스를 순서대로 방문합니다. 당일 오후에 주요 부스 사진과 현장 분위기를 이메일로 먼저 보내고, 전시회 종료 후 <strong>2영업일 안에</strong> 참가 업체 엑셀과 업체별 보고서를 전달합니다.</p></div>
         </details>
         <details class="faq-item">
           <summary><span>명함은 몇 장 받아오나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
@@ -819,8 +939,16 @@
           <div class="faq-answer" data-i18n-block="home.faq7"><p>라스베이거스 현장의 현지 코디가 <strong>지정한 한 개 카테고리의 부스만</strong> 집중해서 방문하는 CES 2027 전용 상품입니다. <strong>현장 리포트 10만원</strong>(선택 1개 카테고리 핵심 부스 사진과 상세소개, 주요 제품·카탈로그 요약, 전시 종료 후 48시간 내 현장 트렌드 PDF 리포트), <strong>라이트 150만원</strong>(핵심 부스 참관, 카탈로그·명함·QR 스캔, 현장 사진과 48시간 내 요약 리포트), <strong>스탠다드 200만원</strong>(심층 참관, 경쟁사·유망 기업 인터뷰와 동영상 촬영, 상세 분석 리포트와 화상 디브리핑)이며 모두 VAT 별도입니다. 카테고리는 AI·로보틱스, 모빌리티·자율주행, 디지털 헬스·웰니스, 스마트홈·가전·IoT, 스타트업·유레카파크, 에너지·기후테크·배터리, 반도체·컴퓨팅·보안, 기타 희망 분야 중에서 고르시면 됩니다. 전담 코디 풀패키지는 맞춤 견적으로 안내합니다.</p></div>
         </details>
         <details class="faq-item">
+          <summary><span>CES 2027 코디·통역은 어떻게 매칭하나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer" data-i18n-block="home.faq10"><p>국내 인력 40명과 미주 현지 인력 21명, 모두 <strong>61명의 코디·통역 인력</strong>을 지역·경력연수·경력내용과 함께 <a href="coordinators.html">코디·통역 인력 현황</a> 페이지에 공개하고 있습니다(2026년 12월 11일 기준). 신청서에 희망 카테고리와 일정을 적어 주시면 가능한 인력과 일정을 확인해 회신드립니다. 미주 현지 인력은 CES 2027을 비롯한 미주 전시회 현장에서 통역·바이어 상담·참관을 맡고, 국내 인력은 코엑스·킨텍스 현장에서 부스 방문·통역·상담을 맡습니다.</p></div>
+        </details>
+        <details class="faq-item">
           <summary><span>보고서는 언제, 어떤 형식으로 받나요?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-          <div class="faq-answer" data-i18n-block="home.faq6"><p>전시회 당일 부스 사진과 현장 분위기를 이메일로 먼저 보내드리고, 기본 패키지는 참가 업체 리스트 엑셀을, 골드는 업체별 일반 보고서를 <strong>전시회 종료 후 2영업일 이내</strong>에 전달합니다. 프리미엄은 실제 상담 결과 보고서까지 포함합니다.</p></div>
+          <div class="faq-answer" data-i18n-block="home.faq6"><p>전시회 당일 부스 사진과 현장 분위기를 이메일로 먼저 보내드리고, 기본 패키지는 참가 업체 리스트 엑셀을, 골드는 업체별 일반 보고서를 <strong>전시회 종료 후 2영업일 이내</strong>에 전달합니다. 프리미엄은 실제 상담 결과 보고서까지 포함합니다. CES 2027 현장 리포트는 PDF로 전시 종료 후 48시간 안에 보내드립니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>결제는 언제 하나요? 세금계산서와 환불 규정은?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer" data-i18n-block="home.faq11"><p>신청 단계에서는 <strong>결제하지 않습니다.</strong> 희망 업체와 패키지를 확정한 뒤 금액을 안내드리고, <strong>세금계산서</strong> 발행을 요청하실 수 있습니다. 고객 사정으로 취소하면 행사일 7일 전까지는 전액, 6일 전부터 3일 전까지는 계약금액의 30%, 2일 전부터 1일 전까지는 50%를 공제하고 환불하며, 당일 취소나 불참은 환불되지 않습니다. 환불은 취소 의사를 받은 날부터 3영업일 안에 같은 결제수단으로 진행합니다.</p></div>
         </details>
       </div>
     </div>

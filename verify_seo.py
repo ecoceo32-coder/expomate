@@ -159,8 +159,8 @@ for b in home.find_all("script", attrs={"type": "application/ld+json"}):
     for node in data.get("@graph", []):
         if node.get("@type") == "FAQPage":
             faq_schema = node
-check("home visible FAQ = 7", len(faq_items) == 7, len(faq_items))
-check("home FAQPage schema = 7", faq_schema and len(faq_schema["mainEntity"]) == 7, len(faq_schema["mainEntity"]) if faq_schema else None)
+check("home visible FAQ = 11", len(faq_items) == 11, len(faq_items))
+check("home FAQPage schema = 11", faq_schema and len(faq_schema["mainEntity"]) == 11, len(faq_schema["mainEntity"]) if faq_schema else None)
 
 calc_btns = [b.get("data-package") for b in home.select(".seg-btn")]
 check("calculator packages", calc_btns == ["기본", "골드", "프리미엄", "해외"], calc_btns)

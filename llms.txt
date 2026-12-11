@@ -39,6 +39,7 @@
 - 전시회에서 받은 명함, 2주 안에 후속 접촉하는 방법: https://expomate.co.kr/blog/follow-up-after-exhibition/
 - CES 2027 한국기업 590곳, 어디서 뭘 보여줄까(부스·업종 정리): https://expomate.co.kr/blog/ces-2027-korea-booth-map/
 - CES 2027 한국기업 590곳 전체 명단(부스·홀·업종 표): https://expomate.co.kr/blog/ces-2027-korea-exhibitors/
+- 코디·통역 인력 현황(국내 40명·미주 현지 21명, 2026-12-11 기준): https://expomate.co.kr/coordinators.html
 - 코디·통역 지원: https://expomate.co.kr/recruit/
 - 전시회·박람회 부스조사 우선순위: https://expomate.co.kr/blog/booth-visit-priority/
 - 전시회 대리참관 완전 가이드: https://expomate.co.kr/blog/exhibition-proxy-guide/
@@ -47,6 +48,16 @@
 - 직원 출장과 대리참관 비용 비교: https://expomate.co.kr/blog/b2b-exhibition-roi-cost/
 - RSS 피드: https://expomate.co.kr/feed.xml
 - 사이트맵: https://expomate.co.kr/sitemap.xml
+
+## 자주 묻는 질문(요약)
+
+- 기본 30만원에 포함되는 것: 희망 업체 부스 방문, 부스·제품 사진, 담당자 명함, 참가 업체 리스트 엑셀, 당일 사진 속보. 희망 업체 수에 따른 추가 요금은 없습니다.
+- 신청 후 절차: 신청서 접수 → 1영업일 안에 연락 → 참가 업체 리스트로 희망 업체·질문지 확정 → 현장 방문 → 당일 오후 사진 속보 → 전시회 종료 후 2영업일 안에 참가 업체 엑셀과 업체별 보고서 전달.
+- 보고서 형식: 기본은 참가 업체 리스트 엑셀, 골드는 업체별 일반 보고서, 프리미엄은 상담 결과 보고서. CES 2027 현장 리포트는 PDF로 전시 종료 후 48시간 안에 발송합니다.
+- 결제·세금계산서: 신청 단계에서는 결제하지 않고, 조건 확정 후 결제합니다. 세금계산서 발행을 요청할 수 있습니다.
+- 취소·환불: 행사일 7일 전까지 전액, 6~3일 전 30% 공제, 2~1일 전 50% 공제, 당일 취소·불참은 환불 없음. 환불은 취소 의사 접수일부터 3영업일 안에 같은 결제수단으로 처리합니다.
+- CES 2027 코디·통역 매칭: 국내 인력 40명·미주 현지 인력 21명(61명)을 공개하고, 신청서의 희망 카테고리·일정을 보고 가능한 인력과 일정을 확인해 회신합니다.
+- 명함 확보: 장수는 목표치로만 안내하며 보장하지 않습니다. 확보한 명함 정보는 신청 고객사 전달 목적으로만 쓰고 6개월 뒤 파기합니다.
 
 ## 문의
 
