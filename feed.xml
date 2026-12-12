@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Fri, 11 Dec 2026 10:40:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 19:40:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,16 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>상해 AGIBOT·AI MATRIX STORE로 본 피지컬 AI 현주소 — 해외 전시회 현장, 왜 직접 확인해야 할까</title>
+      <link>https://expomate.co.kr/blog/physical-ai-shanghai-agibot/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/physical-ai-shanghai-agibot/</guid>
+      <pubDate>Sat, 12 Dec 2026 19:40:00 +0900</pubDate>
+      <category>해외 현장</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>상해 AGIBOT 본사와 AI MATRIX STORE에서 직접 찍은 사진으로 본 피지컬 AI. 차를 따르는 다자유도 핸드, 에어하키 로봇, 바퀴와 다리를 결합한 4족 보행 로봇, xbot coffee 무인 카페를 국내 시설의 2단계 도입 순서와 현장에서 물어야 할 다섯 가지로 정리했습니다.</description>
+    </item>
 
     <item>
       <title>K-DEX 2026 방위산업전 마감, 501개사 중 주목할 기업 TOP 3</title>
