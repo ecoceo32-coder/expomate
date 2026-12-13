@@ -2488,6 +2488,8 @@ html[data-svc="tint"] .svc-inline .svc-card--apostille { padding-left: 15px; }
    CES 2027 마감 카운트다운 배너 (히어로 상단)
    ========================================================= */
 .ces-deadline {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
