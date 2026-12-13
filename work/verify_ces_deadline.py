@@ -108,7 +108,7 @@ with sync_playwright() as p:
             page.wait_for_timeout(500)
             en = page.evaluate(READ)
             check("[en] 라벨 영어 전환", en.get("label", "").strip() == "opens in", en.get("label", ""))
-            check("[en] D-day 유지", bool(re.match(r"^(D-\d+|D-DAY|closed)$", en.get("dday", "").strip())), en.get("dday", ""))
+            check("[en] D-day 값(영어 표기)", bool(re.match(r"^(\d+ days|D-DAY|closed)$", en.get("dday", "").strip())), en.get("dday", ""))
             check("[en] 결제 버튼 영어", "on-site report" in en.get("payText", "") and "VAT" in en.get("payText", ""), en.get("payText", ""))
             page.screenshot(path=os.path.join(SHOTS, "home_desktop_en.png"))
             page.evaluate("() => window.ExpoMateI18n && window.ExpoMateI18n.set('ko')")

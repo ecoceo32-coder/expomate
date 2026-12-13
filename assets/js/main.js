@@ -659,12 +659,12 @@
   /* ---------------- CES 2027 마감 카운트다운 ---------------- */
   var CES_START = Date.UTC(2027, 0, 5, 15, 0, 0);  // 2027-01-06 00:00 KST
   var CES_END = Date.UTC(2027, 0, 9, 15, 0, 0);    // 2027-01-10 00:00 KST
-  var CES_LABEL = {
-    ko: { before: "개막까지", live: "현장 진행 중", after: "종료" },
-    en: { before: "opens in", live: "live on the show floor", after: "closed" },
-    zh: { before: "距开幕", live: "现场进行中", after: "已结束" },
-    ja: { before: "開幕まで", live: "会場開催中", after: "終了" },
-    vi: { before: "khai mạc sau", live: "đang diễn ra", after: "đã kết thúc" }
+  var CES_TEXT = {
+    ko: { before: "개막까지", live: "현장 진행 중", days: "D-{n}", dday: "D-DAY", closed: "종료" },
+    en: { before: "opens in", live: "live on the show floor", days: "{n} days", dday: "D-DAY", closed: "closed" },
+    zh: { before: "距开幕", live: "现场进行中", days: "{n} 天", dday: "D-DAY", closed: "已结束" },
+    ja: { before: "開幕まで", live: "会場開催中", days: "あと {n} 日", dday: "D-DAY", closed: "終了" },
+    vi: { before: "khai mạc sau", live: "đang diễn ra", days: "{n} ngày", dday: "D-DAY", closed: "đã kết thúc" }
   };
 
   function cesRender() {
@@ -672,18 +672,19 @@
     if (!nums.length) return;
     var labels = $$("[data-ces-label]");
     var lang = (window.ExpoMateI18n && window.ExpoMateI18n.get) ? window.ExpoMateI18n.get() : "ko";
-    var dict = CES_LABEL[lang] || CES_LABEL.ko;
+    var dict = CES_TEXT[lang] || CES_TEXT.ko;
     var now = Date.now();
     var label, value;
     if (now < CES_START) {
+      var days = Math.ceil((CES_START - now) / 86400000);
       label = dict.before;
-      value = "D-" + Math.ceil((CES_START - now) / 86400000);
+      value = dict.days.replace("{n}", String(days));
     } else if (now < CES_END) {
       label = dict.live;
-      value = "D-DAY";
+      value = dict.dday;
     } else {
       label = "";
-      value = dict.after;
+      value = dict.closed;
     }
     labels.forEach(function (el) { el.textContent = label; });
     nums.forEach(function (el) { el.textContent = value; });
