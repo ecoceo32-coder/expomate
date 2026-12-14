@@ -481,8 +481,10 @@
       native: "다른 경로로 보내는 중입니다. 페이지가 바뀔 때까지 기다려 주세요.",
       error: "전송이 확인되지 않았습니다. 다시 한 번 눌러 주세요. 계속 안 되면 아래 이메일로 보내 주세요."
     };
-    var FS_AJAX = "https://formspree.io/f/xoewvlbw";
-    var SEND_TIMEOUT = 150000;
+    // 접수는 모든 홈페이지 공용 Google Apps Script 웹앱(assets/js/intake.js)으로 보낸다
+    var INTAKE_SITE = "expomate";
+    var INTAKE_FORM = "대리참관 신청";
+    var SEND_TIMEOUT = 120000;
     var NOTE_DEFAULT = t(defaults.note);
     var NOTE_SENDING = t(defaults.sending);
     var NOTE_SLOW = t(defaults.slow);
@@ -495,7 +497,6 @@
     var emailCopy = $("#f-email-copy");
     var emailInput = $("#f-email");
     var submitting = false;
-    var nativeFallback = false;
     var slowTimer = null;
     var verySlowTimer = null;
 
@@ -549,7 +550,6 @@
     // 확인이 끝내 안 오면 버튼을 되돌리고 안내 링크를 띄운다(자동 재전송은 중복 접수 위험이 있어 하지 않는다)
     function submitFailed() {
       submitting = false;
-      nativeFallback = true;
       clearTimers();
       setSending(false);
       showNote(NOTE_ERROR, true);
@@ -567,41 +567,18 @@
         showFallbackLinks();
       }, 45000);
 
-      var opts = {
-        method: "POST",
-        mode: "cors",
-        credentials: "omit",
-        headers: {
-          // 두 헤더 모두 CORS 단순 요청 목록에 있어 preflight가 발생하지 않는다
-          "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-          "Accept": "application/json"
-        },
-        body: new URLSearchParams(fieldPairs()).toString()
-      };
-      var controller = (typeof AbortController === "function") ? new AbortController() : null;
-      var timer = setTimeout(function () { if (controller) controller.abort(); }, SEND_TIMEOUT);
-      if (controller) opts.signal = controller.signal;
+      var timer = setTimeout(function () { submitFailed(); }, SEND_TIMEOUT);
 
-      fetch(FS_AJAX, opts).then(function (res) {
-        return res.text().then(function (text) {
-          var data = null;
-          try { data = JSON.parse(text); } catch (err) { data = null; }
-          if (res.ok && data && (data.ok === true || String(data.success) === "true")) return true;
-          throw new Error("submit_failed");
-        });
-      }).then(function () {
+      Intake.sendForm(INTAKE_SITE, INTAKE_FORM, form).then(function (ok) {
         clearTimeout(timer);
-        goThanks();
-      }).catch(function () {
-        clearTimeout(timer);
-        submitFailed();
+        if (ok) goThanks();
+        else submitFailed();
       });
     }
 
     // 폼을 실제로 보내기 직전 상태로 되돌린다(뒤로가기·bfcache 복귀 포함)
     function resetFormState() {
       submitting = false;
-      nativeFallback = false;
       clearTimers();
       setSending(false);
       showNote(NOTE_DEFAULT, false);
@@ -618,15 +595,6 @@
       }
       // Formspree는 name="email" 필드의 주소를 알림 메일 Reply-To로 쓴다
       if (emailCopy && emailInput) emailCopy.value = emailInput.value.trim();
-
-      // 두 번째 시도는 브라우저 기본 전송(POST → thanks.html)으로 경로를 바꾼다
-      if (nativeFallback) {
-        if (submitting) { e.preventDefault(); return; }
-        submitting = true;
-        setSending(true);
-        showNote(NOTE_NATIVE, false);
-        return;
-      }
 
       e.preventDefault();
       if (submitting) return;

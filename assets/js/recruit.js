@@ -44,8 +44,10 @@
   var phoneInput = $("#r-phone");
   if (!form || !submitBtn) return;
 
-  var FS_AJAX = "https://formspree.io/f/mgayvzqz";
-  var SEND_TIMEOUT = 150000;
+  // 접수는 모든 홈페이지 공용 Google Apps Script 웹앱(../assets/js/intake.js)으로 보낸다
+  var INTAKE_SITE = "expomate-recruit";
+  var INTAKE_FORM = "코디·현지 통역 지원";
+  var SEND_TIMEOUT = 120000;
   var NOTE_DEFAULT = t("지원서를 확인한 뒤 개별로 연락드립니다. 지원만으로 근무가 확정되지는 않습니다.");
   var NOTE_SENDING = t("신청서를 보내는 중입니다. 창을 닫지 말아 주세요.");
   var NOTE_SLOW = t("전송이 평소보다 오래 걸리고 있습니다. 잠시만 더 기다려 주세요.");
@@ -58,7 +60,6 @@
   var emailCopy = $("#r-email-copy");
   var emailInput = $("#r-email");
   var submitting = false;
-  var nativeFallback = false;
   var slowTimer = null;
   var verySlowTimer = null;
 
@@ -110,7 +111,6 @@
 
   function submitFailed() {
     submitting = false;
-    nativeFallback = true;
     clearTimers();
     setSending(false);
     showNote(NOTE_ERROR, true);
@@ -128,33 +128,12 @@
       showFallbackLinks();
     }, 45000);
 
-    var controller = (typeof AbortController === "function") ? new AbortController() : null;
-    var timer = setTimeout(function () { if (controller) controller.abort(); }, SEND_TIMEOUT);
-    var opts = {
-      method: "POST",
-      mode: "cors",
-      credentials: "omit",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-        "Accept": "application/json"
-      },
-      body: new URLSearchParams(fieldPairs()).toString()
-    };
-    if (controller) opts.signal = controller.signal;
+    var timer = setTimeout(function () { submitFailed(); }, SEND_TIMEOUT);
 
-    fetch(FS_AJAX, opts).then(function (res) {
-      return res.text().then(function (text) {
-        var data = null;
-        try { data = JSON.parse(text); } catch (err) { data = null; }
-        if (res.ok && data && (data.ok === true || String(data.success) === "true")) return true;
-        throw new Error("submit_failed");
-      });
-    }).then(function () {
+    Intake.sendForm(INTAKE_SITE, INTAKE_FORM, form).then(function (ok) {
       clearTimeout(timer);
-      goThanks();
-    }).catch(function () {
-      clearTimeout(timer);
-      submitFailed();
+      if (ok) goThanks();
+      else submitFailed();
     });
   }
 
@@ -172,14 +151,6 @@
     }
     // Formspree는 name="email" 필드의 주소를 알림 메일 Reply-To로 쓴다
     if (emailCopy && emailInput) emailCopy.value = emailInput.value.trim();
-
-    if (nativeFallback) {
-      if (submitting) { e.preventDefault(); return; }
-      submitting = true;
-      setSending(true);
-      showNote(NOTE_NATIVE, false);
-      return;
-    }
 
     e.preventDefault();
     if (submitting) return;
@@ -210,7 +181,6 @@
   window.addEventListener("pageshow", function (e) {
     if (!e.persisted) return;
     submitting = false;
-    nativeFallback = false;
     clearTimers();
     setSending(false);
     showNote(NOTE_DEFAULT, false);
