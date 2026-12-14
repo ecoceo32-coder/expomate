@@ -154,6 +154,15 @@
 
     e.preventDefault();
     if (submitting) return;
+    // 스팸 봇(허니팟 값·페이지 로드 1.5초 내 초고속 제출)은 접수를 보내지 않고
+    // 봇에게는 정상 완료 화면만 보여 준다(사람이 쓴 신청서는 그대로 전송).
+    if (window.Intake && Intake.isBot && Intake.isBot(form)) {
+      submitting = true;
+      setSending(true);
+      showNote(NOTE_SENDING, false);
+      setTimeout(goThanks, 700);
+      return;
+    }
     submitByAjax();
   });
 

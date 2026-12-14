@@ -133,5 +133,49 @@
     return send(site, formName, collect(form, extra));
   }
 
-  w.Intake = { endpoint: ENDPOINT, collect: collect, send: send, sendForm: sendForm };
+  /* ---------------- 스팸 봇 차단 (허니팟 + 초고속 제출) ----------------
+     화면에 보이지 않는 허니팟 필드에 값이 차 있거나, 페이지가 뜬 뒤 1.5초 안에
+     자동 제출되면 사람이 쓴 신청서가 아니라고 보고, 실제 접수(Apps Script)를 부르지 않는다.
+     허니팟 필드 이름은 밑줄로 시작해 collect()가 보내지 않으므로 접수 내용에는 섞이지 않는다. */
+  var T0 = (w.performance && typeof w.performance.now === "function") ? w.performance.now() : new Date().getTime();
+  var MIN_FILL_MS = 1500;
+  var HONEY_SELECTOR = 'input[name="_gotcha"], input[name="_honey"], input[name="_hp"], [data-spam-trap]';
+
+  function nowMs() {
+    return (w.performance && typeof w.performance.now === "function") ? w.performance.now() : new Date().getTime();
+  }
+
+  function honeypotFilled(form) {
+    if (!form || !form.querySelectorAll) return false;
+    var els = form.querySelectorAll(HONEY_SELECTOR);
+    for (var i = 0; i < els.length; i++) {
+      if (clean(els[i].value)) return true;
+    }
+    return false;
+  }
+
+  // 빈 문자열이면 사람이 쓴 신청서, 값이 있으면 봇으로 본 이유(honeypot·too_fast)
+  function botReason(form) {
+    if (honeypotFilled(form)) return "honeypot";
+    if (nowMs() - T0 < MIN_FILL_MS) return "too_fast";
+    return "";
+  }
+
+  function isBot(form) {
+    var reason = botReason(form);
+    if (reason && w.console && w.console.info) {
+      w.console.info("[intake] 스팸으로 판단해 접수를 보내지 않습니다: " + reason);
+    }
+    return !!reason;
+  }
+
+  w.Intake = {
+    endpoint: ENDPOINT,
+    collect: collect,
+    send: send,
+    sendForm: sendForm,
+    isBot: isBot,
+    botReason: botReason,
+    minFillMs: MIN_FILL_MS
+  };
 })(window);
