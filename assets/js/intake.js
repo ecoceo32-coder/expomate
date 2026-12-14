@@ -39,6 +39,8 @@
       var name = el.name || "";
       if (!name || name.charAt(0) === "_") return;
       if (name === "site" || name === "form" || name === "page") return;
+      if (el.type === "hidden" && (name === "email" || name === "subject" || name === "_subject")) return;
+      if (el.type === "checkbox") return;
       if (el.type === "password" || el.type === "file" || el.type === "submit" || el.type === "button") return;
       if (el.type === "checkbox" && !el.checked) return;
       var val;
