@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Sat, 12 Dec 2026 19:40:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,16 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>대리참관 비용·세금계산서·환불 규정 정리</title>
+      <link>https://expomate.co.kr/blog/exhibition-invoice-refund/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/exhibition-invoice-refund/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <category>비용·정산</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>기본 30만 원·골드 50만 원·프리미엄 100만 원(1일 기준, VAT 별도)의 포함 범위와 VAT 포함 금액, 세금계산서 발행 절차, 결제 시점, 행사일 기준 환불 공제율(7일 전 전액, 6~3일 전 30%, 2~1일 전 50%, 당일·불참 환불 없음)을 정리했습니다.</description>
+    </item>
 
     <item>
       <title>상해 AGIBOT·AI MATRIX STORE로 본 피지컬 AI 현주소 — 해외 전시회 현장, 왜 직접 확인해야 할까</title>
