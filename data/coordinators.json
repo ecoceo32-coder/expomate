@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "note": "이름은 개인정보 보호를 위해 성 1자 + ** 로 표기. 연락처·이메일·생년월일·성별은 담지 않음.",
   "people": [
     {
@@ -482,6 +482,14 @@
       "years": "미상",
       "career": "뉴욕 Javits Center 한-영 부스·바이어 상담 통역(GNYDM 2026 한국관, COTERIE·NYCC B2B, K-Food·K-Beauty, HSPA), 상담일지 정리, 작업치료사(OTR/L)",
       "group": "us"
+    },
+    {
+      "name": "김**",
+      "region": "경기 안양",
+      "years": "6년",
+      "career": "한중·중한 동시통역 6년 이상, APEC 선전 프레스센터·G-FAIR KOREA 바이어 영접·2026 서울아트마켓 해외 귀빈 리에종, LG 창원공장 중국 엔지니어 교육 통역",
+      "group": "domestic",
+      "role": "코디·통역"
     }
   ]
 }
