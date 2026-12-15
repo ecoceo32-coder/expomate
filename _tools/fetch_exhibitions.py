@@ -8,6 +8,12 @@ data/exhibitions.json 을 만든다. 표준 라이브러리만 쓴다(Python 3.9
   python3 _tools/fetch_exhibitions.py --quick        # 국내 1개월·해외 1페이지만(연결 점검용)
   python3 _tools/fetch_exhibitions.py --only domestic
 
+종료 전시회 제외
+  실행 당일(KST) 기준으로 이미 끝난 전시회(end < 오늘)는 국내·해외 모두 목록에서 뺀다.
+  --only domestic/overseas 로 한쪽만 받을 때도 기존 파일에서 물려받는 반대쪽에 같은 필터를 건다.
+  단 data/global_top10_2027.json 에서 온 2027 글로벌 10대 전시회(source "ExpoMate" · id "GT10-")는
+  날짜와 상관없이 그대로 둔다.
+
 자료 출처
   1) 국내 — 한국전시산업진흥회(AKEI) 국내전시일정
      https://www.akei.or.kr/bbs/board.php?bo_table=schedule&searchYear=YYYY&searchMonth=MM
@@ -46,6 +52,32 @@ GEP_DETAIL_URL = "https://www.gep.or.kr/gept/ovrss/exbi/exbiInfo/exbiDetailMain.
 AKEI_DETAIL_URL = "https://www.akei.or.kr/bbs/board.php"
 GEP_PARTICIPANT_BUCKET = "4"   # GEP 규모 버킷: 1=10개 이하, 2=100개 이하, 3=1,000개 이하, 4=1,000개 초과
 MAX_PAGES = 12                 # 한 달 최대 페이지 수(안전 장치)
+KST = dt.timezone(dt.timedelta(hours=9))
+
+
+def kst_today():
+    """실행 당일(KST). 서버 시계가 UTC여도 새벽 실행에서 하루 밀리지 않게 한다."""
+    return dt.datetime.now(KST).date()
+
+
+def is_top10(e):
+    """수기 관리하는 2027 글로벌 10대 전시회 항목인지."""
+    return e.get("source") == "ExpoMate" or str(e.get("id", "")).startswith("GT10-")
+
+
+def drop_ended(items, today):
+    """end < today(KST) 인 종료 전시회를 뺀다. 10대 전시회와 종료일이 없는 항목은 그대로 둔다."""
+    t = today.isoformat()
+    kept, dropped = [], []
+    for e in items:
+        end = e.get("end") or ""
+        if end and end < t and not is_top10(e):
+            dropped.append(e)
+        else:
+            kept.append(e)
+    if dropped:
+        log(f"  · 종료 전시회 {len(dropped)}건 제외 (end < {t})")
+    return kept
 
 
 def log(*a):
@@ -205,7 +237,7 @@ def collect_domestic(today, months):
             continue
         seen[e["id"]] = e
     items = sorted(dedupe(seen.values()), key=lambda x: (x["start"], x["name"]))
-    return items
+    return drop_ended(items, today)
 
 
 # ---------------------------------------------------------------- GEP (해외)
@@ -307,7 +339,7 @@ def collect_overseas(today, months, quick=False):
         if e["end"] < today.isoformat():
             continue
         seen[e["id"]] = e
-    return sorted(dedupe(seen.values()), key=lambda x: (x["start"], x["name"]))
+    return drop_ended(sorted(dedupe(seen.values()), key=lambda x: (x["start"], x["name"])), today)
 
 
 # ------------------------------------------------- 2027 글로벌 10대 전시회 (수기 관리)
@@ -426,9 +458,11 @@ def apply_global_top10(overseas):
 
 def merge_top10_into(path):
     """이미 있는 exhibitions.json 에 10대 전시회만 다시 합친다(--top10-only)."""
+    today = kst_today()
     with open(path, encoding="utf-8") as f:
         payload = json.load(f)
-    overseas = payload.get("overseas") or []
+    payload["domestic"] = drop_ended(payload.get("domestic") or [], today)
+    overseas = drop_ended(payload.get("overseas") or [], today)
     # 이전 실행에서 넣은 항목은 지우고 다시 계산한다(중복 방지)
     overseas = [e for e in overseas if not (e.get("source") == "ExpoMate" or e.get("id", "").startswith("GT10-"))]
     for e in overseas:
@@ -440,6 +474,7 @@ def merge_top10_into(path):
     if ranked:
         payload["global_top10"] = ranked
     counts = payload.setdefault("counts", {})
+    counts["domestic"] = len(payload["domestic"])
     counts["overseas"] = len(overseas)
     counts["total"] = counts.get("domestic", 0) + len(overseas)
     if ranked:
@@ -467,7 +502,7 @@ def main():
         merge_top10_into(args.out)
         return
 
-    today = dt.date.today()
+    today = kst_today()
     months = args.months
     domestic, overseas = [], []
 
@@ -489,9 +524,9 @@ def main():
         log(f"  → {len(overseas)}건")
 
     if args.only == "domestic":
-        overseas = prev.get("overseas", [])
+        overseas = drop_ended(prev.get("overseas", []), today)
     elif args.only == "overseas":
-        domestic = prev.get("domestic", [])
+        domestic = drop_ended(prev.get("domestic", []), today)
 
     # 지난 실행에서 합친 10대 전시회 항목을 먼저 걷어내고 새로 합친다
     overseas = [e for e in overseas if not (e.get("source") == "ExpoMate" or e.get("id", "").startswith("GT10-"))]
@@ -500,6 +535,9 @@ def main():
         e.pop("verified_on", None)
     overseas, top10 = apply_global_top10(overseas)
     overseas.sort(key=lambda x: (x.get("start") or "", x.get("name") or ""))
+    # 마지막 안전장치: 10대 전시회를 합친 뒤에도 종료된 전시회는 남기지 않는다
+    domestic = drop_ended(domestic, today)
+    overseas = drop_ended(overseas, today)
 
     payload = {
         "updated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds"),

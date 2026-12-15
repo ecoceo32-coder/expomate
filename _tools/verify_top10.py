@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """verify_top10.py — 「2027 글로벌 10대 전시회」 검증
 
-1) 데이터: data/global_top10_2027.json 10건, 공식 일정·홈페이지, exhibitions.json 반영·카운트·중복 없음
+1) 데이터: data/global_top10_2027.json 10건, 공식 일정·홈페이지, exhibitions.json 반영·카운트·중복 없음,
+   종료 전시회(end < 오늘 KST) 없음
 2) 브라우저: /exhibitions/ 와 / 의 10대 전시회 카드 10건, 데스크톱·모바일 레이아웃, 콘솔 에러 0건,
    카드 → 신청서 자동 입력, 이모지·전화번호 없음
 3) 스크린샷: shots/top10-*.png
@@ -9,6 +10,7 @@
 표준 라이브러리 + playwright 만 쓴다. 서버는 이 폴더를 8782 포트로 띄운다.
 """
 
+import datetime as dt
 import functools
 import json
 import os
@@ -74,6 +76,12 @@ check("exhibitions.json counts 정합", c["domestic"] == len(db["domestic"])
       and c["overseas"] == len(db["overseas"]) and c["total"] == c["domestic"] + c["overseas"],
       c)
 check("exhibitions.json global_top10 10건", len(db.get("global_top10") or []) == 10, len(db.get("global_top10") or []))
+# 종료 전시회 필터: 실행 당일(KST) 기준 end < 오늘 인 항목은 없어야 한다(2027 10대 전시회는 제외)
+TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+ended = [e["name"] for e in (db["domestic"] + db["overseas"])
+         if (e.get("end") or "") and e["end"] < TODAY
+         and not (e.get("source") == "ExpoMate" or str(e.get("id", "")).startswith("GT10-"))]
+check(f"종료 전시회 없음(end < {TODAY})", not ended, ended[:5])
 feat = [e for e in db["overseas"] if e.get("featured")]
 check("해외 목록에 10대 전시회 반영", len(feat) >= 10, len(feat))
 check("10대 전시회 해외 항목 홈페이지", all(e.get("homepage") for e in feat),

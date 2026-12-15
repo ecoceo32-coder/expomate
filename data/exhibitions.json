@@ -1,13 +1,13 @@
 {
  "updated_at": "2026-12-14T03:07:23+09:00",
  "period": {
-  "from": "2026-12-14",
+  "from": "2026-12-15",
   "to": "2027-12-01"
  },
  "counts": {
-  "domestic": 237,
+  "domestic": 236,
   "overseas": 310,
-  "total": 547,
+  "total": 546,
   "global_top10": 10
  },
  "sources": [
@@ -27,21 +27,6 @@
   }
  ],
  "domestic": [
-  {
-   "id": "AKEI-105312",
-   "name": "2026광주밀리언쇼",
-   "name_en": "2026 Gwangju Million Show",
-   "name_short": "2026 Gwangju Million Show",
-   "start": "2026-12-11",
-   "end": "2026-12-14",
-   "venue": "김대중컨벤션센터(KDJ Center)",
-   "host": "주식회사 마이스좋은공간",
-   "field": "농수축산/식음료",
-   "homepage": "http://www.millionshow.kr/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105312"
-  },
   {
    "id": "AKEI-104945",
    "name": "2026 공예트렌드페어",
