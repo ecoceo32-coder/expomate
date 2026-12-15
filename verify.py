@@ -110,7 +110,8 @@ with sync_playwright() as p:
     check("CES prices 10만/150/200", ces["amounts"] == ["100,000", "1,500,000", "2,000,000"], ces["amounts"])
     check("CES categories 8", len(ces["cats"]) == 8, ces["cats"])
     check("CES new categories", "에너지·기후테크·배터리" in ces["cats"] and "반도체·컴퓨팅·보안" in ces["cats"], ces["cats"])
-    check("CES four plans", ces["plans"] == ["리포트", "라이트", "스탠다드", "풀패키지"], ces["plans"])
+    check("CES plans 3 + report link", ces["plans"] == ["라이트", "스탠다드", "풀패키지"] and
+          bool(page.query_selector('.ces-plan a[href*="smartstore"]')), ces["plans"])
     rep = page.evaluate("""() => ({
         first: document.querySelector('.ces-plan').getAttribute('class'),
         title: document.querySelector('.ces-plan h3').innerText.trim(),
@@ -161,10 +162,12 @@ with sync_playwright() as p:
     check("CES other field shows input", "직접 입력" in st["cat"] and st["etc"], st)
     page.fill("#f-category-etc", "기후테크")
 
-    page.click('[data-ces-plan="리포트"]')
-    page.wait_for_timeout(900)
-    st = page.evaluate("""() => ({expo: document.querySelector('#f-expo').value, pkg: document.querySelector('#f-package').value, cat: document.querySelector('#f-category').value})""")
-    check("report plan fills form", st["expo"] == "CES 2027" and "현장 리포트" in st["pkg"] and "10만원" in st["pkg"], st)
+    # 현장 리포트는 사전예약 버튼 대신 스마트스토어 결제 링크다(2026-12-13 변경)
+    rep_link = page.evaluate("""() => {
+        const a = document.querySelector('.ces-plan a[href*="smartstore"]');
+        return {href: a ? a.getAttribute('href') : '', text: a ? a.innerText.replace(/\\s+/g,' ').trim() : ''};
+    }""")
+    check("report card links smartstore", "13934725774" in rep_link["href"] and "결제" in rep_link["text"], rep_link)
 
     page.click('[data-ces-plan="스탠다드"]')
     page.wait_for_timeout(900)

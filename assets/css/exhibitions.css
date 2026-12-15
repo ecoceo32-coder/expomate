@@ -346,3 +346,65 @@
   .ex-cta .ex-cta-actions .btn { flex: 1 1 100%; }
   .ex-meta dt { flex-basis: 44px; }
 }
+
+/* ---------- 2027 글로벌 10대 전시회 ---------- */
+.ex-featured {
+  padding: 48px 0 44px;
+  background:
+    radial-gradient(680px 320px at 100% 0%, #eef4ff 0%, rgba(238, 244, 255, 0) 62%),
+    #fff;
+  border-bottom: 1px solid var(--line-soft);
+}
+.gt10-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+.gt10-head .eyebrow { margin-bottom: 10px; }
+.gt10-head h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.32;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.gt10-sub {
+  margin-top: 12px;
+  max-width: 52em;
+  font-size: .92rem;
+  line-height: 1.75;
+  color: var(--slate);
+}
+.gt10-side {
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.gt10-side-k { font-size: .72rem; font-weight: 700; color: var(--muted); letter-spacing: .01em; }
+.gt10-side-v { font-size: .84rem; font-weight: 700; color: var(--ink-2); line-height: 1.5; }
+.gt10-side-v + .gt10-side-k { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.gt10-card .gt10-rank { flex: 0 0 auto; }
+.gt10-note { margin-top: 22px; font-size: .78rem; line-height: 1.7; color: var(--muted); }
+
+@media (max-width: 1080px) {
+  .gt10-head { grid-template-columns: 1fr; }
+  .gt10-side { max-width: 420px; }
+}
+
+@media (max-width: 720px) {
+  .ex-featured { padding: 34px 0 32px; }
+  .gt10-sub { font-size: .88rem; }
+  .gt10-side { max-width: none; }
+}
+
+/* 순위 배지가 붙은 카드 상단 */
+.ex-card-top.has-rank { justify-content: flex-start; }
+.ex-card-top.has-rank .ex-tags { margin-left: auto; }
+
+/* 10대 카드: 신청 버튼과 홈페이지 링크 위치를 카드마다 같게 */
+.gt10-card .ex-actions { flex-direction: column; align-items: stretch; gap: 6px; }
+.gt10-card .ex-actions .btn { flex: 0 0 auto; }
+.gt10-card .ex-src { text-align: left; }

@@ -1,0 +1,312 @@
+{
+  "title": "2027 글로벌 10대 전시회",
+  "updated_at": "2026-12-15",
+  "verified_on": "2026-12-15",
+  "note": "주최 측 공식 홈페이지에서 2026-12-15에 확인한 일정·장소·주최입니다. 주최 측 사정으로 바뀔 수 있으니 방문 전 공식 홈페이지를 다시 확인해 주세요. 이 파일은 주간 자동 갱신(data/exhibitions.json 재생성)과 별도로 보관되며, _tools/fetch_exhibitions.py 가 이 파일을 읽어 exhibitions.json 의 global_top10 항목을 만들고 해외 목록의 해당 전시회에 공식 홈페이지·주최를 채웁니다.",
+  "items": [
+    {
+      "rank": 1,
+      "id": "GT10-2027-01",
+      "name": "CES 2027",
+      "name_en": "CES 2027",
+      "start": "2027-01-06",
+      "end": "2027-01-09",
+      "sessions": [],
+      "country": "미국",
+      "city": "라스베이거스",
+      "venue": "미국 · 라스베이거스",
+      "field": "IT·AI·가전",
+      "host": "미국소비자기술협회(CTA)",
+      "homepage": "https://www.ces.tech/",
+      "homepage_label": "ces.tech",
+      "desc": "세계 최대 소비자 가전·IT 전시회. 2027년 1월 6일부터 9일까지 라스베이거스 컨벤션센터 일대에서 열리고, 미디어데이는 1월 4~5일입니다.",
+      "match": {
+        "any": [
+          {
+            "name_en_regex": "^\\s*CES\\s*$",
+            "date_from": "2027-01-06",
+            "date_to": "2027-01-06"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "id": "GT10-2027-02",
+      "name": "MWC Barcelona 2027",
+      "name_en": "MWC Barcelona 2027",
+      "start": "2027-03-01",
+      "end": "2027-03-04",
+      "sessions": [],
+      "country": "스페인",
+      "city": "바르셀로나",
+      "venue": "스페인 · 바르셀로나",
+      "field": "모바일·통신·AI",
+      "host": "세계이동통신사업자협회(GSMA)",
+      "homepage": "https://www.mwcbarcelona.com/",
+      "homepage_label": "mwcbarcelona.com",
+      "desc": "세계 최대 연결성(통신) 전시회. 2027년 3월 1일부터 4일까지 바르셀로나 피라 그란 비아에서 열립니다.",
+      "match": {
+        "any": [
+          {
+            "name_en_regex": "\\bMWC\\b"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "id": "GT10-2027-03",
+      "name": "CIFF Guangzhou 2027 (제59회)",
+      "name_en": "China International Furniture Fair Guangzhou 2027",
+      "start": "2027-03-18",
+      "end": "2027-03-31",
+      "sessions": [
+        {
+          "phase": "1기",
+          "start": "2027-03-18",
+          "end": "2027-03-21",
+          "note": "홈퍼니처·홈데코·아웃도어"
+        },
+        {
+          "phase": "2기",
+          "start": "2027-03-28",
+          "end": "2027-03-31",
+          "note": "오피스·상업공간, CIFM/interzum"
+        }
+      ],
+      "country": "중국",
+      "city": "광저우",
+      "venue": "중국 · 광저우 파저우",
+      "field": "가구·인테리어",
+      "host": "중국가구협회·중국대외무역중심(그룹)",
+      "homepage": "https://www.ciff-gz.com/",
+      "homepage_label": "ciff-gz.com",
+      "desc": "세계 최대 홈퍼니처 전시회로 2027년 30주년입니다. 1기 3월 18~21일 홈퍼니처·홈데코·아웃도어, 2기 3월 28~31일 오피스·상업공간과 CIFM/interzum guangzhou로 나뉩니다.",
+      "match": {
+        "any": [
+          {
+            "name_regex": "가구",
+            "city": "광저우",
+            "date_from": "2027-03-18",
+            "date_to": "2027-03-21"
+          },
+          {
+            "name_regex": "가구",
+            "city": "광저우",
+            "date_from": "2027-03-28",
+            "date_to": "2027-03-31"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "id": "GT10-2027-04",
+      "name": "Hannover Messe 2027",
+      "name_en": "HANNOVER MESSE 2027",
+      "start": "2027-04-05",
+      "end": "2027-04-08",
+      "sessions": [],
+      "country": "독일",
+      "city": "하노버",
+      "venue": "독일 · 하노버",
+      "field": "산업·자동화·에너지",
+      "host": "도이체 메쎄(Deutsche Messe AG)",
+      "homepage": "https://www.hannovermesse.de/en/",
+      "homepage_label": "hannovermesse.de",
+      "desc": "세계 최대 산업기술 박람회. 2027년 4월 5일부터 8일까지 하노버 메쎄겔렌데에서 열리고, 자동화·에너지·디지털 산업 솔루션이 한자리에 모입니다.",
+      "match": {
+        "any": [
+          {
+            "name_en_regex": "hannover\\s*messe"
+          },
+          {
+            "name_regex": "하노버"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 5,
+      "id": "GT10-2027-05",
+      "name": "CHINAPLAS 2027 (제39회)",
+      "name_en": "CHINAPLAS 2027",
+      "start": "2027-04-13",
+      "end": "2027-04-16",
+      "sessions": [],
+      "country": "중국",
+      "city": "선전",
+      "venue": "중국 · 선전",
+      "field": "플라스틱·고무·소재",
+      "host": "아드세일 전람(Adsale Exhibition Services)",
+      "homepage": "https://www.chinaplasonline.com/",
+      "homepage_label": "chinaplasonline.com",
+      "desc": "세계 최대 플라스틱·고무 산업 전시회. 2027년 4월 13일부터 16일까지 선전월드전시컨벤션센터(바오안)에서 열리고, 전시 면적 39만 제곱미터에 4,700여 개사가 참가합니다.",
+      "match": {
+        "any": [
+          {
+            "name_en_regex": "^\\s*chinaplas\\s*$",
+            "date_from": "2027-04-13",
+            "date_to": "2027-04-13"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 6,
+      "id": "GT10-2027-06",
+      "name": "캔톤페어 제141회 (2027 춘계)",
+      "name_en": "Canton Fair 141st session",
+      "start": "2027-04-15",
+      "end": "2027-05-05",
+      "sessions": [
+        {
+          "phase": "1기",
+          "start": "2027-04-15",
+          "end": "2027-04-19",
+          "note": "가전·전자·기계·신에너지"
+        },
+        {
+          "phase": "2기",
+          "start": "2027-04-23",
+          "end": "2027-04-27",
+          "note": "생활용품·선물·건축자재·가구"
+        },
+        {
+          "phase": "3기",
+          "start": "2027-05-01",
+          "end": "2027-05-05",
+          "note": "의류·섬유·식품·의료기기·완구"
+        }
+      ],
+      "country": "중국",
+      "city": "광저우",
+      "venue": "중국 · 광저우 파저우",
+      "field": "종합 무역",
+      "host": "중국 상무부·광둥성 인민정부 (주관 중국대외무역중심)",
+      "homepage": "https://www.cantonfair.org.cn/",
+      "homepage_label": "cantonfair.org.cn",
+      "desc": "중국 최대 종합 무역 박람회. 2027년 4월 15일부터 5월 5일까지 3기로 나뉘어 열리고, 기수별로 가전·생활용품·의류·식품 등 품목이 달라집니다.",
+      "match": {
+        "any": [
+          {
+            "name_en_regex": "cantonfair",
+            "date_from": "2027-04-15",
+            "date_to": "2027-04-27"
+          }
+        ]
+      },
+      "extra_sessions": [
+        {
+          "name": "2027 중국 광저우 춘계 수출입 상품 교역 전시회 (3기)",
+          "name_en": "CANTONFAIR",
+          "start": "2027-05-01",
+          "end": "2027-05-05",
+          "phase": "3기"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "GT10-2027-07",
+      "name": "IFA Berlin 2027",
+      "name_en": "IFA Berlin 2027",
+      "start": "2027-09-03",
+      "end": "2027-09-07",
+      "sessions": [],
+      "country": "독일",
+      "city": "베를린",
+      "venue": "독일 · 베를린",
+      "field": "가전·컨슈머테크",
+      "host": "독일 엔터테인먼트전자협회(gfu)·메쎄 베를린",
+      "homepage": "https://www.ifa-berlin.com/",
+      "homepage_label": "ifa-berlin.com",
+      "desc": "유럽 최대 가전·컨슈머테크 전시회. 2027년 9월 3일부터 7일까지 메쎄 베를린에서 열리고, B2B 소싱 행사 IFA Global Markets는 9월 4~6일 STATION-Berlin에서 따로 열립니다.",
+      "match": {
+        "any": [
+          {
+            "name_en_regex": "^\\s*IFA\\s*$"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 8,
+      "id": "GT10-2027-08",
+      "name": "Anuga 2027",
+      "name_en": "Anuga 2027",
+      "start": "2027-10-09",
+      "end": "2027-10-13",
+      "sessions": [],
+      "country": "독일",
+      "city": "쾰른",
+      "venue": "독일 · 쾰른",
+      "field": "식품·음료",
+      "host": "쾰른메쎄(Koelnmesse)",
+      "homepage": "https://www.anuga.com/",
+      "homepage_label": "anuga.com",
+      "desc": "세계 최대 식품·음료 전시회로 격년 개최입니다. 2027년 10월 9일부터 13일까지 쾰른메쎄에서 열립니다.",
+      "match": {
+        "any": [
+          {
+            "name_en_regex": "anuga"
+          },
+          {
+            "name_regex": "아누가"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 9,
+      "id": "GT10-2027-09",
+      "name": "CIIE 2027 (제10회 중국국제수입박람회)",
+      "name_en": "China International Import Expo 2027",
+      "start": "2027-11-05",
+      "end": "2027-11-10",
+      "sessions": [],
+      "country": "중국",
+      "city": "상하이",
+      "venue": "중국 · 상하이",
+      "field": "종합 수입·소비재·테크",
+      "host": "중국 상무부·상하이시 인민정부",
+      "homepage": "https://www.ciie.org/zbh/en/",
+      "homepage_label": "ciie.org",
+      "desc": "중국이 수입 확대를 위해 여는 국가급 박람회로 2027년 제10회입니다. 11월 5일부터 10일까지 국가전시컨벤션센터(상하이)에서 열립니다.",
+      "match": {
+        "any": [
+          {
+            "name_en_regex": "^\\s*CIIE\\s*$",
+            "date_from": "2027-11-05",
+            "date_to": "2027-11-05"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 10,
+      "id": "GT10-2027-10",
+      "name": "MEDICA 2027",
+      "name_en": "MEDICA 2027",
+      "start": "2027-11-15",
+      "end": "2027-11-18",
+      "sessions": [],
+      "country": "독일",
+      "city": "뒤셀도르프",
+      "venue": "독일 · 뒤셀도르프",
+      "field": "의료기기·헬스케어",
+      "host": "메쎄 뒤셀도르프(Messe Düsseldorf)",
+      "homepage": "https://www.medica-tradefair.com/",
+      "homepage_label": "medica-tradefair.com",
+      "desc": "세계 최대 의료기기·헬스케어 전시회. 2027년 11월 15일부터 18일까지 뒤셀도르프 전시장에서 열리고, 부품·소재 전시회 COMPAMED가 함께 열립니다.",
+      "match": {
+        "any": [
+          {
+            "name_en_regex": "^\\s*MEDICA\\s*$"
+          }
+        ]
+      }
+    }
+  ]
+}

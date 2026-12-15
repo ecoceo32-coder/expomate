@@ -36,6 +36,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 OUT_PATH = os.path.join(ROOT, "data", "exhibitions.json")
+TOP10_PATH = os.path.join(ROOT, "data", "global_top10_2027.json")
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
@@ -309,6 +310,147 @@ def collect_overseas(today, months, quick=False):
     return sorted(dedupe(seen.values()), key=lambda x: (x["start"], x["name"]))
 
 
+# ------------------------------------------------- 2027 글로벌 10대 전시회 (수기 관리)
+# 주간 갱신이 exhibitions.json 을 통째로 다시 만들기 때문에, 손으로 채운 10대 전시회는
+# data/global_top10_2027.json 에 따로 두고 여기서 합친다. 이 파일이 없거나 깨져도
+# 수집은 그대로 끝나야 한다(합치기만 건너뛴다).
+
+def load_global_top10(path=TOP10_PATH):
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        items = [x for x in (data.get("items") or []) if x.get("name") and x.get("start")]
+        return data, items
+    except FileNotFoundError:
+        log(f"  · 10대 전시회 파일 없음: {path}")
+    except Exception as e:  # noqa: BLE001
+        log(f"  ! 10대 전시회 파일을 읽지 못했습니다: {e}")
+    return {}, []
+
+
+def rule_hits(e, rule):
+    """10대 전시회 항목의 매칭 규칙 하나를 기존 해외 전시회에 적용한다."""
+    name = e.get("name") or ""
+    name_en = e.get("name_en") or ""
+    if rule.get("name_en_regex") and not re.search(rule["name_en_regex"], name_en, re.I):
+        return False
+    if rule.get("name_regex") and not re.search(rule["name_regex"], name):
+        return False
+    if rule.get("city") and rule["city"] not in (e.get("city") or ""):
+        return False
+    if rule.get("date_from") and (e.get("start") or "") < rule["date_from"]:
+        return False
+    if rule.get("date_to") and (e.get("start") or "") > rule["date_to"]:
+        return False
+    return True
+
+
+def item_hits(e, cur):
+    rules = ((cur.get("match") or {}).get("any")) or []
+    return any(rule_hits(e, r) for r in rules)
+
+
+def top10_record(cur, rank_label=None):
+    """신규로 넣을 때 쓰는 레코드. 기존 해외 전시회와 같은 모양을 맞춘다."""
+    return {
+        "id": cur["id"],
+        "name": cur["name"],
+        "name_en": cur.get("name_en") or "",
+        "name_short": "",
+        "start": cur["start"],
+        "end": cur["end"],
+        "venue": cur.get("venue") or " · ".join(x for x in [cur.get("country"), cur.get("city")] if x),
+        "country": cur.get("country") or "",
+        "city": cur.get("city") or "",
+        "host": cur.get("host") or "",
+        "field": cur.get("field") or "",
+        "item": "",
+        "desc": cur.get("desc") or "",
+        "exhibitors": None,
+        "visitors": None,
+        "ufi": False,
+        "homepage": cur.get("homepage") or "",
+        "source": "ExpoMate",
+        "source_name": "주최 측 공식 홈페이지",
+        "source_url": cur.get("homepage") or "",
+        "featured": {
+            "rank": cur.get("rank"),
+            "label": "2027 글로벌 10대 전시회",
+            "phase": rank_label or (cur.get("sessions") or [{}])[0].get("phase", ""),
+        },
+        "verified_on": cur.get("verified_on") or "2026-12-15",
+    }
+
+
+def apply_global_top10(overseas):
+    """기존 해외 목록에 10대 전시회 정보를 채우고, 없던 전시회는 넣는다."""
+    meta, items = load_global_top10()
+    if not items:
+        return overseas, []
+    ranked, added = [], 0
+    for cur in items:
+        hits = [e for e in overseas if item_hits(e, cur)]
+        for e in hits:
+            if not e.get("homepage"):
+                e["homepage"] = cur.get("homepage") or ""
+            if not e.get("host"):
+                e["host"] = cur.get("host") or ""
+            if not e.get("field"):
+                e["field"] = cur.get("field") or ""
+            if not e.get("name_en"):
+                e["name_en"] = cur.get("name_en") or ""
+            e["featured"] = {"rank": cur.get("rank"), "label": "2027 글로벌 10대 전시회"}
+            e["verified_on"] = cur.get("verified_on") or meta.get("verified_on") or ""
+        if not hits:
+            overseas.append(top10_record(cur))
+            added += 1
+        for extra in cur.get("extra_sessions") or []:
+            dup = any(
+                (e.get("name_en") or "").upper() == (extra.get("name_en") or "").upper()
+                and e.get("start") == extra.get("start")
+                for e in overseas
+            )
+            if dup:
+                continue
+            rec = top10_record({**cur, **extra, "id": f"{cur['id']}-{extra.get('phase', 'x')}"}, extra.get("phase"))
+            overseas.append(rec)
+            added += 1
+        rec = {k: cur.get(k) for k in (
+            "rank", "id", "name", "name_en", "start", "end", "sessions", "country", "city",
+            "venue", "field", "host", "homepage", "homepage_label", "desc")}
+        rec["matched_ids"] = [e.get("id") for e in hits]
+        ranked.append(rec)
+    log(f"  · 10대 전시회 {len(ranked)}건 반영(신규 {added}건 추가)")
+    return overseas, ranked
+
+
+def merge_top10_into(path):
+    """이미 있는 exhibitions.json 에 10대 전시회만 다시 합친다(--top10-only)."""
+    with open(path, encoding="utf-8") as f:
+        payload = json.load(f)
+    overseas = payload.get("overseas") or []
+    # 이전 실행에서 넣은 항목은 지우고 다시 계산한다(중복 방지)
+    overseas = [e for e in overseas if not (e.get("source") == "ExpoMate" or e.get("id", "").startswith("GT10-"))]
+    for e in overseas:
+        e.pop("featured", None)
+        e.pop("verified_on", None)
+    overseas, ranked = apply_global_top10(overseas)
+    overseas.sort(key=lambda x: (x.get("start") or "", x.get("name") or ""))
+    payload["overseas"] = overseas
+    if ranked:
+        payload["global_top10"] = ranked
+    counts = payload.setdefault("counts", {})
+    counts["overseas"] = len(overseas)
+    counts["total"] = counts.get("domestic", 0) + len(overseas)
+    if ranked:
+        counts["global_top10"] = len(ranked)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+    log(f"저장: {path} · 해외 {len(overseas)}건 / 10대 전시회 {len(ranked)}건")
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -317,7 +459,13 @@ def main():
     ap.add_argument("--only", choices=["domestic", "overseas"], help="한쪽만 수집")
     ap.add_argument("--quick", action="store_true", help="연결 점검용 소량 수집")
     ap.add_argument("--out", default=OUT_PATH)
+    ap.add_argument("--top10-only", action="store_true",
+                    help="수집 없이 기존 exhibitions.json 에 10대 전시회만 다시 합친다")
     args = ap.parse_args()
+
+    if args.top10_only:
+        merge_top10_into(args.out)
+        return
 
     today = dt.date.today()
     months = args.months
@@ -345,6 +493,14 @@ def main():
     elif args.only == "overseas":
         domestic = prev.get("domestic", [])
 
+    # 지난 실행에서 합친 10대 전시회 항목을 먼저 걷어내고 새로 합친다
+    overseas = [e for e in overseas if not (e.get("source") == "ExpoMate" or e.get("id", "").startswith("GT10-"))]
+    for e in overseas:
+        e.pop("featured", None)
+        e.pop("verified_on", None)
+    overseas, top10 = apply_global_top10(overseas)
+    overseas.sort(key=lambda x: (x.get("start") or "", x.get("name") or ""))
+
     payload = {
         "updated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds"),
         "period": {
@@ -352,7 +508,8 @@ def main():
             "to": dt.date(today.year + (today.month - 1 + months) // 12,
                           (today.month - 1 + months) % 12 + 1, 1).isoformat(),
         },
-        "counts": {"domestic": len(domestic), "overseas": len(overseas), "total": len(domestic) + len(overseas)},
+        "counts": {"domestic": len(domestic), "overseas": len(overseas), "total": len(domestic) + len(overseas),
+                   "global_top10": len(top10)},
         "sources": [
             {"id": "AKEI", "name": "한국전시산업진흥회 AKEI", "name_en": "Association of Korean Exhibition Industries",
              "url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule",
@@ -361,8 +518,15 @@ def main():
              "url": "https://www.gep.or.kr/gept/ovrss/exbi/exbiInfo/allExbiList.do",
              "note": "해외전시회 목록 API. 참가업체 1,000개 초과 규모(대형 전시회)만 수집."},
         ],
+        "global_top10_source": {
+            "id": "ExpoMate",
+            "name": "2027 글로벌 10대 전시회 (수기 관리)",
+            "file": "data/global_top10_2027.json",
+            "note": "주최 측 공식 홈페이지에서 확인한 10대 전시회. 주간 갱신이 지우지 않도록 별도 파일에 두고 합친다.",
+        },
         "domestic": domestic,
         "overseas": overseas,
+        "global_top10": top10,
     }
 
     os.makedirs(os.path.dirname(args.out), exist_ok=True)

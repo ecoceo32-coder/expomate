@@ -103,7 +103,8 @@ python3 shots.py     # 데스크톱 1280 / 모바일 390 스크린샷
 | 구성 | 파일 |
 |---|---|
 | 화면 | `exhibitions/index.html`, `assets/css/exhibitions.css`, `assets/js/exhibitions.js` |
-| 데이터 | `data/exhibitions.json` (국내 `domestic`, 해외 `overseas`, `updated_at`, `sources`) |
+| 데이터 | `data/exhibitions.json` (국내 `domestic`, 해외 `overseas`, `global_top10`, `updated_at`, `sources`) |
+| 10대 전시회 | `data/global_top10_2027.json` (수기 관리) → `_tools/build_top10.py` |
 | 수집 | `_tools/fetch_exhibitions.py` |
 | 자동 갱신 | `.github/workflows/update-exhibitions.yml` (매주 월요일 03:00 KST, 수동 실행 가능) |
 
@@ -115,4 +116,18 @@ python3 shots.py     # 데스크톱 1280 / 모바일 390 스크린샷
 python3 _tools/fetch_exhibitions.py            # 오늘부터 12개월
 python3 _tools/fetch_exhibitions.py --quick    # 연결 점검(국내 1개월·해외 1페이지)
 python3 _tools/fetch_exhibitions.py --only overseas
+```
+
+### 2027 글로벌 10대 전시회 (수기 관리, 주간 갱신과 분리)
+
+2027년 세계 10대 전시회는 주최 측 공식 홈페이지에서 확인한 값이라 자동 수집에 맡기지 않습니다. `data/global_top10_2027.json`에 두고, 수집기가 이 파일을 읽어 `exhibitions.json`에 합칩니다. 그래서 주간 갱신이 돌아도 지워지지 않습니다.
+
+- 합치는 방식: 해외 목록에서 같은 전시회(CES·Hannover Messe·CHINAPLAS·캔톤페어 1·2기·CIIE·CIFF 두 기간)를 찾아 비어 있던 공식 홈페이지·주최·분야를 채우고, 없던 전시회(MWC Barcelona·CIFF·IFA·Anuga·MEDICA·캔톤페어 3기)는 `source: "ExpoMate"`로 새로 넣습니다. `featured`(순위)가 붙은 항목이 10대 전시회입니다.
+- 문구·일정을 바꿀 때:
+
+```bash
+python3 _tools/build_top10.py          # 두 페이지의 GT10:START~END 사이 재생성
+python3 _tools/build_top10.py --check  # 최신인지 확인
+python3 _tools/fetch_exhibitions.py --top10-only   # DB만 다시 합치기(수집 없음)
+python3 _tools/verify_top10.py         # 10건 노출·카운트·중복·레이아웃 검증
 ```

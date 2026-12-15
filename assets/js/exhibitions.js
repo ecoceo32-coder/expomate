@@ -189,10 +189,14 @@
     if (item.field) meta.push("<div><dt>" + esc(t("분야")) + "</dt><dd>" + esc(item.field) + "</dd></div>");
     if (item.host) meta.push("<div><dt>" + esc(t("주최")) + "</dt><dd>" + esc(item.host) + "</dd></div>");
 
-    var srcLabel = item.source === "AKEI" ? t("AKEI 원문") : t("GEP 원문");
+    var srcLabel = item.source === "AKEI" ? t("AKEI 원문") : (item.source === "ExpoMate" ? t("공식 홈페이지") : t("GEP 원문"));
+    var rank = (item.featured && item.featured.rank)
+      ? '<span class="gt10-rank" aria-label="' + esc(t("2027 글로벌 10대 전시회")) + ' ' + esc(item.featured.rank) + '">' + esc(item.featured.rank) + "</span>"
+      : "";
     return '<article class="ex-card">' +
-      '<div class="ex-card-top">' +
+      '<div class="ex-card-top' + (rank ? " has-rank" : "") + '">' +
         '<span class="ex-status ' + st.cls + '">' + (st.live ? '<span class="pulse" aria-hidden="true"></span>' : "") + esc(st.text) + "</span>" +
+        rank +
         '<div class="ex-tags">' + tags.join("") + "</div>" +
       "</div>" +
       "<h3>" + esc(titleOf(item)) + "</h3>" +
@@ -203,6 +207,9 @@
         '<a class="btn btn-primary btn-sm" href="' + applyHref(item) + '">' + esc(t("대리참관 신청")) + "</a>" +
         '<a class="btn btn-ghost btn-sm" href="../recruit/">' + esc(t("통역·코디 지원")) + "</a>" +
         '<a class="ex-src" href="' + esc(item.source_url) + '" target="_blank" rel="noopener">' + esc(srcLabel) + " ↗</a>" +
+        (item.homepage && item.homepage !== item.source_url
+          ? '<a class="ex-src" href="' + esc(item.homepage) + '" target="_blank" rel="noopener">' + esc(t("공식 홈페이지")) + " ↗</a>"
+          : "") +
       "</div>" +
       "</article>";
   }

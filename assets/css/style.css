@@ -1045,6 +1045,72 @@ input[type="range"]::-moz-range-thumb {
 .expo-cta:hover span { transform: translateX(4px); }
 .schedule-note { margin-top: 22px; font-size: .78rem; color: var(--muted); }
 
+/* ---------- 2027 글로벌 10대 전시회 ---------- */
+.gt10-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: #fff;
+  font-size: .84rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.section-top10 { background: #fff; border-top: 1px solid var(--line-soft); }
+.gt10-home-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+.gt10-home-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+.gt10-home-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: #cfdcee; }
+.gt10-home-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gt10-home-top .expo-tags { justify-content: flex-end; }
+.gt10-home-card h3 {
+  font-size: .98rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.gt10-home-meta { font-size: .8rem; line-height: 1.55; color: var(--slate); font-variant-numeric: tabular-nums; }
+.gt10-home-meta strong { font-weight: 700; color: var(--ink-2); }
+.gt10-home-session { font-size: .76rem; line-height: 1.5; color: var(--brand); font-weight: 700; }
+.gt10-home-host {
+  font-size: .74rem;
+  line-height: 1.5;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gt10-home-card .expo-cta { padding-top: 10px; font-size: .8rem; }
+.gt10-home-foot { display: flex; justify-content: center; margin-top: 26px; }
+@media (max-width: 1180px) {
+  .gt10-home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .gt10-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .gt10-home-grid { grid-template-columns: 1fr; }
+  .gt10-home-foot .btn { width: 100%; }
+}
+
 /* ---------- Reports ---------- */
 .reports-grid {
   display: grid;
