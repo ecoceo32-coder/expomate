@@ -556,6 +556,22 @@
       "years": "1년 미만",
       "career": "스페인 현지 전시회·박람회·비즈니스 컨퍼런스 운영요원·통역·번역 경험. 미국변호사 과정(JD·LLM) 수료·미국변호사 시험 합격. 한국어·영어·스페인어, 마드리드 거주",
       "group": "domestic"
+    },
+    {
+      "name": "홍**",
+      "role": "통역",
+      "region": "태국 방콕 (해외 거주)",
+      "years": "20년 이상",
+      "career": "태국 방콕 거주 교민, 한-태 통역 20년 이상. THAIFEX-ANUGA ASIA·COSMOPROF CBE ASEAN·K BEAUTY BANGKOK·SEOUL FOOD IN BANGKOK 등 방콕 전시회 통역 다수. 식품·화장품·공장 현장실사·비즈니스 미팅",
+      "group": "domestic"
+    },
+    {
+      "name": "김**",
+      "role": "통역",
+      "region": "미국 라스베이거스",
+      "years": "1년 미만",
+      "career": "라스베이거스 거주, 네바다대(UNLV) 전기공학 재학. CES 2026 한-영 통역, ASD Market Week 2026 부스 통역·제품 판촉·바이어 응대. 한국어·영어·중국어",
+      "group": "us"
     }
   ]
 }
