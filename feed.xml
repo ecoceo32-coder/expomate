@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Fri, 18 Dec 2026 01:40:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 01:45:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,16 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>로보틱스 대표기업 Boston Dynamics — Spot·Stretch·Atlas, 전시회에서 볼 것</title>
+      <link>https://expomate.co.kr/blog/boston-dynamics-robotics-leader/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/boston-dynamics-robotics-leader/</guid>
+      <pubDate>Sat, 19 Dec 2026 01:45:00 +0900</pubDate>
+      <category>산업 대표기업</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>1992년 MIT 다리 연구실에서 출발해 현대자동차그룹 계열이 된 Boston Dynamics. 4족 Spot, 창고 Stretch, 인간형 Atlas 세 로봇과 CES 2027 등록 형태(웨인 앙코르 스위트), 2027년 전시 일정, 부스에서 확인할 세 가지를 담았습니다.</description>
+    </item>
 
     <item>
       <title>AI 반도체 1위 NVIDIA — GPU에서 AI 팩토리까지, 전시회에서 볼 것</title>
