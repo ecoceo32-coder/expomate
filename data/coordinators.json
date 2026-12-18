@@ -668,6 +668,38 @@
       "years": "5년",
       "career": "한-영 전문 통역 2021년~. CES 2026 전남·광주 대표단 부스·회의 통역, CJ Cup 올리브영 파빌리온 팀 리드, WEFTEC·Gastech·삼성 테일러 등",
       "group": "us"
+    },
+    {
+      "name": "한**",
+      "role": "코디·통역",
+      "region": "미국 라스베이거스",
+      "years": "1년 미만",
+      "career": "미국 라스베이거스 거주. 네바다대(UNLV) 호스피탈리티 매니지먼트 재학(2029년 졸업 예정). KCON LA 2024 NAVER WEBTOON 부스 한-영 통역·부스 운영, 하루 200명 이상 응대. 1/6~9 전일 가능·자차 출퇴근",
+      "group": "us"
+    },
+    {
+      "name": "홍**",
+      "role": "통역",
+      "region": "베트남 호치민 (해외 거주)",
+      "years": "1~3년",
+      "career": "베트남 호치민 거주(한국·베트남 복수국적). 성균관대 경영학과 휴학. TOPIK 6급·IELTS 7.5·베트남어 C1. K-CONTENT EXPO VIETNAM·K-EYEWEAR TRADE SHOW 등 전시·B2B 상담 통역, INNOEX 2026 현장 코디",
+      "group": "domestic"
+    },
+    {
+      "name": "레**",
+      "role": "통역",
+      "region": "베트남 호치민 (해외 거주)",
+      "years": "10년 이상",
+      "career": "호치민 거주 현지 통역사. HUFLIT 한국어학과 우등 졸업, TOPIK 6급. 한-베 통역 10년 이상·108건(전시·B2B 상담 57건). 도화엔지니어링 HCMC MRT 2호선·BRT2 상주 통역, 행사 MC·운영 가능",
+      "group": "domestic"
+    },
+    {
+      "name": "진**",
+      "role": "코디·통역",
+      "region": "대만 타이베이 (해외 거주)",
+      "years": "1년 미만",
+      "career": "타이베이 거주. 중국문화대학교 한국어문학과 졸업 예정, TOPIK 6급. SEMICON Taiwan·K-Beauty Expo·Meet Taipei·KTE 의료 통역 등. 난강전시장·TWTC 경험, 통역·코디 가능. 2027년 6월 COMPUTEX 희망",
+      "group": "domestic"
     }
   ]
 }
