@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "note": "이름은 개인정보 보호를 위해 성 1자 + ** 로 표기. 연락처·이메일·생년월일·성별은 담지 않음.",
   "people": [
     {
@@ -699,6 +699,38 @@
       "region": "대만 타이베이 (해외 거주)",
       "years": "1년 미만",
       "career": "타이베이 거주. 중국문화대학교 한국어문학과 졸업 예정, TOPIK 6급. SEMICON Taiwan·K-Beauty Expo·Meet Taipei·KTE 의료 통역 등. 난강전시장·TWTC 경험, 통역·코디 가능. 2027년 6월 COMPUTEX 희망",
+      "group": "domestic"
+    },
+    {
+      "name": "장**",
+      "role": "미구분",
+      "region": "경기 성남시 분당구",
+      "years": "미상",
+      "career": "Newtonbrook Secondary School(고등학교) 졸업(2026.05) 신입. 전시·통역 경력 미확인, 국내 전시회 현장 보조 지원(서면 인터뷰 진행 중)",
+      "group": "domestic"
+    },
+    {
+      "name": "최**",
+      "role": "미구분",
+      "region": "인천 연수구",
+      "years": "9년 7개월",
+      "career": "University of Georgia 조경학 졸업(2014.05). 청라달튼외국인학교 재직(2026.08~), 경력 9년 7개월. TOEIC 955·TESOL·무역영어 1급",
+      "group": "domestic"
+    },
+    {
+      "name": "테**",
+      "role": "미구분",
+      "region": "서울 동작구",
+      "years": "1년 4개월",
+      "career": "숭실대학교 경영학과 졸업(2023.09). 아모레퍼시픽 근무(2025.03~2026.06), 경력 1년 4개월. 어학 자격 표기 없음, 전시·통역 경력 미확인",
+      "group": "domestic"
+    },
+    {
+      "name": "맹**",
+      "role": "미구분",
+      "region": "서울 서초구",
+      "years": "미상",
+      "career": "대학교(4년) 졸업 신입. 경력·어학 자격 표기 없음, 전시·통역 경력 미확인. 국내 전시회 현장 보조 지원(서면 인터뷰 진행 중)",
       "group": "domestic"
     }
   ]
