@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-14T03:07:23+09:00",
+ "updated_at": "2026-12-21T03:07:01+09:00",
  "period": {
-  "from": "2026-12-15",
+  "from": "2026-12-21",
   "to": "2027-12-01"
  },
  "counts": {
-  "domestic": 236,
+  "domestic": 276,
   "overseas": 310,
-  "total": 546,
+  "total": 586,
   "global_top10": 10
  },
  "sources": [
@@ -26,217 +26,13 @@
    "note": "해외전시회 목록 API. 참가업체 1,000개 초과 규모(대형 전시회)만 수집."
   }
  ],
+ "global_top10_source": {
+  "id": "ExpoMate",
+  "name": "2027 글로벌 10대 전시회 (수기 관리)",
+  "file": "data/global_top10_2027.json",
+  "note": "주최 측 공식 홈페이지에서 확인한 10대 전시회. 주간 갱신이 지우지 않도록 별도 파일에 두고 합친다."
+ },
  "domestic": [
-  {
-   "id": "AKEI-104945",
-   "name": "2026 공예트렌드페어",
-   "name_en": "Craft Trend Fair 2026",
-   "name_short": "공트페(CTF)",
-   "start": "2026-12-17",
-   "end": "2026-12-20",
-   "venue": "코엑스(COEX)",
-   "host": "문화체육관광부",
-   "field": "문화/예술",
-   "homepage": "http://kcdf.or.kr/cms/content/view/221",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104945"
-  },
-  {
-   "id": "AKEI-104251",
-   "name": "2026 수원베이비페어(하)",
-   "name_en": "Suwon Babyfair 2026",
-   "name_short": "Suwon Babyfair 2026",
-   "start": "2026-12-17",
-   "end": "2026-12-20",
-   "venue": "수원컨벤션센터(SCC)",
-   "host": "(주)메세코리아",
-   "field": "임신/출산/육아",
-   "homepage": "http://swbaby.co.kr/?main=0",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104251"
-  },
-  {
-   "id": "AKEI-104086",
-   "name": "2026 티앤 크래프트 페어 시즌2",
-   "name_en": "2025 TEA&CRAFT FAIR SEASON 2",
-   "name_short": "티크페",
-   "start": "2026-12-17",
-   "end": "2026-12-20",
-   "venue": "세텍 (SETEC)",
-   "host": "(주)메세코리아",
-   "field": "농수축산/식음료",
-   "homepage": "https://www.teafair.co.kr/?main=0",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104086"
-  },
-  {
-   "id": "AKEI-105313",
-   "name": "2026대전가구쇼",
-   "name_en": "DAEJEON FURNITURE SHOW2026",
-   "name_short": "DFS2026",
-   "start": "2026-12-17",
-   "end": "2026-12-20",
-   "venue": "대전컨벤션센터(DCC)",
-   "host": "네모전람(주)",
-   "field": "건설/건축/인테리어",
-   "homepage": "http://www.gagushowd.co.kr/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105313"
-  },
-  {
-   "id": "AKEI-104597",
-   "name": "K-핸드메이드페어 2026",
-   "name_en": "K-Handmade Fair 2026",
-   "name_short": "KHF 2026",
-   "start": "2026-12-17",
-   "end": "2026-12-20",
-   "venue": "코엑스(COEX)",
-   "host": "(주)한국국제전시",
-   "field": "문화/예술",
-   "homepage": "http://www.k-handmade.com",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104597"
-  },
-  {
-   "id": "AKEI-104316",
-   "name": "홈·테이블데코페어",
-   "name_en": "HOME·TABLE DECO FAIR",
-   "name_short": "HTDS",
-   "start": "2026-12-17",
-   "end": "2026-12-20",
-   "venue": "코엑스(COEX)",
-   "host": "리드케이훼어스, 까사리빙",
-   "field": "건설/건축/인테리어",
-   "homepage": "http://www.hometabledeco.com/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104316"
-  },
-  {
-   "id": "AKEI-104156",
-   "name": "2026 펫앤모어 수원 반려동물 박람회",
-   "name_en": "2026 PET&MORE Suwon Companion Animal Fair",
-   "name_short": "2026 PET&MORE Suwon Companion Animal Fair",
-   "start": "2026-12-18",
-   "end": "2026-12-20",
-   "venue": "수원컨벤션센터(SCC)",
-   "host": "(주)메세코리아",
-   "field": "레저/관광/스포츠",
-   "homepage": "http://www.ilovepets.co.kr/?main=0",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104156"
-  },
-  {
-   "id": "AKEI-105219",
-   "name": "제13회 대한민국 편입학 박람회",
-   "name_en": "The 13th Korea Transfer Fair",
-   "name_short": "The 13th Korea Transfer Fair",
-   "start": "2026-12-18",
-   "end": "2026-12-18",
-   "venue": "코엑스(COEX)",
-   "host": "김영편입",
-   "field": "교육",
-   "homepage": "http://www.kimyoung.co.kr/presentation/2026/20261111_main_full.asp#n1",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105219"
-  },
-  {
-   "id": "AKEI-105345",
-   "name": "제2회 TJB 충청권 우수중소기업&로컬푸드 박람회",
-   "name_en": "TJB Chungcheong Expo",
-   "name_short": "TJB Chungcheong Expo",
-   "start": "2026-12-18",
-   "end": "2026-12-20",
-   "venue": "대전컨벤션센터(DCC)",
-   "host": "주식회사 마이스좋은공간",
-   "field": "가정용품/선물용품",
-   "homepage": "http://www.millionshow.kr/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105345"
-  },
-  {
-   "id": "AKEI-105305",
-   "name": "2026 All-in-One 미국유학 박람회",
-   "name_en": "2026 All-in-One US Study Abroad Fair",
-   "name_short": "2026 All-in-One US Study Abroad Fair",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "venue": "코엑스(COEX)",
-   "host": "(주)유학앤교육",
-   "field": "교육",
-   "homepage": "http://www.us-uhakne.com/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105305"
-  },
-  {
-   "id": "AKEI-105297",
-   "name": "2026 렙타일페어 83 in 경주",
-   "name_en": "2026 Reptile Fair 83 in Gyeongju",
-   "name_short": "2026 Reptile Fair 83 in Gyeongju",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "venue": "경주화백컨벤션센터(HICO)",
-   "host": "빅혼",
-   "field": "레저/관광/스포츠",
-   "homepage": "http://smartstore.naver.com/reptiles/products/13913127821",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105297"
-  },
-  {
-   "id": "AKEI-105256",
-   "name": "서울웨딩쇼 in 코엑스",
-   "name_en": "WEDDING SHOW SEOUL 2026",
-   "name_short": "WEDDING SHOW SEOUL 2026",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "venue": "코엑스(COEX)",
-   "host": "아이니웨딩",
-   "field": "웨딩",
-   "homepage": "http://m.site.naver.com/1LtAd",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105256"
-  },
-  {
-   "id": "AKEI-105294",
-   "name": "수원컨벤션센터 웨딩박람회",
-   "name_en": "REVE Wedding Fair",
-   "name_short": "REVE Wedding Fair",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "venue": "수원컨벤션센터(SCC)",
-   "host": "레브웨딩",
-   "field": "웨딩",
-   "homepage": "http://wedding.gandme.co.kr/w_soowon1219/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105294"
-  },
-  {
-   "id": "AKEI-105266",
-   "name": "웨덱스 코엑스마곡 웨딩박람회",
-   "name_en": "WEDDEX COEX MAGOK WEDDING FAIR",
-   "name_short": "WEDDEX COEX MAGOK WEDDING FAIR",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "venue": "코엑스 마곡(COEX Magok)",
-   "host": "㈜웨덱스웨딩",
-   "field": "웨딩",
-   "homepage": "http://wmasil.co-wed.co.kr/m/index_n6.php",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105266"
-  },
   {
    "id": "AKEI-105293",
    "name": "2026 소공인 페스타",
@@ -251,21 +47,6 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105293"
-  },
-  {
-   "id": "AKEI-104712",
-   "name": "설맞이 명절선물전",
-   "name_en": "Festive Gift Fair",
-   "name_short": "Festive Gift Fair",
-   "start": "2026-12-22",
-   "end": "2026-12-24",
-   "venue": "코엑스(COEX)",
-   "host": "대한급식신문·메쎄E&D",
-   "field": "농수축산/식음료",
-   "homepage": "http://fgfair.com/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=104712"
   },
   {
    "id": "AKEI-105314",
@@ -358,6 +139,36 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105287"
   },
   {
+   "id": "AKEI-105352",
+   "name": "제440회 웨덱스 웨딩박람회",
+   "name_en": "440th WEDDEX WEDDING FAIR",
+   "name_short": "440th WEDDEX WEDDING FAIR",
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "venue": "코엑스(COEX)",
+   "host": "㈜웨덱스웨딩",
+   "field": "웨딩",
+   "homepage": "http://www.coexwedding.com/m/weddingfair/index_n6.php",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105352"
+  },
+  {
+   "id": "AKEI-105390",
+   "name": "청주 하우투웨딩박람회",
+   "name_en": "Cheongju How To Wedding Fair",
+   "name_short": "Cheongju How To Wedding Fair",
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "venue": "청주 오스코(OSCO)",
+   "host": "하우투웨딩그룹",
+   "field": "웨딩",
+   "homepage": "http://www.howtowedding.net/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105390"
+  },
+  {
    "id": "AKEI-105347",
    "name": "코엑스오크우드 5성급호텔 웨딩박람회",
    "name_en": "Coex Oakwood Hotel WEDDING FIAR",
@@ -371,6 +182,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105347"
+  },
+  {
+   "id": "AKEI-105391",
+   "name": "하우투 세텍 웨딩박람회",
+   "name_en": "HOW TO SETEC Wedding Exhibition",
+   "name_short": "HOW TO SETEC Wedding Exhibition",
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "venue": "세텍(SETEC)",
+   "host": "하우투웨딩",
+   "field": "웨딩",
+   "homepage": "http://www.howtowedding.net/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105391"
   },
   {
    "id": "AKEI-104890",
@@ -416,6 +242,36 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105311"
+  },
+  {
+   "id": "AKEI-105392",
+   "name": "수원 메쎄웨딩박람회",
+   "name_en": "Suwon Messe Wedding Fair",
+   "name_short": "Suwon Messe Wedding Fair",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "venue": "수원메쎄(SUWON MESSE)",
+   "host": "하우투웨딩그룹",
+   "field": "웨딩",
+   "homepage": "http://www.howtowedding.net/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105392"
+  },
+  {
+   "id": "AKEI-105415",
+   "name": "2027서울가구쇼",
+   "name_en": "Seoul furniture show2027",
+   "name_short": "SFS2027",
+   "start": "2027-01-06",
+   "end": "2027-01-10",
+   "venue": "세텍(SETEC)",
+   "host": "네모전람(주)",
+   "field": "건설/건축/인테리어",
+   "homepage": "http://www.kgagushow.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105415"
   },
   {
    "id": "AKEI-105088",
@@ -523,19 +379,34 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105052"
   },
   {
-   "id": "AKEI-105304",
-   "name": "edm세계유학박람회",
-   "name_en": "edm World Study Abroad Fair",
-   "name_short": "edm World Study Abroad Fair",
+   "id": "AKEI-105394",
+   "name": "대전 DCC 신혼여행박람회",
+   "name_en": "DAEJEON CONVENTION CETER HONEYMOON FAIR",
+   "name_short": "DAEJEON CONVENTION CETER HONEYMOON FAIR",
    "start": "2027-01-09",
    "end": "2027-01-10",
-   "venue": "코엑스(COEX)",
-   "host": "edm유학센터",
-   "field": "교육",
-   "homepage": "http://www.edmsaf.com/",
+   "venue": "대전컨벤션센터(DCC)",
+   "host": "플래닛투어",
+   "field": "웨딩",
+   "homepage": "http://dcchoneymoonfair.co.kr/pre-registration",
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105304"
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105394"
+  },
+  {
+   "id": "AKEI-105393",
+   "name": "웨덱스웨딩박람회 in 코엑스마곡",
+   "name_en": "WEDDEX WEDDING FAIR IN COEX MAGOK",
+   "name_short": "WEDDEX WEDDING FAIR IN COEX MAGOK",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "venue": "코엑스 마곡(COEX Magok)",
+   "host": "㈜웨덱스웨딩",
+   "field": "웨딩",
+   "homepage": "http://masil.co-wed.co.kr/m/index_n6.php",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105393"
   },
   {
    "id": "AKEI-105344",
@@ -551,6 +422,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105344"
+  },
+  {
+   "id": "AKEI-105412",
+   "name": "제67회 웨덱스코리아",
+   "name_en": "67th WEDDEX KOREA",
+   "name_short": "67th WEDDEX KOREA",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "venue": "코엑스(COEX)",
+   "host": "㈜웨덱스웨딩",
+   "field": "웨딩",
+   "homepage": "http://m.weddex.com/index_n8.php",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105412"
   },
   {
    "id": "AKEI-105330",
@@ -581,6 +467,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105346"
+  },
+  {
+   "id": "AKEI-105409",
+   "name": "부산 베이비키즈페어_시즌1",
+   "name_en": "bUSAN baby & kids fair",
+   "name_short": "bUSAN baby & kids fair",
+   "start": "2027-01-14",
+   "end": "2027-01-17",
+   "venue": "부산항국제전시컨벤션센터(BPEX)",
+   "host": "제이엠컴퍼니",
+   "field": "임신/출산/육아",
+   "homepage": "http://www.busanbabykidsfair.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105409"
   },
   {
    "id": "AKEI-105245",
@@ -658,6 +559,51 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105335"
   },
   {
+   "id": "AKEI-105388",
+   "name": "부산 벡스코 세계유학박람회",
+   "name_en": "iTEF World Study Abroad Fair 2027",
+   "name_short": "iTEF World Study Abroad Fair 2027",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "venue": "벡스코(BEXCO)",
+   "host": "에듀하우스(주) 유학네트",
+   "field": "교육",
+   "homepage": "http://www.eduhouse1.net/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105388"
+  },
+  {
+   "id": "AKEI-105410",
+   "name": "대구 세계유학박람회",
+   "name_en": "iTEF World Study Abroad Fair 2027",
+   "name_short": "iTEF World Study Abroad Fair 2027",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "venue": "엑스코(EXCO)",
+   "host": "에듀하우스(주) 유학네트",
+   "field": "",
+   "homepage": "http://www.eduhouse1.net/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105410"
+  },
+  {
+   "id": "AKEI-105383",
+   "name": "2027 공공기관 채용정보박람회",
+   "name_en": "Public Institution Job Fair",
+   "name_short": "Public Institution Job Fair",
+   "start": "2027-01-19",
+   "end": "2027-01-21",
+   "venue": "aT센터(aT Center)",
+   "host": "재정경제부",
+   "field": "금융/부동산/전문서비스",
+   "homepage": "http://publicjob.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105383"
+  },
+  {
    "id": "AKEI-104997",
    "name": "2027 호텔페어",
    "name_en": "HOTEL FAIR 2027",
@@ -733,21 +679,6 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105308"
   },
   {
-   "id": "AKEI-105207",
-   "name": "2027 충북청주베이비페어 (상)",
-   "name_en": "CheongJu Baby Fair 2027",
-   "name_short": "CheongJu Baby Fair 2027",
-   "start": "2027-01-21",
-   "end": "2027-01-24",
-   "venue": "청주 오스코(OSCO)",
-   "host": "(주)메세코리아",
-   "field": "임신/출산/육아",
-   "homepage": "http://cjbaby.kr/?main=0",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105207"
-  },
-  {
    "id": "AKEI-105006",
    "name": "2027 하우징브랜드페어",
    "name_en": "Housing Brand Fair 2027",
@@ -808,6 +739,51 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105318"
   },
   {
+   "id": "AKEI-105407",
+   "name": "제1회 더파크골프쇼",
+   "name_en": "The 1st The Park Golf Show",
+   "name_short": "THE PARK GOLF SHOW 2027",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "venue": "세텍(SETEC)",
+   "host": "(사)대한파크골프협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://www.theparkgolfshow.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105407"
+  },
+  {
+   "id": "AKEI-105387",
+   "name": "코엑스 세계유학박람회",
+   "name_en": "iTEF World Study Abroad Fair 2027",
+   "name_short": "iTEF World Study Abroad Fair 2027",
+   "start": "2027-01-22",
+   "end": "2027-01-23",
+   "venue": "코엑스(COEX)",
+   "host": "에듀하우스(주) 유학네트",
+   "field": "교육",
+   "homepage": "http://www.eduhouse1.net/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105387"
+  },
+  {
+   "id": "AKEI-105386",
+   "name": "청주 오스코 세계유학박람회",
+   "name_en": "iTEF World Study Abroad Fair 2027",
+   "name_short": "iTEF World Study Abroad Fair 2027",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "venue": "청주 오스코(OSCO)",
+   "host": "에듀하우스(주) 유학네트",
+   "field": "교육",
+   "homepage": "http://www.eduhouse1.net/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105386"
+  },
+  {
    "id": "AKEI-105001",
    "name": "이벤트 코리아 2027",
    "name_en": "EVENT KOREA 2027",
@@ -836,21 +812,6 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105193"
-  },
-  {
-   "id": "AKEI-105063",
-   "name": "K-일러스트레이션페어 서울 2027",
-   "name_en": "K-Illustration Fair Seoul 2027",
-   "name_short": "K-IF Seoul 2027",
-   "start": "2027-01-28",
-   "end": "2027-01-31",
-   "venue": "코엑스(COEX)",
-   "host": "(주)한국국제전시",
-   "field": "문화/예술",
-   "homepage": "http://k-illustrationfair.com/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105063"
   },
   {
    "id": "AKEI-105150",
@@ -883,6 +844,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105282"
   },
   {
+   "id": "AKEI-105379",
+   "name": "2027 케이펫페어 대전",
+   "name_en": "K-PET FAIR DAEJEON 2027",
+   "name_short": "K-PET FAIR DAEJEON 2027",
+   "start": "2027-01-29",
+   "end": "2027-01-31",
+   "venue": "대전컨벤션센터(DCC)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105379"
+  },
+  {
    "id": "AKEI-105329",
    "name": "국제아웃도어캠핑&레포츠페스티벌 인천 고카프",
    "name_en": "GOCAF 2027 Incheon",
@@ -913,6 +889,36 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105108"
   },
   {
+   "id": "AKEI-105389",
+   "name": "일렉스 코리아 2027",
+   "name_en": "Electric Energy Conference & Show 2027",
+   "name_short": "ELECS KOREA 2027",
+   "start": "2027-02-02",
+   "end": "2027-02-04",
+   "venue": "코엑스(COEX)",
+   "host": "산업통상부",
+   "field": "전기/전자/정보통신/방송",
+   "homepage": "http://elecskorea.org/fairDash.do?hl=KOR",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105389"
+  },
+  {
+   "id": "AKEI-105380",
+   "name": "코리아 스마트 그리드 엑스포 2027",
+   "name_en": "Korea Smart Grid Expo 2027",
+   "name_short": "KSGE 2027",
+   "start": "2027-02-02",
+   "end": "2027-02-04",
+   "venue": "코엑스(COEX)",
+   "host": "기후에너지환경부",
+   "field": "전기/전자/정보통신/방송",
+   "homepage": "http://ksgw.or.kr/main/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105380"
+  },
+  {
    "id": "AKEI-105223",
    "name": "2027 수원베이비페어(상)",
    "name_en": "Suwon Babyfair 2027",
@@ -926,6 +932,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105223"
+  },
+  {
+   "id": "AKEI-105371",
+   "name": "2027 카페창업쇼 in 부산(상)",
+   "name_en": "2027 cafe start up expo in busan (H1)",
+   "name_short": "2027 cafe start up expo in busan (H1)",
+   "start": "2027-02-11",
+   "end": "2027-02-13",
+   "venue": "벡스코(BEXCO)",
+   "host": "제일좋은전람",
+   "field": "농수축산/식음료",
+   "homepage": "http://cafefair.expopia.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105371"
   },
   {
    "id": "AKEI-105315",
@@ -958,6 +979,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105228"
   },
   {
+   "id": "AKEI-105408",
+   "name": "서울베이비키즈페어",
+   "name_en": "seoul baby & kids fair",
+   "name_short": "seoul baby & kids fair",
+   "start": "2027-02-12",
+   "end": "2027-02-14",
+   "venue": "세텍(SETEC)",
+   "host": "메타전시기획",
+   "field": "임신/출산/육아",
+   "homepage": "http://babykidsfair.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105408"
+  },
+  {
    "id": "AKEI-105298",
    "name": "일러스타 페스 15",
    "name_en": "Illustar Fes 15",
@@ -973,19 +1009,19 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105298"
   },
   {
-   "id": "AKEI-105251",
-   "name": "2027 건물유지관리산업전",
-   "name_en": "FACILITIES MANAGEMENT EXPO 2027",
-   "name_short": "FMX 2027",
-   "start": "2027-02-17",
-   "end": "2027-02-20",
-   "venue": "킨텍스(KINTEX)",
-   "host": "(사)한국건물위생관리협회, (주)메쎄이상",
-   "field": "건설/건축/인테리어",
-   "homepage": "http://fmxkorea.com/",
+   "id": "AKEI-105413",
+   "name": "코엑스 호주유학박람회",
+   "name_en": "COEX Australia Educational Fair",
+   "name_short": "COEX Australia Educational Fair",
+   "start": "2027-02-13",
+   "end": "2027-02-14",
+   "venue": "코엑스(COEX)",
+   "host": "IBN유학 | 호주유학원",
+   "field": "교육",
+   "homepage": "http://www.uhakfestival.kr",
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105251"
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105413"
   },
   {
    "id": "AKEI-105105",
@@ -1108,6 +1144,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105144"
   },
   {
+   "id": "AKEI-105411",
+   "name": "제2회 TJB 충청권 우수중소기업&로컬푸드 박람회",
+   "name_en": "TJB Chungcheong Expo",
+   "name_short": "TJB Chungcheong Expo",
+   "start": "2027-02-18",
+   "end": "2027-02-20",
+   "venue": "대전컨벤션센터(DCC)",
+   "host": "TJB대전방송",
+   "field": "가정용품/선물용품",
+   "homepage": "http://www.millionshow.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105411"
+  },
+  {
    "id": "AKEI-105175",
    "name": "2027 냥냥펀치 서울캣쇼 aT 시즌1",
    "name_en": "NNPUNCH CAT SHOW AT 2027",
@@ -1166,6 +1217,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105097"
+  },
+  {
+   "id": "AKEI-105363",
+   "name": "트렌드 뷰티 페스타",
+   "name_en": "TREND BEAUTY FESTA",
+   "name_short": "TBF",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "venue": "킨텍스(KINTEX)",
+   "host": "더 픽스",
+   "field": "뷰티/화장품",
+   "homepage": "http://www.tbf.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105363"
   },
   {
    "id": "AKEI-105135",
@@ -1228,19 +1294,19 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105153"
   },
   {
-   "id": "AKEI-105310",
-   "name": "2027 충청가구박람회 퍼넥스",
-   "name_en": "FURNEX Chungcheong",
-   "name_short": "FURNEX Chungcheong",
+   "id": "AKEI-105395",
+   "name": "2027 케이펫페어 수원 시즌1",
+   "name_en": "K-PET FAIR SUWON 1 2027",
+   "name_short": "K-PET FAIR SUWON 1 2027",
    "start": "2027-02-26",
-   "end": "2027-03-01",
-   "venue": "청주 오스코(OSCO)",
-   "host": "퍼넥스",
-   "field": "건설/건축/인테리어",
-   "homepage": "http://furnex.kr/",
+   "end": "2027-02-28",
+   "venue": "수원메쎄(SUWON MESSE)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105310"
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105395"
   },
   {
    "id": "AKEI-104420",
@@ -1438,6 +1504,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105334"
   },
   {
+   "id": "AKEI-105396",
+   "name": "2027 케이펫페어 세텍",
+   "name_en": "K-PET FAIR SETEC 2027",
+   "name_short": "K-PET FAIR SETEC 2027",
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "venue": "세텍(SETEC)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105396"
+  },
+  {
    "id": "AKEI-104805",
    "name": "2027 한국국제낚시박람회",
    "name_en": "Korea International Fishing Show 2027",
@@ -1511,6 +1592,51 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105221"
+  },
+  {
+   "id": "AKEI-105353",
+   "name": "제13회 대한민국 대표 특산물 직거래 박람회",
+   "name_en": "13th Korea's Representative Specialty Product Dire",
+   "name_short": "13th Korea's Representative Specialty Product Dire",
+   "start": "2027-03-18",
+   "end": "2027-03-21",
+   "venue": "벡스코(BEXCO)",
+   "host": "(주)한국전시산업원",
+   "field": "농수축산/식음료",
+   "homepage": "http://www.knfoodexpo.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105353"
+  },
+  {
+   "id": "AKEI-105366",
+   "name": "제15회 제일창업박람회IN 대전",
+   "name_en": "The Best KOREA FRANCHISE & SMALL BUSINESS FAIR",
+   "name_short": "The Best KOREA FRANCHISE & SMALL BUSINESS FAIR",
+   "start": "2027-03-18",
+   "end": "2027-03-20",
+   "venue": "대전컨벤션센터(DCC)",
+   "host": "제일좋은전람",
+   "field": "금융/부동산/전문서비스",
+   "homepage": "http://yesexpo.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105366"
+  },
+  {
+   "id": "AKEI-105354",
+   "name": "제27회 대구건축박람회",
+   "name_en": "The 27th DAEGU HOUSING EXPO",
+   "name_short": "DAHOS 2027",
+   "start": "2027-03-18",
+   "end": "2027-03-21",
+   "venue": "엑스코(EXCO)",
+   "host": "대구MBC",
+   "field": "건설/건축/인테리어",
+   "homepage": "http://www.dahos.or.kr/index2.php?pagecode=daegu",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105354"
   },
   {
    "id": "AKEI-104991",
@@ -1633,6 +1759,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105134"
   },
   {
+   "id": "AKEI-105365",
+   "name": "2027 대한미용성형레이저의학회 미용의료기기 박람회 및 춘계 국제학술대회",
+   "name_en": "ASLS Korea 2027 Aesthetic Medical Device Exhibition and Scientific Spring Congress",
+   "name_short": "ASLS Korea",
+   "start": "2027-03-27",
+   "end": "2027-03-28",
+   "venue": "aT센터(aT Center)",
+   "host": "대한미용성형레이저의학회",
+   "field": "보건/의료/광학/정밀",
+   "homepage": "http://www.asls.kr",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105365"
+  },
+  {
    "id": "AKEI-105299",
    "name": "IFS 프랜차이즈 창업·산업 박람회 - 2027 상반기",
    "name_en": "IFS International Franchise Show in Seoul - 2027 Spring",
@@ -1678,6 +1819,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105269"
   },
   {
+   "id": "AKEI-105397",
+   "name": "2027 케이펫페어 광주",
+   "name_en": "K-PET FAIR GWANGJU 2027",
+   "name_short": "K-PET FAIR GWANGJU 2027",
+   "start": "2027-04-02",
+   "end": "2027-04-04",
+   "venue": "김대중컨벤션센터(KDJ Center)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105397"
+  },
+  {
    "id": "AKEI-105272",
    "name": "2027 코리아 엑스포 도쿄",
    "name_en": "Korea Expo Tokyo 2027",
@@ -1691,6 +1847,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105272"
+  },
+  {
+   "id": "AKEI-105355",
+   "name": "제7회 대한민국 축제 엑스포",
+   "name_en": "7th K-Festival Expo",
+   "name_short": "KFE",
+   "start": "2027-04-02",
+   "end": "2027-04-04",
+   "venue": "수원컨벤션센터(SCC)",
+   "host": "(주)한국전시산업원",
+   "field": "문화/예술",
+   "homepage": "http://www.k-bestfestival.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105355"
   },
   {
    "id": "AKEI-104869",
@@ -1826,21 +1997,6 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105208"
-  },
-  {
-   "id": "AKEI-105070",
-   "name": "제 9회 대한민국맥주박람회",
-   "name_en": "Korea International Beer Expo 2027",
-   "name_short": "KIBEX 2027",
-   "start": "2027-04-15",
-   "end": "2027-04-17",
-   "venue": "코엑스(COEX)",
-   "host": "(주)지엠이지",
-   "field": "농수축산/식음료",
-   "homepage": "http://beerexpo.kr/",
-   "source": "AKEI",
-   "source_name": "한국전시산업진흥회 AKEI",
-   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105070"
   },
   {
    "id": "AKEI-105279",
@@ -2098,6 +2254,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105154"
   },
   {
+   "id": "AKEI-105398",
+   "name": "2027 케이펫페어 부산 시즌1",
+   "name_en": "K-PET FAIR BUSAN 1 2027",
+   "name_short": "K-PET FAIR BUSAN 1 2027",
+   "start": "2027-04-23",
+   "end": "2027-04-25",
+   "venue": "벡스코(BEXCO)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105398"
+  },
+  {
    "id": "AKEI-105342",
    "name": "2027 코리아푸드페스티벌",
    "name_en": "Korea Food Festival 2027",
@@ -2111,6 +2282,51 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105342"
+  },
+  {
+   "id": "AKEI-105356",
+   "name": "2027 서울커피엑스포",
+   "name_en": "Coffee Expo Seoul 2027",
+   "name_short": "2027 CES",
+   "start": "2027-04-28",
+   "end": "2027-05-01",
+   "venue": "코엑스(COEX)",
+   "host": "코엑스, (사)한국커피연합회",
+   "field": "농수축산/식음료",
+   "homepage": "http://www.coffeexpo.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105356"
+  },
+  {
+   "id": "AKEI-105381",
+   "name": "2027 한국국제베이커리페어",
+   "name_en": "Korea International Bakery Fair 2027",
+   "name_short": "2027 KIBA",
+   "start": "2027-04-28",
+   "end": "2027-05-01",
+   "venue": "코엑스(COEX)",
+   "host": "코엑스, (사)대한제과협회, (사)한국제과기능장협회",
+   "field": "농수축산/식음료",
+   "homepage": "http://bakery-show.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105381"
+  },
+  {
+   "id": "AKEI-105359",
+   "name": "바이오코리아 2027 국제 컨벤션",
+   "name_en": "BIO KOREA 2027",
+   "name_short": "BIO KOREA 2027",
+   "start": "2027-04-28",
+   "end": "2027-04-30",
+   "venue": "코엑스(COEX)",
+   "host": "한국보건산업진흥원, 충청북도",
+   "field": "",
+   "homepage": "http://www.biokorea.org/index.do",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105359"
   },
   {
    "id": "AKEI-105230",
@@ -2231,6 +2447,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105190"
+  },
+  {
+   "id": "AKEI-105399",
+   "name": "2027 케이펫페어 청주 시즌1",
+   "name_en": "K-PET FAIR CHEONGJU 1 2027",
+   "name_short": "K-PET FAIR CHEONGJU 1 2027",
+   "start": "2027-05-07",
+   "end": "2027-05-09",
+   "venue": "청주 오스코(OSCO)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105399"
   },
   {
    "id": "AKEI-104870",
@@ -2473,6 +2704,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105283"
   },
   {
+   "id": "AKEI-105406",
+   "name": "2027 메가주 일산 시즌1",
+   "name_en": "MAGAZOO ILSAN 1 2027",
+   "name_short": "MAGAZOO ILSAN 1 2027",
+   "start": "2027-05-28",
+   "end": "2027-05-30",
+   "venue": "킨텍스(KINTEX)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105406"
+  },
+  {
    "id": "AKEI-105295",
    "name": "2027 국제해양방위산업전",
    "name_en": "International Maritime Defense Industry Exhibition",
@@ -2593,6 +2839,36 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105327"
   },
   {
+   "id": "AKEI-105376",
+   "name": "2027 미트엑스포in 서울",
+   "name_en": "2027 MEAT EXPO IN SEOUL",
+   "name_short": "2027 MEAT EXPO IN SEOUL",
+   "start": "2027-06-17",
+   "end": "2027-06-19",
+   "venue": "세텍(SETEC)",
+   "host": "제일좋은전람",
+   "field": "농수축산/식음료",
+   "homepage": "http://meatexpo.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105376"
+  },
+  {
+   "id": "AKEI-105372",
+   "name": "2027 카페창업쇼 in 서울",
+   "name_en": "2027 cafe start up expo in seoul",
+   "name_short": "2027 cafe start up expo in seoul",
+   "start": "2027-06-17",
+   "end": "2027-06-19",
+   "venue": "세텍(SETEC)",
+   "host": "제일좋은전람",
+   "field": "금융/부동산/전문서비스",
+   "homepage": "http://cafefair.expopia.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105372"
+  },
+  {
    "id": "AKEI-105274",
    "name": "2027 코리아 엑스포 파리",
    "name_en": "Korea Expo Paris 2027",
@@ -2606,6 +2882,36 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105274"
+  },
+  {
+   "id": "AKEI-105367",
+   "name": "제29회 제일창업박람회in 서울",
+   "name_en": "The Best KOREA FRANCHISE & SMALL BUSINESS FAIR",
+   "name_short": "The Best KOREA FRANCHISE & SMALL BUSINESS FAIR",
+   "start": "2027-06-17",
+   "end": "2027-06-19",
+   "venue": "세텍(SETEC)",
+   "host": "제일좋은전람",
+   "field": "금융/부동산/전문서비스",
+   "homepage": "http://yesexpo.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105367"
+  },
+  {
+   "id": "AKEI-105400",
+   "name": "2027 케이펫페어 마곡",
+   "name_en": "K-PET FAIR MAGOK 2027",
+   "name_short": "K-PET FAIR MAGOK 2027",
+   "start": "2027-06-18",
+   "end": "2027-06-20",
+   "venue": "코엑스 마곡(COEX Magok)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105400"
   },
   {
    "id": "AKEI-105288",
@@ -2653,6 +2959,36 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105349"
   },
   {
+   "id": "AKEI-105360",
+   "name": "제12회 대한민국 국제 관광박람회",
+   "name_en": "Korea International Tourism Show 2027",
+   "name_short": "KITS",
+   "start": "2027-06-25",
+   "end": "2027-06-27",
+   "venue": "킨텍스(KINTEX)",
+   "host": "대한민국 국제 관광박람회 조직위원회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://www.ktourismshow.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105360"
+  },
+  {
+   "id": "AKEI-105358",
+   "name": "2027 국제 청소위생·건물관리·공동주택관리산업 전시회",
+   "name_en": "CLEAN KOREA 2027",
+   "name_short": "CLEAN KOREA 2027",
+   "start": "2027-06-29",
+   "end": "2027-07-01",
+   "venue": "코엑스(COEX)",
+   "host": "(주)서울메쎄",
+   "field": "에너지/환경",
+   "homepage": "http://www.cleankorea.org/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105358"
+  },
+  {
    "id": "AKEI-105340",
    "name": "2027 일잘러 페스타",
    "name_en": "Skill-Up Festa 2027",
@@ -2698,6 +3034,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105292"
   },
   {
+   "id": "AKEI-105364",
+   "name": "2027 인터참코리아",
+   "name_en": "InterCHARM Korea 2027",
+   "name_short": "InterCHARM Korea 2027",
+   "start": "2027-07-07",
+   "end": "2027-07-09",
+   "venue": "코엑스(COEX)",
+   "host": "(주)서울메쎄, RX K Fairs Ltd.",
+   "field": "뷰티/화장품",
+   "homepage": "http://www.intercharmkorea.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105364"
+  },
+  {
    "id": "AKEI-105231",
    "name": "대구 베이비&키즈페어(7월)",
    "name_en": "DAEGU BABY & KIDS FAIR",
@@ -2713,6 +3064,66 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105231"
   },
   {
+   "id": "AKEI-105414",
+   "name": "2027 대구 국제 주류&칵테일 쇼",
+   "name_en": "Daegu Spirits&Cocktail Show 2027",
+   "name_short": "DSCS",
+   "start": "2027-07-09",
+   "end": "2027-07-11",
+   "venue": "엑스코(EXCO)",
+   "host": "대구국제주류&칵테일쇼 조직위원회",
+   "field": "농수축산/식음료",
+   "homepage": "http://soolfair.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105414"
+  },
+  {
+   "id": "AKEI-105401",
+   "name": "2027 공동주택빌딩관리산업전",
+   "name_en": "House & Building Management Fair 2027",
+   "name_short": "H&B Fair 2027",
+   "start": "2027-07-15",
+   "end": "2027-07-17",
+   "venue": "벡스코(BEXCO)",
+   "host": "벡스코",
+   "field": "건설/건축/인테리어",
+   "homepage": "http://www.hmfair.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105401"
+  },
+  {
+   "id": "AKEI-105373",
+   "name": "2027 카페창업쇼 in 부산(하)",
+   "name_en": "2027 cafe start up expo in busan (H2)",
+   "name_short": "2027 cafe start up expo in busan (H2)",
+   "start": "2027-07-15",
+   "end": "2027-07-17",
+   "venue": "벡스코(BEXCO)",
+   "host": "제일좋은전람",
+   "field": "금융/부동산/전문서비스",
+   "homepage": "http://cafefair.expopia.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105373"
+  },
+  {
+   "id": "AKEI-105368",
+   "name": "제8회 제일창업박람회in 부산",
+   "name_en": "The Best KOREA FRANCHISE & SMALL BUSINESS FAIR in",
+   "name_short": "The Best KOREA FRANCHISE & SMALL BUSINESS FAIR in",
+   "start": "2027-07-15",
+   "end": "2027-07-17",
+   "venue": "벡스코(BEXCO)",
+   "host": "제일좋은전람",
+   "field": "금융/부동산/전문서비스",
+   "homepage": "http://yesexpo.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105368"
+  },
+  {
    "id": "AKEI-105174",
    "name": "2027 솔라에너지월드쇼",
    "name_en": "Solar Energy World Conference & Show 2027",
@@ -2726,6 +3137,36 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105174"
+  },
+  {
+   "id": "AKEI-105402",
+   "name": "2027 케이펫페어 대구 시즌1",
+   "name_en": "K-PET FAIR DAEGU 1 2027",
+   "name_short": "K-PET FAIR DAEGU 1 2027",
+   "start": "2027-07-16",
+   "end": "2027-07-18",
+   "venue": "엑스코(EXCO)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105402"
+  },
+  {
+   "id": "AKEI-105361",
+   "name": "제3회 대한민국 중소기업 박람회",
+   "name_en": "3rd Korea Small And Medium Enterprise Exhibition",
+   "name_short": "K-smee",
+   "start": "2027-07-21",
+   "end": "2027-07-23",
+   "venue": "세텍(SETEC)",
+   "host": "(주)한국전시산업원",
+   "field": "공공/국방",
+   "homepage": "http://www.k-smee.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105361"
   },
   {
    "id": "AKEI-105227",
@@ -2803,6 +3244,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105350"
   },
   {
+   "id": "AKEI-105403",
+   "name": "2027 케이펫페어 서울",
+   "name_en": "K-PET FAIR SEOUL 2027",
+   "name_short": "K-PET FAIR SEOUL 2027",
+   "start": "2027-07-30",
+   "end": "2027-08-01",
+   "venue": "aT센터(aT Center)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105403"
+  },
+  {
    "id": "AKEI-105246",
    "name": "제1회 월드식품박람회 · 월드주류박람회 2027 수원",
    "name_en": "The 1st World Food & Liquor Expo 2027 SUWON",
@@ -2863,6 +3319,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105041"
   },
   {
+   "id": "AKEI-105377",
+   "name": "제18회 2027 에듀플러스위크 미래교육박람회",
+   "name_en": "2027 EDU+WEEK",
+   "name_short": "2027 EDU+WEEK",
+   "start": "2027-08-11",
+   "end": "2027-08-13",
+   "venue": "코엑스(COEX)",
+   "host": "머니투데이, 에듀플러스위크 조직위원회, 글로벌비즈마켓",
+   "field": "교육",
+   "homepage": "http://eduplusshow.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105377"
+  },
+  {
    "id": "AKEI-105034",
    "name": "2027 서울 국제 주얼리 & 액세서리 쇼",
    "name_en": "Seoul Int'l Jewelry, Gem & Accessories Show 2027",
@@ -2878,6 +3349,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105034"
   },
   {
+   "id": "AKEI-105404",
+   "name": "2027 케이펫페어 송도",
+   "name_en": "K-PET FAIR SONGDO 2027",
+   "name_short": "K-PET FAIR SONGDO 2027",
+   "start": "2027-08-13",
+   "end": "2027-08-15",
+   "venue": "송도컨벤시아(Songdo ConvensiA)",
+   "host": "(사)한국펫사료협회",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://k-pet.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105404"
+  },
+  {
    "id": "AKEI-105226",
    "name": "킨텍스 코베 베이비페어&유아교육전(8월)",
    "name_en": "KINTEX COBE Baby&Edu Fair",
@@ -2891,6 +3377,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105226"
+  },
+  {
+   "id": "AKEI-105382",
+   "name": "서울 코베 베이비페어&유아교육전(8월)",
+   "name_en": "SEOUL COBE Baby&Edu Fair",
+   "name_short": "SEOUL COBE Baby&Edu Fair",
+   "start": "2027-08-19",
+   "end": "2027-08-22",
+   "venue": "세텍(SETEC)",
+   "host": "메쎄이상",
+   "field": "임신/출산/육아",
+   "homepage": "http://cobe.co.kr/__setec.php",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105382"
   },
   {
    "id": "AKEI-105248",
@@ -2998,6 +3499,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105196"
   },
   {
+   "id": "AKEI-105362",
+   "name": "제5회 전국8도 로컬푸드 박람회",
+   "name_en": "The 5nd National 8th Province Local Food Fair",
+   "name_short": "The 5nd National 8th Province Local Food Fair",
+   "start": "2027-08-26",
+   "end": "2027-08-29",
+   "venue": "수원컨벤션센터(SCC)",
+   "host": "(주)한국전시산업원",
+   "field": "농수축산/식음료",
+   "homepage": "http://www.k-localfood.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105362"
+  },
+  {
    "id": "AKEI-105209",
    "name": "한국국제가구 및 인테리어산업대전",
    "name_en": "Korea International Furniture & Interior Fair",
@@ -3013,6 +3529,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105209"
   },
   {
+   "id": "AKEI-105384",
+   "name": "2027 생활낚시박람회",
+   "name_en": "FISHING KOREA 2027",
+   "name_short": "FISHING KOREA 2027",
+   "start": "2027-08-27",
+   "end": "2027-08-29",
+   "venue": "킨텍스(KINTEX)",
+   "host": "(주)서울메쎄",
+   "field": "레저/관광/스포츠",
+   "homepage": "http://www.fishing-korea.com/main",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105384"
+  },
+  {
    "id": "AKEI-105188",
    "name": "마이펫페어 2027 일산 Part 2",
    "name_en": "MYPETFAIR 2027 ILSAN PART 2",
@@ -3026,6 +3557,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105188"
+  },
+  {
+   "id": "AKEI-105405",
+   "name": "2027 안전산업박람회",
+   "name_en": "SAFETY EXPO KOREA 2027",
+   "name_short": "SAFETY EXPO KOREA 2027",
+   "start": "2027-09-01",
+   "end": "2027-09-03",
+   "venue": "킨텍스(KINTEX)",
+   "host": "행정안전부, 경기도",
+   "field": "공공/국방",
+   "homepage": "http://www.safetyexpokorea.kr/fairDash.do",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105405"
   },
   {
    "id": "AKEI-105164",
@@ -3148,6 +3694,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105270"
   },
   {
+   "id": "AKEI-105378",
+   "name": "2027 국제양자산업대전",
+   "name_en": "QUANTUM EXPO KOREA 2027",
+   "name_short": "QX KOREA 2027",
+   "start": "2027-09-22",
+   "end": "2027-09-24",
+   "venue": "코엑스(COEX)",
+   "host": "(주)제이엑스포, 한국양자산업협회, 양자신문",
+   "field": "전기/전자/정보통신/방송",
+   "homepage": "http://www.quantumexpo.co.kr",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105378"
+  },
+  {
    "id": "AKEI-105182",
    "name": "2027 스마트 워크 & 컨택센터 엑스포",
    "name_en": "Smart Work & Contact Center Expo 2027",
@@ -3253,6 +3814,21 @@
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105217"
   },
   {
+   "id": "AKEI-105374",
+   "name": "2027 카페창업쇼 in 수원",
+   "name_en": "2027 cafe start up expo in suwon",
+   "name_short": "2027 cafe start up expo in suwon",
+   "start": "2027-10-07",
+   "end": "2027-10-09",
+   "venue": "수원메쎄(SUWON MESSE)",
+   "host": "제일좋은전람",
+   "field": "농수축산/식음료",
+   "homepage": "http://cafefair.expopia.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105374"
+  },
+  {
    "id": "AKEI-105243",
    "name": "대구 베이비&키즈페어(10월)",
    "name_en": "DAEGU BABY & KIDS FAIR",
@@ -3266,6 +3842,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105243"
+  },
+  {
+   "id": "AKEI-105369",
+   "name": "제30회 제일창업박람회in 수원",
+   "name_en": "The Best KOREA FRANCHISE & SMALL BUSINESS FAIR",
+   "name_short": "The Best KOREA FRANCHISE & SMALL BUSINESS FAIR",
+   "start": "2027-10-07",
+   "end": "2027-10-09",
+   "venue": "수원메쎄(SUWON MESSE)",
+   "host": "제일좋은전람",
+   "field": "금융/부동산/전문서비스",
+   "homepage": "http://yesexpo.co.kr/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105369"
   },
   {
    "id": "AKEI-105332",
@@ -3356,6 +3947,21 @@
    "source": "AKEI",
    "source_name": "한국전시산업진흥회 AKEI",
    "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105239"
+  },
+  {
+   "id": "AKEI-105357",
+   "name": "2027 오토살롱테크코리아",
+   "name_en": "AUTO SALON TECH KOREA 2027",
+   "name_short": "ASTK 2027",
+   "start": "2027-10-15",
+   "end": "2027-10-17",
+   "venue": "킨텍스(KINTEX)",
+   "host": "서울메쎄(주) / 카테크(주)",
+   "field": "운송장비/서비스",
+   "homepage": "http://autosalonkorea.com/",
+   "source": "AKEI",
+   "source_name": "한국전시산업진흥회 AKEI",
+   "source_url": "https://www.akei.or.kr/bbs/board.php?bo_table=schedule&wr_id=105357"
   },
   {
    "id": "AKEI-105189",
@@ -3636,29 +4242,30 @@
    "source_url": "https://www.gep.or.kr/gept/ovrss/exbi/exbiInfo/exbiDetailMain.do?ovrssExbiCd=OVS000031112"
   },
   {
-   "id": "GEP-OVS000031522",
-   "name": "2027 미국 라스베가스 소비재전자 전시회",
-   "name_en": "CES",
+   "id": "GT10-2027-01",
+   "name": "CES 2027",
+   "name_en": "CES 2027",
    "name_short": "",
    "start": "2027-01-06",
    "end": "2027-01-09",
-   "venue": "미국 · 라스베가스",
+   "venue": "미국 · 라스베이거스",
    "country": "미국",
-   "city": "라스베가스",
-   "host": "Consumer Technology Association",
+   "city": "라스베이거스",
+   "host": "미국소비자기술협회(CTA)",
    "field": "IT·AI·가전",
    "item": "",
-   "desc": "세계가전전시회(CES·Consumer Electronics Show)는 미국소비자기술협회(CTA · Consumer Technology)가 주관해 매년 열리는 세계 최대 규모의 가전제품 전시회이다. 1967년 미국 뉴욕에서 제1회 대회가 열린 이후 지금까지 이어지면서 세계 가전업계의 흐름을 한눈에 볼 수 있는 권위있는 행사로 자리매김했으며, TV, 오디오, 비디오 등 일상 생활과 밀접한 전자제품을 주로 소개한다.",
-   "exhibitors": 5300,
-   "visitors": 148392,
+   "desc": "세계 최대 소비자 가전·IT 전시회. 2027년 1월 6일부터 9일까지 라스베이거스 컨벤션센터 일대에서 열리고, 미디어데이는 1월 4~5일입니다.",
+   "exhibitors": null,
+   "visitors": null,
    "ufi": false,
    "homepage": "https://www.ces.tech/",
-   "source": "KOTRA GEP",
-   "source_name": "KOTRA 글로벌 전시 플랫폼 GEP",
-   "source_url": "https://www.gep.or.kr/gept/ovrss/exbi/exbiInfo/exbiDetailMain.do?ovrssExbiCd=OVS000031522",
+   "source": "ExpoMate",
+   "source_name": "주최 측 공식 홈페이지",
+   "source_url": "https://www.ces.tech/",
    "featured": {
     "rank": 1,
-    "label": "2027 글로벌 10대 전시회"
+    "label": "2027 글로벌 10대 전시회",
+    "phase": ""
    },
    "verified_on": "2026-12-15"
   },
@@ -6228,7 +6835,7 @@
    "item": "",
    "desc": "개요: 1. 홍콩에서 개최되는 B2B 소비자 전자제품 전문 소싱 전시회 무역 허브: 아시아·태평양 지역 전자부품·완성제품 유통의 핵심 거점으로, 미국·유럽·일본·한국 등 여러 나라 제품의 재수출 경로 다국적 바이어 집결지: 다수의 다국적 제조기업이 판매·유통·소싱 사무소를 두고 있어, 한 도시에서 다양한 국적과 성격의 바이어를 만날 수 있음 전시 규모: 홍콩 AsiaWorld-Expo에서 약 4,000부스, 70,000㎡…",
    "exhibitors": 2063,
-   "visitors": 60000,
+   "visitors": 62391,
    "ufi": false,
    "homepage": "",
    "source": "KOTRA GEP",
@@ -6434,7 +7041,7 @@
    "host": "Magic Exhibitions HK Ltd.(Global Sources)",
    "field": "종합/기타",
    "item": "",
-   "desc": "Global Sources Mobile Electronics(춘계)는 홍콩 AsiaWorld-Expo에서 매년 4월 개최되는 세계적인 B2B 모바일 전자 전문 전시회로, 스마트폰·태블릿 등 모바일 기기부터 웨어러블, 모바일 액세서리, TWS, 에너지 저장 제품까지 최신 기술과 혁신 제품을 선보이는 글로벌 소싱 플랫폼이다. 약 2,800개 이상의 부스와 수많은 아시아 제조사가 참가하며, 전 세계 바이어와 제조사를 연결해 실질…",
+   "desc": "1. 홍콩에서 개최되는 모바일·스마트 기기 전문 소싱 전시회 무역 허브: 아시아·태평양 지역 전자부품·완성제품 유통의 핵심 거점으로, 미국·유럽·일본·한국 등 여러 나라 제품의 재수출 경로 다국적 바이어 집결지: 다수의 다국적 제조기업이 판매·유통·소싱 사무소를 두고 있어, 한 도시에서 다양한 국적과 성격의 바이어를 만날 수 있음 전시회 개요: 모바일 액세서리, 웨어러블, AI 기기, 스마트홈·보안·가전 전문 B2B 소싱…",
    "exhibitors": 1311,
    "visitors": null,
    "ufi": false,
@@ -9557,7 +10164,7 @@
    "country": "중국",
    "city": "홍콩",
    "host": "Magic Exhibitions HK Ltd.(Global Sources)",
-   "field": "종합/기타",
+   "field": "생활소비재",
    "item": "",
    "desc": "1. 홍콩에서 개최되는 B2B 소비자 전자제품 전문 소싱 전시회 무역 허브: 아시아·태평양 지역 전자부품·완성제품 유통의 핵심 거점으로, 미국·유럽·일본·한국 등 여러 나라 제품의 재수출 경로 다국적 바이어 집결지: 다수의 다국적 제조기업이 판매·유통·소싱 사무소를 두고 있어, 한 도시에서 다양한 국적과 성격의 바이어를 만날 수 있음 전시 규모: 홍콩 AsiaWorld-Expo에서 약 4,000부스, 70,000㎡ 규모로…",
    "exhibitors": 2095,
@@ -9669,7 +10276,7 @@
    "host": "Magic Exhibitions HK Ltd.(Global Sources)",
    "field": "전기/전자",
    "item": "",
-   "desc": "1. 홍콩에서 개최되는 모바일·스마트 기기 전문 소싱 전시회 l 무역 허브: 아시아·태평양 지역 전자부품·완성제품 유통의 핵심 거점으로, 미국·유럽·일본·한국 등 여러 나라 제품의 재수출 경로 l 다국적 바이어 집결지: 다수의 다국적 제조기업이 판매·유통·소싱 사무소를 두고 있어, 한 도시에서 다양한 국적과 성격의 바이어를 만날 수 있음 l 전시회 개요: 모바일 액세서리, 웨어러블, AI 기기, 스마트홈·보안·가전 전문 B…",
+   "desc": "1. 홍콩에서 개최되는 모바일·스마트 기기 전문 소싱 전시회 무역 허브: 아시아·태평양 지역 전자부품·완성제품 유통의 핵심 거점으로, 미국·유럽·일본·한국 등 여러 나라 제품의 재수출 경로 다국적 바이어 집결지: 다수의 다국적 제조기업이 판매·유통·소싱 사무소를 두고 있어, 한 도시에서 다양한 국적과 성격의 바이어를 만날 수 있음 전시회 개요: 모바일 액세서리, 웨어러블, AI 기기, 스마트홈·보안·가전 전문 B2B 소싱…",
    "exhibitors": 1561,
    "visitors": null,
    "ufi": false,
@@ -10477,9 +11084,7 @@
    "homepage": "https://www.ces.tech/",
    "homepage_label": "ces.tech",
    "desc": "세계 최대 소비자 가전·IT 전시회. 2027년 1월 6일부터 9일까지 라스베이거스 컨벤션센터 일대에서 열리고, 미디어데이는 1월 4~5일입니다.",
-   "matched_ids": [
-    "GEP-OVS000031522"
-   ]
+   "matched_ids": []
   },
   {
    "rank": 2,
