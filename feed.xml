@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Mon, 21 Dec 2026 01:45:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 01:45:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,16 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>헬스케어 대표기업 Intuitive — 다빈치 로봇수술과 Ion, 전시회에서 볼 것</title>
+      <link>https://expomate.co.kr/blog/intuitive-surgical-medtech-leader/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/intuitive-surgical-medtech-leader/</guid>
+      <pubDate>Tue, 22 Dec 2026 01:45:00 +0900</pubDate>
+      <category>산업 대표기업</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>1995년 설립, 미국 캘리포니아 서니베일의 Intuitive(인튜이티브). 다빈치 로봇수술 시스템과 5세대 다빈치 5, 힘 피드백(Force Feedback), 폐 생검 로봇 아이온(Ion)을 비전공자도 이해할 수 있게 정리하고, SRS 2026·AUA 2026·ISMICS 2026·STS 2026 참가 이력과 부스에서 확인할 세 가지를 담았습니다.</description>
+    </item>
 
     <item>
       <title>스마트제조 대표기업 Siemens — 산업 AI와 디지털 트윈, 전시회에서 볼 것</title>
