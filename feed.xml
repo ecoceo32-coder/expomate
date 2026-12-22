@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Tue, 22 Dec 2026 01:45:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 01:45:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,16 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>K-뷰티 대표기업 아모레퍼시픽 — 뷰티테크와 CES 7년 연속 혁신상, 전시회에서 볼 것</title>
+      <link>https://expomate.co.kr/blog/amorepacific-kbeauty-tech-leader/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/amorepacific-kbeauty-tech-leader/</guid>
+      <pubDate>Wed, 23 Dec 2026 01:45:00 +0900</pubDate>
+      <category>산업 대표기업</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>1945년 설립, 서울 용산의 아모레퍼시픽. 7년 연속 CES 혁신상(2020~2026)과 전자피부 플랫폼 스킨사이트, AI 피부 분석, 맞춤형 화장품 기술을 쉽게 풀고 CES 2026·VivaTech 2026·TFWA 2025 참가 이력과 부스에서 확인할 세 가지를 담았습니다.</description>
+    </item>
 
     <item>
       <title>헬스케어 대표기업 Intuitive — 다빈치 로봇수술과 Ion, 전시회에서 볼 것</title>
