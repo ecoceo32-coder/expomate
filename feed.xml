@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Thu, 24 Dec 2026 01:45:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 01:45:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,16 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>모빌리티 대표기업 현대모비스 — 전장·전동화에서 로보틱스까지, 전시회에서 볼 것</title>
+      <link>https://expomate.co.kr/blog/hyundai-mobis-mobility-tech-leader/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/hyundai-mobis-mobility-tech-leader/</guid>
+      <pubDate>Fri, 25 Dec 2026 01:45:00 +0900</pubDate>
+      <category>산업 대표기업</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>1977년 설립, 서울 강남구 테헤란로의 현대모비스. 2025년 연결 매출 61조 1,181억 원, 통합 칵핏 M.VICS 8.0, 홀로그래픽 윈드쉴드 디스플레이, 로보틱스 액추에이터를 쉽게 풀고 CES 2027·IAA 모빌리티 2025 참가 이력과 부스에서 확인할 세 가지를 담았습니다.</description>
+    </item>
 
     <item>
       <title>에너지 대표기업 슈나이더 일렉트릭 — 데이터센터 전력과 EcoStruxure, 전시회에서 볼 것</title>
