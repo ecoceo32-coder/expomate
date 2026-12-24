@@ -155,14 +155,14 @@ fieldset { border: 0; margin: 0; padding: 0; }
   gap: 22px;
 }
 
-/* 로고 — EXPOMATE 워드마크 이미지 + 하단 태그라인 */
+/* 로고 — Global CNS family CI (CNS | EXPOMATE) + 하단 태그라인 */
 .brand {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
   flex-shrink: 0;
-  --logo-h: 32px;
+  --logo-h: 40px;
 }
 .brand-logo {
   display: block;
@@ -1459,7 +1459,7 @@ input[type="range"]::-moz-range-thumb {
   align-items: start;
 }
 .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.footer-brand .brand { --logo-h: 34px; }
+.footer-brand .brand { --logo-h: 40px; }
 .footer-blurb { font-size: .82rem; color: var(--muted); line-height: 1.6; }
 .footer-info p { font-size: .78rem; color: var(--muted); line-height: 1.75; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: flex-end; }
@@ -1743,7 +1743,7 @@ input[type="range"]::-moz-range-thumb {
   .main-nav .nav-cta-mobile { display: inline-flex; margin-top: 8px; justify-content: center; }
   .nav-toggle { display: flex; }
   .header-cta { display: inline-flex; margin-left: auto; }
-  .brand { --logo-h: 28px; }
+  .brand { --logo-h: 36px; }
   .brand-tag { font-size: 9px; }
   .header-inner { gap: 12px; }
   .lang-switch { padding: 3px 6px; }
@@ -1888,7 +1888,7 @@ input[type="range"]::-moz-range-thumb {
   .hero-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .hero-facts li:last-child { grid-column: 1 / -1; }
   .trust-list { grid-template-columns: 1fr; }
-  .brand { --logo-h: 26px; }
+  .brand { --logo-h: 34px; }
   .brand-tag { font-size: 8.5px; }
 }
 
