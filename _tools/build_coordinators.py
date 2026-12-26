@@ -179,8 +179,8 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css?v=20261224a">
-<link rel="stylesheet" href="assets/css/coordinators.css?v=20261226a">
-<link rel="stylesheet" href="assets/css/network.css?v=20261226a">
+<link rel="stylesheet" href="assets/css/coordinators.css?v=20261226b">
+<link rel="stylesheet" href="assets/css/network.css?v=20261226b">
 </head>
 <body id="top">
 
@@ -266,12 +266,12 @@ TEMPLATE = """<!DOCTYPE html>
   </div>
 </footer>
 
-<script src="assets/vendor/d3-array.min.js?v=20261226a" defer></script>
-<script src="assets/vendor/d3-geo.min.js?v=20261226a" defer></script>
-<script src="assets/vendor/topojson-client.min.js?v=20261226a" defer></script>
-<script src="assets/js/network.js?v=20261226a" defer></script>
+<script src="assets/vendor/d3-array.min.js?v=20261226b" defer></script>
+<script src="assets/vendor/d3-geo.min.js?v=20261226b" defer></script>
+<script src="assets/vendor/topojson-client.min.js?v=20261226b" defer></script>
+<script src="assets/js/network.js?v=20261226b" defer></script>
 <script src="assets/js/main.js?v=20261208c" defer></script>
-<script src="assets/js/coordinators.js?v=20261226a" defer></script>
+<script src="assets/js/coordinators.js?v=20261226b" defer></script>
 </body>
 </html>
 """

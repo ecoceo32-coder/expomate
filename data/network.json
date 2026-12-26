@@ -1,10 +1,20 @@
 {
  "updated": "2026-12-26",
- "source": "data/coordinators.json",
+ "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
- "total": 154,
- "countryCount": 13,
- "cityCount": 46,
+ "total": 298,
+ "registeredTotal": 416,
+ "countryCount": 28,
+ "cityCount": 73,
+ "languageCount": 26,
+ "boardTotal": 154,
+ "localTotal": 262,
+ "dedupe": {
+  "expomateRegistered": 188,
+  "localinterpRegistered": 262,
+  "shared": 152,
+  "unique": 298
+ },
  "groups": {
   "domestic": 115,
   "us": 39
@@ -27,78 +37,58 @@
     36.4
    ],
    "flag": "assets/flags/kr.svg",
-   "total": 79,
+   "total": 179,
+   "boardTotal": 79,
+   "localCount": 100,
+   "hasBoard": true,
    "cities": [
     {
      "name": "서울",
-     "count": 44,
-     "coord": [
-      126.98,
-      37.57
-     ]
+     "count": 90
     },
     {
      "name": "경기",
-     "count": 23,
-     "coord": [
-      127.05,
-      37.35
-     ]
+     "count": 56
     },
     {
      "name": "인천",
-     "count": 6,
-     "coord": [
-      126.7,
-      37.46
-     ]
+     "count": 10
     },
     {
      "name": "부산",
-     "count": 2,
-     "coord": [
-      129.07,
-      35.18
-     ]
+     "count": 8
     },
     {
-     "name": "거제",
-     "count": 1,
-     "coord": [
-      128.62,
-      34.88
-     ]
+     "name": "경남",
+     "count": 4
     },
     {
      "name": "대구",
-     "count": 1,
-     "coord": [
-      128.6,
-      35.87
-     ]
+     "count": 2
     },
     {
      "name": "대전",
-     "count": 1,
-     "coord": [
-      127.38,
-      36.35
-     ]
+     "count": 2
     },
     {
-     "name": "전주",
-     "count": 1,
-     "coord": [
-      127.15,
-      35.82
-     ]
+     "name": "경북",
+     "count": 1
+    },
+    {
+     "name": "전북",
+     "count": 1
+    },
+    {
+     "name": "충북",
+     "count": 1
     }
    ],
    "languages": [
     "한국어",
     "영어",
     "중국어",
-    "일본어"
+    "일본어",
+    "스페인어"
    ],
    "roles": {
     "코디": 13,
@@ -117,138 +107,81 @@
     39.5
    ],
    "flag": "assets/flags/us.svg",
-   "total": 37,
+   "total": 76,
+   "boardTotal": 37,
+   "localCount": 39,
+   "hasBoard": true,
    "cities": [
     {
      "name": "라스베이거스",
-     "count": 10,
-     "coord": [
-      -115.14,
-      36.17
-     ]
+     "count": 19
     },
     {
      "name": "솔트레이크시티",
-     "count": 6,
-     "coord": [
-      -111.89,
-      40.76
-     ]
+     "count": 11
     },
     {
      "name": "뉴욕",
-     "count": 4,
-     "coord": [
-      -74.0,
-      40.71
-     ]
+     "count": 10
     },
     {
      "name": "로스앤젤레스",
-     "count": 3,
-     "coord": [
-      -118.24,
-      34.05
-     ]
-    },
-    {
-     "name": "애틀랜타",
-     "count": 3,
-     "coord": [
-      -83.99,
-      33.96
-     ]
-    },
-    {
-     "name": "뉴저지",
-     "count": 1,
-     "coord": [
-      -74.17,
-      40.74
-     ]
+     "count": 7
     },
     {
      "name": "댈러스",
-     "count": 1,
-     "coord": [
-      -96.8,
-      32.78
-     ]
+     "count": 5
     },
     {
-     "name": "롱비치",
-     "count": 1,
-     "coord": [
-      -118.19,
-      33.77
-     ]
-    },
-    {
-     "name": "미시간",
-     "count": 1,
-     "coord": [
-      -84.55,
-      43.55
-     ]
-    },
-    {
-     "name": "샌디에이고",
-     "count": 1,
-     "coord": [
-      -117.16,
-      32.72
-     ]
-    },
-    {
-     "name": "샌프란시스코",
-     "count": 1,
-     "coord": [
-      -122.42,
-      37.77
-     ]
-    },
-    {
-     "name": "시카고",
-     "count": 1,
-     "coord": [
-      -87.63,
-      41.88
-     ]
+     "name": "애틀랜타",
+     "count": 5
     },
     {
      "name": "오렌지카운티",
-     "count": 1,
-     "coord": [
-      -117.85,
-      33.72
-     ]
+     "count": 3
     },
     {
-     "name": "지역 미기재",
-     "count": 1,
-     "coord": null
+     "name": "뉴저지",
+     "count": 2
     },
     {
-     "name": "캘리포니아",
-     "count": 1,
-     "coord": [
-      -119.42,
-      36.78
-     ]
+     "name": "샌디에이고",
+     "count": 2
+    },
+    {
+     "name": "시카고",
+     "count": 2
     },
     {
      "name": "포틀랜드",
-     "count": 1,
-     "coord": [
-      -122.68,
-      45.52
-     ]
+     "count": 2
+    },
+    {
+     "name": "롱비치",
+     "count": 1
+    },
+    {
+     "name": "미시간",
+     "count": 1
+    },
+    {
+     "name": "샌프란시스코",
+     "count": 1
+    },
+    {
+     "name": "캘리포니아",
+     "count": 1
+    },
+    {
+     "name": "필라델피아",
+     "count": 1
     }
    ],
    "languages": [
     "한국어",
     "영어",
-    "중국어"
+    "중국어",
+    "스페인어"
    ],
    "roles": {
     "코디": 2,
@@ -267,21 +200,22 @@
     1.35
    ],
    "flag": "assets/flags/sg.svg",
-   "total": 9,
+   "total": 26,
+   "boardTotal": 9,
+   "localCount": 17,
+   "hasBoard": true,
    "cities": [
     {
      "name": "싱가포르",
-     "count": 9,
-     "coord": [
-      103.82,
-      1.35
-     ]
+     "count": 26
     }
    ],
    "languages": [
     "한국어",
     "영어",
-    "중국어"
+    "중국어",
+    "일본어",
+    "미얀마어"
    ],
    "roles": {
     "코디": 0,
@@ -291,58 +225,37 @@
    }
   },
   {
-   "code": "de",
-   "name": "독일",
-   "nameEn": "Germany",
-   "iso": "276",
+   "code": "jp",
+   "name": "일본",
+   "nameEn": "Japan",
+   "iso": "392",
    "anchor": [
-    10.4,
-    51.2
+    138.0,
+    36.2
    ],
-   "flag": "assets/flags/de.svg",
-   "total": 5,
+   "flag": "assets/flags/jp.svg",
+   "total": 19,
+   "boardTotal": 1,
+   "localCount": 18,
+   "hasBoard": true,
    "cities": [
     {
-     "name": "함부르크",
-     "count": 2,
-     "coord": [
-      9.99,
-      53.55
-     ]
+     "name": "도쿄",
+     "count": 17
     },
     {
-     "name": "뮌헨",
-     "count": 1,
-     "coord": [
-      11.58,
-      48.14
-     ]
-    },
-    {
-     "name": "슈투트가르트",
-     "count": 1,
-     "coord": [
-      9.18,
-      48.78
-     ]
-    },
-    {
-     "name": "쾰른",
-     "count": 1,
-     "coord": [
-      6.96,
-      50.94
-     ]
+     "name": "교토·오사카·고베",
+     "count": 2
     }
    ],
    "languages": [
     "한국어",
-    "독일어",
+    "일본어",
     "영어"
    ],
    "roles": {
     "코디": 0,
-    "통역": 5,
+    "통역": 1,
     "코디·통역": 0,
     "미구분": 0
    }
@@ -357,23 +270,22 @@
     23.9
    ],
    "flag": "assets/flags/ae.svg",
-   "total": 4,
+   "total": 17,
+   "boardTotal": 4,
+   "localCount": 13,
+   "hasBoard": true,
    "cities": [
     {
      "name": "두바이",
-     "count": 2,
-     "coord": [
-      55.27,
-      25.2
-     ]
+     "count": 12
     },
     {
      "name": "아부다비",
-     "count": 2,
-     "coord": [
-      54.37,
-      24.45
-     ]
+     "count": 4
+    },
+    {
+     "name": "샤르자",
+     "count": 1
     }
    ],
    "languages": [
@@ -389,59 +301,169 @@
    }
   },
   {
-   "code": "cn",
-   "name": "중국",
-   "nameEn": "China",
-   "iso": "156",
+   "code": "de",
+   "name": "독일",
+   "nameEn": "Germany",
+   "iso": "276",
    "anchor": [
-    104.5,
-    35.5
+    10.4,
+    51.2
    ],
-   "flag": "assets/flags/cn.svg",
-   "total": 4,
+   "flag": "assets/flags/de.svg",
+   "total": 15,
+   "boardTotal": 5,
+   "localCount": 10,
+   "hasBoard": true,
    "cities": [
     {
-     "name": "광저우",
-     "count": 1,
-     "coord": [
-      113.26,
-      23.13
-     ]
+     "name": "함부르크",
+     "count": 9
     },
     {
-     "name": "선전",
-     "count": 1,
-     "coord": [
-      114.06,
-      22.54
-     ]
+     "name": "뮌헨",
+     "count": 2
     },
     {
-     "name": "중국 전역",
-     "count": 1,
-     "coord": [
-      104.5,
-      35.5
-     ]
+     "name": "슈투트가르트",
+     "count": 2
     },
     {
-     "name": "칭다오",
-     "count": 1,
-     "coord": [
-      120.38,
-      36.07
-     ]
+     "name": "쾰른",
+     "count": 2
+    }
+   ],
+   "languages": [
+    "한국어",
+    "독일어",
+    "영어"
+   ],
+   "roles": {
+    "코디": 0,
+    "통역": 5,
+    "코디·통역": 0,
+    "미구분": 0
+   }
+  },
+  {
+   "code": "es",
+   "name": "스페인",
+   "nameEn": "Spain",
+   "iso": "724",
+   "anchor": [
+    -3.6,
+    40.2
+   ],
+   "flag": "assets/flags/es.svg",
+   "total": 14,
+   "boardTotal": 3,
+   "localCount": 11,
+   "hasBoard": true,
+   "cities": [
+    {
+     "name": "마드리드",
+     "count": 10
+    },
+    {
+     "name": "바르셀로나",
+     "count": 4
+    }
+   ],
+   "languages": [
+    "한국어",
+    "스페인어",
+    "영어",
+    "이탈리아어"
+   ],
+   "roles": {
+    "코디": 1,
+    "통역": 2,
+    "코디·통역": 0,
+    "미구분": 0
+   }
+  },
+  {
+   "code": "vn",
+   "name": "베트남",
+   "nameEn": "Vietnam",
+   "iso": "704",
+   "anchor": [
+    106.6,
+    16.5
+   ],
+   "flag": "assets/flags/vn.svg",
+   "total": 12,
+   "boardTotal": 3,
+   "localCount": 9,
+   "hasBoard": true,
+   "cities": [
+    {
+     "name": "호치민",
+     "count": 10
+    },
+    {
+     "name": "베트남",
+     "count": 1
+    },
+    {
+     "name": "하노이",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "베트남어",
+    "영어",
+    "일본어"
+   ],
+   "roles": {
+    "코디": 0,
+    "통역": 2,
+    "코디·통역": 1,
+    "미구분": 0
+   }
+  },
+  {
+   "code": "tw",
+   "name": "대만",
+   "nameEn": "Taiwan",
+   "iso": "158",
+   "anchor": [
+    121.0,
+    23.8
+   ],
+   "flag": "assets/flags/tw.svg",
+   "total": 11,
+   "boardTotal": 3,
+   "localCount": 8,
+   "hasBoard": true,
+   "cities": [
+    {
+     "name": "타이베이",
+     "count": 6
+    },
+    {
+     "name": "대만 전역",
+     "count": 2
+    },
+    {
+     "name": "타이중",
+     "count": 2
+    },
+    {
+     "name": "가오슝",
+     "count": 1
     }
    ],
    "languages": [
     "한국어",
     "중국어",
-    "영어"
+    "영어",
+    "대만어"
    ],
    "roles": {
-    "코디": 1,
-    "통역": 3,
-    "코디·통역": 0,
+    "코디": 0,
+    "통역": 2,
+    "코디·통역": 1,
     "미구분": 0
    }
   },
@@ -455,31 +477,22 @@
     15.2
    ],
    "flag": "assets/flags/th.svg",
-   "total": 4,
+   "total": 10,
+   "boardTotal": 4,
+   "localCount": 6,
+   "hasBoard": true,
    "cities": [
     {
      "name": "방콕",
-     "count": 2,
-     "coord": [
-      100.5,
-      13.75
-     ]
+     "count": 6
     },
     {
      "name": "치앙마이",
-     "count": 1,
-     "coord": [
-      98.99,
-      18.79
-     ]
+     "count": 2
     },
     {
      "name": "코사무이",
-     "count": 1,
-     "coord": [
-      100.06,
-      9.51
-     ]
+     "count": 2
     }
    ],
    "languages": [
@@ -495,124 +508,46 @@
    }
   },
   {
-   "code": "tw",
-   "name": "대만",
-   "nameEn": "Taiwan",
-   "iso": "158",
+   "code": "cn",
+   "name": "중국",
+   "nameEn": "China",
+   "iso": "156",
    "anchor": [
-    121.0,
-    23.8
+    104.5,
+    35.5
    ],
-   "flag": "assets/flags/tw.svg",
-   "total": 3,
+   "flag": "assets/flags/cn.svg",
+   "total": 9,
+   "boardTotal": 4,
+   "localCount": 5,
+   "hasBoard": true,
    "cities": [
     {
-     "name": "타이베이",
-     "count": 2,
-     "coord": [
-      121.56,
-      25.03
-     ]
+     "name": "광저우",
+     "count": 4
     },
     {
-     "name": "타이중",
-     "count": 1,
-     "coord": [
-      120.68,
-      24.15
-     ]
+     "name": "중국 전역",
+     "count": 2
+    },
+    {
+     "name": "칭다오",
+     "count": 2
+    },
+    {
+     "name": "선전",
+     "count": 1
     }
    ],
    "languages": [
     "한국어",
     "중국어",
-    "영어"
-   ],
-   "roles": {
-    "코디": 0,
-    "통역": 2,
-    "코디·통역": 1,
-    "미구분": 0
-   }
-  },
-  {
-   "code": "vn",
-   "name": "베트남",
-   "nameEn": "Vietnam",
-   "iso": "704",
-   "anchor": [
-    106.6,
-    16.5
-   ],
-   "flag": "assets/flags/vn.svg",
-   "total": 3,
-   "cities": [
-    {
-     "name": "호치민",
-     "count": 2,
-     "coord": [
-      106.66,
-      10.76
-     ]
-    },
-    {
-     "name": "베트남",
-     "count": 1,
-     "coord": [
-      106.0,
-      16.0
-     ]
-    }
-   ],
-   "languages": [
-    "한국어",
-    "베트남어",
-    "영어"
-   ],
-   "roles": {
-    "코디": 0,
-    "통역": 2,
-    "코디·통역": 1,
-    "미구분": 0
-   }
-  },
-  {
-   "code": "es",
-   "name": "스페인",
-   "nameEn": "Spain",
-   "iso": "724",
-   "anchor": [
-    -3.6,
-    40.2
-   ],
-   "flag": "assets/flags/es.svg",
-   "total": 3,
-   "cities": [
-    {
-     "name": "마드리드",
-     "count": 2,
-     "coord": [
-      -3.7,
-      40.42
-     ]
-    },
-    {
-     "name": "바르셀로나",
-     "count": 1,
-     "coord": [
-      2.17,
-      41.39
-     ]
-    }
-   ],
-   "languages": [
-    "한국어",
-    "스페인어",
-    "영어"
+    "영어",
+    "광동어"
    ],
    "roles": {
     "코디": 1,
-    "통역": 2,
+    "통역": 3,
     "코디·통역": 0,
     "미구분": 0
    }
@@ -627,20 +562,20 @@
     -35.0
    ],
    "flag": "assets/flags/ar.svg",
-   "total": 1,
+   "total": 4,
+   "boardTotal": 1,
+   "localCount": 3,
+   "hasBoard": true,
    "cities": [
     {
      "name": "부에노스아이레스",
-     "count": 1,
-     "coord": [
-      -58.38,
-      -34.6
-     ]
+     "count": 4
     }
    ],
    "languages": [
     "한국어",
-    "스페인어"
+    "스페인어",
+    "영어"
    ],
    "roles": {
     "코디": 0,
@@ -650,36 +585,309 @@
    }
   },
   {
-   "code": "jp",
-   "name": "일본",
-   "nameEn": "Japan",
-   "iso": "392",
+   "code": "ca",
+   "name": "캐나다",
+   "nameEn": "Canada",
+   "iso": "124",
    "anchor": [
-    138.0,
-    36.2
+    -106.0,
+    56.5
    ],
-   "flag": "assets/flags/jp.svg",
-   "total": 1,
+   "flag": "assets/flags/ca.svg",
+   "total": 4,
+   "boardTotal": 0,
+   "localCount": 4,
+   "hasBoard": false,
    "cities": [
     {
-     "name": "교토·오사카·고베",
-     "count": 1,
-     "coord": [
-      135.5,
-      34.99
-     ]
+     "name": "몬트리올",
+     "count": 1
+    },
+    {
+     "name": "밴쿠버",
+     "count": 1
+    },
+    {
+     "name": "사스카툰",
+     "count": 1
+    },
+    {
+     "name": "오타와",
+     "count": 1
     }
    ],
    "languages": [
     "한국어",
-    "일본어"
+    "영어",
+    "중국어"
    ],
-   "roles": {
-    "코디": 0,
-    "통역": 1,
-    "코디·통역": 0,
-    "미구분": 0
-   }
+   "roles": {}
+  },
+  {
+   "code": "ru",
+   "name": "러시아",
+   "nameEn": "Russia",
+   "iso": "643",
+   "anchor": [
+    37.62,
+    55.76
+   ],
+   "flag": "assets/flags/ru.svg",
+   "total": 3,
+   "boardTotal": 0,
+   "localCount": 3,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "모스크바",
+     "count": 3
+    }
+   ],
+   "languages": [
+    "한국어",
+    "러시아어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "jo",
+   "name": "요르단",
+   "nameEn": "Jordan",
+   "iso": "400",
+   "anchor": [
+    36.5,
+    31.3
+   ],
+   "flag": "assets/flags/jo.svg",
+   "total": 3,
+   "boardTotal": 0,
+   "localCount": 3,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "암만",
+     "count": 3
+    }
+   ],
+   "languages": [
+    "한국어",
+    "아랍어",
+    "영어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "id",
+   "name": "인도네시아",
+   "nameEn": "Indonesia",
+   "iso": "360",
+   "anchor": [
+    106.85,
+    -6.2
+   ],
+   "flag": "assets/flags/id.svg",
+   "total": 2,
+   "boardTotal": 0,
+   "localCount": 2,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "울산",
+     "count": 1
+    },
+    {
+     "name": "자카르타",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "인도네시아어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "bd",
+   "name": "방글라데시",
+   "nameEn": "Bangladesh",
+   "iso": "050",
+   "anchor": [
+    90.41,
+    23.81
+   ],
+   "flag": "assets/flags/bd.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "다카",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "벵골어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "bw",
+   "name": "보츠와나",
+   "nameEn": "Botswana",
+   "iso": "072",
+   "anchor": [
+    25.91,
+    -24.65
+   ],
+   "flag": "assets/flags/bw.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "가보로네",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "영어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "rs",
+   "name": "세르비아",
+   "nameEn": "Serbia",
+   "iso": "688",
+   "anchor": [
+    20.46,
+    44.82
+   ],
+   "flag": "assets/flags/rs.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "베오그라드",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "세르비아어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "se",
+   "name": "스웨덴",
+   "nameEn": "Sweden",
+   "iso": "752",
+   "anchor": [
+    13.0,
+    55.6
+   ],
+   "flag": "assets/flags/se.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "말뫼",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "스웨덴어",
+    "영어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "at",
+   "name": "오스트리아",
+   "nameEn": "Austria",
+   "iso": "040",
+   "anchor": [
+    16.37,
+    48.21
+   ],
+   "flag": "assets/flags/at.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "빈",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "독일어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "ug",
+   "name": "우간다",
+   "nameEn": "Uganda",
+   "iso": "800",
+   "anchor": [
+    32.58,
+    0.35
+   ],
+   "flag": "assets/flags/ug.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "캄팔라",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "영어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "eg",
+   "name": "이집트",
+   "nameEn": "Egypt",
+   "iso": "818",
+   "anchor": [
+    31.24,
+    30.04
+   ],
+   "flag": "assets/flags/eg.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "카이로",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "아랍어"
+   ],
+   "roles": {}
   },
   {
    "code": "cz",
@@ -692,14 +900,13 @@
    ],
    "flag": "assets/flags/cz.svg",
    "total": 1,
+   "boardTotal": 1,
+   "localCount": 0,
+   "hasBoard": true,
    "cities": [
     {
      "name": "체코",
-     "count": 1,
-     "coord": [
-      15.47,
-      49.82
-     ]
+     "count": 1
     }
    ],
    "languages": [
@@ -713,6 +920,112 @@
     "코디·통역": 1,
     "미구분": 0
    }
+  },
+  {
+   "code": "pg",
+   "name": "파푸아뉴기니",
+   "nameEn": "Papua New Guinea",
+   "iso": "598",
+   "anchor": [
+    147.18,
+    -9.44
+   ],
+   "flag": "assets/flags/pg.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "포트모르스비",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "영어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "ph",
+   "name": "필리핀",
+   "nameEn": "Philippines",
+   "iso": "608",
+   "anchor": [
+    121.0,
+    14.6
+   ],
+   "flag": "assets/flags/ph.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "마닐라",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "필리핀어",
+    "영어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "hu",
+   "name": "헝가리",
+   "nameEn": "Hungary",
+   "iso": "348",
+   "anchor": [
+    19.04,
+    47.5
+   ],
+   "flag": "assets/flags/hu.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "부다페스트",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "헝가리어"
+   ],
+   "roles": {}
+  },
+  {
+   "code": "hk",
+   "name": "홍콩",
+   "nameEn": "Hong Kong",
+   "iso": "344",
+   "anchor": [
+    114.17,
+    22.32
+   ],
+   "flag": "assets/flags/hk.svg",
+   "total": 1,
+   "boardTotal": 0,
+   "localCount": 1,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "홍콩",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "중국어",
+    "영어"
+   ],
+   "roles": {}
   }
  ]
 }

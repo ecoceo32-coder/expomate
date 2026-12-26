@@ -123,7 +123,9 @@
       } catch (e) { /* ignore */ }
     }
     try {
-      window.dispatchEvent(new CustomEvent("expo:country-change", { detail: { code: code } }));
+      if (!opts || !opts.noevent) {
+        window.dispatchEvent(new CustomEvent("expo:country-change", { detail: { code: code } }));
+      }
     } catch (e) { /* ignore */ }
   }
 
@@ -171,7 +173,12 @@
       .then(function (net) {
         state.meta = {};
         ((net && net.countries) || []).forEach(function (c) {
-          state.meta[c.code] = { name: c.name, total: c.total, flag: c.flag };
+          state.meta[c.code] = {
+            name: c.name,
+            total: c.boardTotal != null ? c.boardTotal : c.total,
+            hasBoard: !!c.hasBoard,
+            flag: c.flag
+          };
         });
         applyFilter();
       })
@@ -181,7 +188,10 @@
   function load() {
     try {
       var initial = new URLSearchParams(window.location.search).get("country") || "";
-      if (initial) state.active = initial;
+      // 엑스포메이트 인력 게시판에 글이 있는 국가만 필터를 건다. LOCAL INTERP 전용 국가는 여기서 걸러 줄 글이 없다.
+      if (initial && document.querySelector('.coord-table tbody tr[data-country="' + initial.replace(/"/g, "") + '"]')) {
+        state.active = initial;
+      }
     } catch (e) { /* ignore */ }
 
     // 정적 행에도 data-country 가 있으므로, JSON 을 기다리지 않고 바로 필터를 건다.

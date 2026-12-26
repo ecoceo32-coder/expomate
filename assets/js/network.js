@@ -1,10 +1,13 @@
-/* 엑스포메이트 — 코디·통역 글로벌 네트워크 세계 지도
+/* 엑스포메이트 — 글로벌씨엔스 통합 글로벌 네트워크 세계 지도 (엑스포메이트 · LOCAL INTERP)
    - data/network.json (국가·도시·언어·역할 통계만, 개인정보 없음) 을 읽어
      assets/data/countries-110m.json (world-atlas, d3-geo) 로 SVG 세계 지도를 그린다.
+   - 핀은 국기만 표시한다. 호버·클릭 시 국가명·주요 도시·가능 언어를 보여 준다.
    - 국기 이미지는 assets/flags/{code}.svg (flagcdn SVG 를 직접 보관). 이모지 없음.
-   - [data-network="filter"] (coordinators.html): 국가를 누르면 인력 게시판(표)을 걸러 준다.
+   - [data-network="filter"] (coordinators.html): 엑스포메이트 인력 게시판이 있는 국가(hasBoard)는
+     누르면 인력 게시판(표)을 걸러 준다. LOCAL INTERP 전용 국가는 필터 없이 통역 매칭 안내를 보여 준다.
      window.ExpoMateCoordinators.setCountry(code) · 'expo:country-change' 이벤트와 연동.
-   - [data-network="link"] (index.html): 국가를 누르면 coordinators.html?country=.. 로 이동한다.
+   - [data-network="link"] (index.html): 게시판 국가는 누르면 coordinators.html?country=.. 로,
+     LOCAL INTERP 전용 국가는 상세 안내와 localinterp.com 통역 매칭 문의로 연결한다.
    JS 가 없으면 빌드 시 만든 KPI·국기 카드가 그대로 보인다. */
 (function () {
   "use strict";
@@ -13,6 +16,7 @@
   var WORLD_URL = "assets/data/countries-110m.json";
   var ROSTER_PAGE = "coordinators.html";
   var ROSTER_ANCHOR = "#coord-filter";
+  var LOCAL_URL = "https://localinterp.com/";
   var SVG_NS = "http://www.w3.org/2000/svg";
 
   function esc(value) {
@@ -31,6 +35,8 @@
   function rosterHref(code) {
     return ROSTER_PAGE + "?country=" + encodeURIComponent(code) + ROSTER_ANCHOR;
   }
+
+  function hasBoard(c) { return !!(c && c.hasBoard); }
 
   function hexToRgb(hex) {
     var h = hex.replace("#", "");
@@ -107,7 +113,7 @@
     var width = Math.max(280, Math.round(stage.clientWidth || 960));
     var narrow = width < 620;
     var height = narrow
-      ? Math.round(Math.min(300, Math.max(200, width * 0.62)))
+      ? Math.round(Math.min(320, Math.max(230, width * 0.8)))
       : Math.round(Math.min(500, Math.max(300, width * 0.46)));
 
     this.width = width;
@@ -203,25 +209,24 @@
       self.bubbles[c.code] = circle;
 
       var pin;
-      if (self.mode === "link") {
+      var pinLink = self.mode === "link" && hasBoard(c);
+      if (pinLink) {
         pin = document.createElement("a");
         pin.setAttribute("href", rosterHref(c.code));
       } else {
         pin = document.createElement("button");
         pin.type = "button";
       }
-      pin.className = "wm-pin" + (narrow ? " is-narrow" : "");
+      pin.className = "wm-pin" + (narrow ? " is-narrow" : "") + (hasBoard(c) ? "" : " is-local");
       pin.setAttribute("data-country", c.code);
-      pin.setAttribute("aria-label", c.name + " " + c.total + "명" + (self.mode === "link" ? " — 인력 게시판에서 보기" : " — 선택"));
-      pin.innerHTML =
-        '<img src="' + esc(c.flag) + '" alt="' + esc(c.name) + ' 국기" width="' + (narrow ? 22 : 20) + '" height="' + (narrow ? 15 : 14) + '">' +
-        (narrow ? "" : '<span aria-hidden="true">' + c.total + "</span>");
+      pin.setAttribute("aria-label", c.name + " — 주요 도시 " + topCities(c, 2) + ", 가능 언어 " + c.languages.join(" · "));
+      pin.innerHTML = '<img src="' + esc(c.flag) + '" alt="' + esc(c.name) + ' 국기" width="' + (narrow ? 20 : 24) + '" height="' + (narrow ? 14 : 16) + '">';
       pin.style.visibility = "hidden";
       pin.addEventListener("mouseenter", function () { self.hover(c.code); });
       pin.addEventListener("mouseleave", function () { self.unhover(); });
       pin.addEventListener("focus", function () { self.hover(c.code); });
       pin.addEventListener("blur", function () { self.unhover(); });
-      if (self.mode !== "link") {
+      if (!pinLink) {
         pin.addEventListener("click", function () { self.select(c.code); });
       }
       stage.appendChild(pin);
@@ -320,6 +325,16 @@
     out.push({ left: x - r - gap - w, top: y + r + gap });   // 왼쪽 아래
     for (var k = 1; k <= 3; k++) out.push({ left: x - w / 2, top: y - r - gap - h - k * (h + 5) }); // 위로 쌓기
     for (k = 1; k <= 2; k++) out.push({ left: x - w / 2, top: y + r + gap + k * (h + 5) });         // 아래로 쌓기
+    // 국가가 늘어나 겹치면 바깥 원을 넓혀 가며 빈자리를 찾는다
+    var steps = [1.2, 1.9, 2.7, 3.6, 4.6, 5.7, 7.0, 8.4];
+    for (var s = 0; s < steps.length; s++) {
+      var dy = (r + gap) + steps[s] * (h + gap);
+      var dx = (r + gap) + steps[s] * (w + gap) * 0.9;
+      for (var a = 0; a < 12; a++) {
+        var ang = (Math.PI * 2 * a) / 12;
+        out.push({ left: x + Math.cos(ang) * dx - w / 2, top: y + Math.sin(ang) * dy - h / 2 });
+      }
+    }
     return out;
   };
 
@@ -334,7 +349,8 @@
     if (!pt) return;
     var tip = this.tipEl;
     tip.innerHTML =
-      '<div class="wm-tip-head"><img src="' + esc(c.flag) + '" alt=""><strong>' + esc(c.name) + "</strong><span>" + c.total + "명</span></div>" +
+      '<div class="wm-tip-head"><img src="' + esc(c.flag) + '" alt=""><strong>' + esc(c.name) + "</strong>" +
+      (hasBoard(c) ? "" : '<span class="wm-tip-tag">LOCAL INTERP</span>') + "</div>" +
       '<div class="wm-tip-row">주요 도시 <b>' + esc(topCities(c, 3)) + "</b></div>" +
       '<div class="wm-tip-row">가능 언어 <b>' + esc(c.languages.join(" · ")) + "</b></div>";
     tip.classList.add("is-on");
@@ -356,16 +372,26 @@
   };
 
   function topCities(c, n) {
-    var list = c.cities.slice(0, n).map(function (x) { return x.name + " " + x.count; });
-    if (c.cities.length > n) list.push("외 " + (c.cities.length - n));
-    return list.join(" · ");
+    var text = c.cities.slice(0, n).map(function (x) { return x.name; }).join(" · ");
+    if (c.cities.length > n) text += " 외 " + (c.cities.length - n) + "곳";
+    return text;
   }
 
   /* ---------- 선택 ---------- */
   Network.prototype.select = function (code) {
     if (!code) return;
-    if (this.mode === "link") {
+    var c = this.countryFor(code);
+    if (this.mode === "link" && hasBoard(c)) {
       window.location.href = rosterHref(code);
+      return;
+    }
+    if (this.mode === "filter" && c && !hasBoard(c)) {
+      // LOCAL INTERP 전용 국가는 엑스포메이트 인력 게시판에 사람이 없다. 이전 국가 필터를 풀고 안내만 보여 준다.
+      var nextLocal = this.selected === code ? "" : code;
+      if (nextLocal && window.ExpoMateCoordinators && window.ExpoMateCoordinators.setCountry) {
+        window.ExpoMateCoordinators.setCountry("", { noevent: true });
+      }
+      this.applySelection(nextLocal);
       return;
     }
     var next = this.selected === code ? "" : code;
@@ -401,39 +427,47 @@
   Network.prototype.renderDetail = function (code) {
     if (!this.detail) return;
     var c = code ? this.countryFor(code) : null;
+    var boardN = this.net.countries.filter(function (x) { return x.hasBoard; }).length;
+    var localN = this.net.countries.length - boardN;
     if (!c) {
-      var top = this.net.countries.slice(0, 3).map(function (x) {
-        return x.name + " " + x.total + "명";
-      }).join(" · ");
+      var top = this.net.countries.slice(0, 3).map(function (x) { return x.name; }).join(" · ");
+      var hint = this.mode === "link"
+        ? "지도나 국가 카드를 누르면 국가별 거점 도시와 가능 언어를 보여 줍니다. 엑스포메이트 인력 게시판이 있는 " + boardN + "개국은 게시판으로, 나머지 " + localN + "개국은 LOCAL INTERP 통역 매칭으로 연결됩니다."
+        : "지도나 국가 카드를 누르면 국가별 거점 도시와 가능 언어를 보여 줍니다. 엑스포메이트 인력 게시판이 있는 " + boardN + "개국은 아래 인력 게시판이 해당 국가로 걸러집니다.";
       this.detail.innerHTML =
-        '<div class="wm-detail-main"><p class="wm-detail-hint">' +
-        (this.mode === "link"
-          ? "지도나 국가 카드를 누르면 그 국가의 인력 게시판으로 바로 이동합니다."
-          : "지도나 국가 카드를 누르면 해당 국가의 인력만 아래 인력 게시판에서 볼 수 있습니다.") +
+        '<div class="wm-detail-main"><p class="wm-detail-hint">' + esc(hint) +
         "</p><div class=\"wm-detail-meta\"><span><b>가장 많은 국가</b> " + esc(top) + "</span></div></div>";
       return;
     }
-    var roles = [];
-    ["코디", "통역", "코디·통역"].forEach(function (k) {
-      if (c.roles && c.roles[k]) roles.push(k + " " + c.roles[k]);
-    });
+    var cities = topCities(c, 4);
+    var langs = c.languages.join(" · ");
     var actions;
-    if (this.mode === "link") {
-      actions = '<a class="btn btn-primary btn-sm" href="' + rosterHref(c.code) + '">' + esc(c.name) + " 인력 게시판에서 보기 →</a>";
+    var note = "";
+    if (hasBoard(c)) {
+      if (this.mode === "link") {
+        actions = '<a class="btn btn-primary btn-sm" href="' + rosterHref(c.code) + '">' + esc(c.name) + " 인력 게시판에서 보기 →</a>";
+      } else {
+        actions =
+          '<button type="button" class="btn btn-primary btn-sm" data-wm-jump="' + esc(c.code) + '">' + esc(c.name) + " 인력 게시판에서 보기 →</button>" +
+          '<button type="button" class="wm-detail-clear" data-wm-clear>선택 해제</button>';
+      }
     } else {
+      if (this.mode === "filter") {
+        note = "<p class=\"wm-detail-note\">이 국가는 LOCAL INTERP 통역사 등록 국가입니다. 엑스포메이트 인력 게시판에는 이 국가 인력이 없어 아래 게시판 필터가 적용되지 않습니다. 통역 매칭은 LOCAL INTERP에서 문의해 주세요.</p>";
+      }
       actions =
-        '<button type="button" class="btn btn-primary btn-sm" data-wm-jump="' + esc(c.code) + '">' + esc(c.name) + " 인력 게시판에서 보기 →</button>" +
-        '<button type="button" class="wm-detail-clear" data-wm-clear>선택 해제</button>';
+        '<a class="btn btn-primary btn-sm" href="' + LOCAL_URL + '" target="_blank" rel="noopener">통역 매칭 문의 → localinterp.com</a>' +
+        (this.mode === "link" ? "" : '<button type="button" class="wm-detail-clear" data-wm-clear>선택 해제</button>');
     }
     this.detail.innerHTML =
       '<img class="wm-detail-flag" src="' + esc(c.flag) + '" alt="' + esc(c.name) + ' 국기" width="44" height="31">' +
       '<div class="wm-detail-main">' +
-        '<div class="wm-detail-title"><strong>' + esc(c.name) + "</strong><em>" + c.total + "명</em><span>" + esc(c.nameEn) + "</span></div>" +
+        '<div class="wm-detail-title"><strong>' + esc(c.name) + "</strong><span>" + esc(c.nameEn) + "</span>" +
+          (hasBoard(c) ? '<em>인력 게시판</em>' : '<em class="is-local">LOCAL INTERP</em>') + "</div>" +
         '<div class="wm-detail-meta">' +
-          "<span><b>주요 도시</b> " + esc(topCities(c, 4)) + "</span>" +
-          "<span><b>가능 언어</b> " + esc(c.languages.join(" · ")) + "</span>" +
-          (roles.length ? "<span><b>역할</b> " + esc(roles.join(" · ")) + "</span>" : "") +
-        "</div>" +
+          "<span><b>주요 도시</b> " + esc(cities) + "</span>" +
+          "<span><b>가능 언어</b> " + esc(langs) + "</span>" +
+        "</div>" + note +
       "</div>" +
       '<div class="wm-detail-actions">' + actions + "</div>";
 
