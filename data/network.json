@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
- "total": 298,
- "registeredTotal": 416,
+ "total": 306,
+ "registeredTotal": 424,
  "countryCount": 28,
- "cityCount": 73,
+ "cityCount": 74,
  "languageCount": 26,
- "boardTotal": 154,
- "localTotal": 262,
+ "boardTotal": 159,
+ "localTotal": 266,
  "dedupe": {
-  "expomateRegistered": 188,
-  "localinterpRegistered": 262,
-  "shared": 152,
-  "unique": 298
+  "expomateRegistered": 196,
+  "localinterpRegistered": 266,
+  "shared": 156,
+  "unique": 306
  },
  "groups": {
-  "domestic": 115,
+  "domestic": 120,
   "us": 39
  },
  "roles": {
   "코디": 17,
   "통역": 53,
-  "코디·통역": 33,
-  "미구분": 51
+  "코디·통역": 35,
+  "미구분": 54
  },
- "roleKnown": 103,
+ "roleKnown": 105,
  "countries": [
   {
    "code": "kr",
@@ -37,18 +37,18 @@
     36.4
    ],
    "flag": "assets/flags/kr.svg",
-   "total": 179,
-   "boardTotal": 79,
-   "localCount": 100,
+   "total": 185,
+   "boardTotal": 83,
+   "localCount": 102,
    "hasBoard": true,
    "cities": [
     {
      "name": "서울",
-     "count": 90
+     "count": 93
     },
     {
      "name": "경기",
-     "count": 56
+     "count": 59
     },
     {
      "name": "인천",
@@ -93,8 +93,8 @@
    "roles": {
     "코디": 13,
     "통역": 10,
-    "코디·통역": 14,
-    "미구분": 42
+    "코디·통역": 16,
+    "미구분": 44
    }
   },
   {
@@ -234,8 +234,8 @@
     36.2
    ],
    "flag": "assets/flags/jp.svg",
-   "total": 19,
-   "boardTotal": 1,
+   "total": 20,
+   "boardTotal": 2,
    "localCount": 18,
    "hasBoard": true,
    "cities": [
@@ -257,7 +257,7 @@
     "코디": 0,
     "통역": 1,
     "코디·통역": 0,
-    "미구분": 0
+    "미구분": 1
    }
   },
   {
@@ -468,6 +468,55 @@
    }
   },
   {
+   "code": "cn",
+   "name": "중국",
+   "nameEn": "China",
+   "iso": "156",
+   "anchor": [
+    104.5,
+    35.5
+   ],
+   "flag": "assets/flags/cn.svg",
+   "total": 10,
+   "boardTotal": 4,
+   "localCount": 6,
+   "hasBoard": true,
+   "cities": [
+    {
+     "name": "광저우",
+     "count": 4
+    },
+    {
+     "name": "중국 전역",
+     "count": 2
+    },
+    {
+     "name": "칭다오",
+     "count": 2
+    },
+    {
+     "name": "선전",
+     "count": 1
+    },
+    {
+     "name": "후허하오터",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "중국어",
+    "영어",
+    "광동어"
+   ],
+   "roles": {
+    "코디": 1,
+    "통역": 3,
+    "코디·통역": 0,
+    "미구분": 0
+   }
+  },
+  {
    "code": "th",
    "name": "태국",
    "nameEn": "Thailand",
@@ -503,51 +552,6 @@
    "roles": {
     "코디": 0,
     "통역": 4,
-    "코디·통역": 0,
-    "미구분": 0
-   }
-  },
-  {
-   "code": "cn",
-   "name": "중국",
-   "nameEn": "China",
-   "iso": "156",
-   "anchor": [
-    104.5,
-    35.5
-   ],
-   "flag": "assets/flags/cn.svg",
-   "total": 9,
-   "boardTotal": 4,
-   "localCount": 5,
-   "hasBoard": true,
-   "cities": [
-    {
-     "name": "광저우",
-     "count": 4
-    },
-    {
-     "name": "중국 전역",
-     "count": 2
-    },
-    {
-     "name": "칭다오",
-     "count": 2
-    },
-    {
-     "name": "선전",
-     "count": 1
-    }
-   ],
-   "languages": [
-    "한국어",
-    "중국어",
-    "영어",
-    "광동어"
-   ],
-   "roles": {
-    "코디": 1,
-    "통역": 3,
     "코디·통역": 0,
     "미구분": 0
    }
