@@ -27,7 +27,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css?v=20261224a">
-<link rel="stylesheet" href="assets/css/coordinators.css?v=20261208b">
+<link rel="stylesheet" href="assets/css/coordinators.css?v=20261226a">
+<link rel="stylesheet" href="assets/css/network.css?v=20261226a">
 </head>
 <body id="top">
 
@@ -67,9 +68,206 @@
     </div>
   </section>
 
+  <section class="wm-section" id="network" aria-labelledby="wm-title" data-network="filter">
+    <div class="container">
+      <div class="wm-head">
+        <p class="eyebrow"><span class="dot"></span> 글로벌 네트워크</p>
+        <h2 id="wm-title">코디·통역 인력, <span class="wm-hl">13개국 46개 지역</span>에서 활동합니다</h2>
+        <p class="wm-lead">엑스포메이트에 등록된 코디·통역 인력 154명의 거주 지역을 기준으로 정리한 글로벌 네트워크입니다. 지도나 국가 카드를 누르면 그 국가의 인력만 인력 게시판에서 바로 볼 수 있습니다.</p>
+      </div>
+      <ul class="wm-kpis">
+        <li class="wm-kpi">
+          <span class="wm-kpi-label">등록 인원</span>
+          <strong class="wm-kpi-value">154<small>명</small></strong>
+          <span class="wm-kpi-sub">코디·통역 인력</span>
+        </li>
+        <li class="wm-kpi">
+          <span class="wm-kpi-label">커버 국가</span>
+          <strong class="wm-kpi-value">13<small>개국</small></strong>
+          <span class="wm-kpi-sub">거주 지역 기준</span>
+        </li>
+        <li class="wm-kpi">
+          <span class="wm-kpi-label">활동 지역</span>
+          <strong class="wm-kpi-value">46<small>곳</small></strong>
+          <span class="wm-kpi-sub">도시·지역</span>
+        </li>
+        <li class="wm-kpi">
+          <span class="wm-kpi-label">분야 확인</span>
+          <strong class="wm-kpi-value">103<small>명</small></strong>
+          <span class="wm-kpi-sub">코디 17 · 통역 53 · 코디·통역 33</span>
+        </li>
+      </ul>
+      <div class="wm-board">
+        <div class="wm-stage" data-wm-stage>
+          <div class="wm-loading">세계 지도를 불러오는 중입니다.</div>
+        </div>
+        <div class="wm-legend">
+          <span class="wm-legend-key"><i></i>색이 진할수록 인원이 많습니다</span>
+          <span class="wm-legend-hint">국가를 누르면 해당 국가의 인력만 아래 게시판에서 볼 수 있습니다</span>
+        </div>
+        <div class="wm-detail" data-wm-detail>
+          <div class="wm-detail-main">
+            <p class="wm-detail-hint">지도나 국가 카드를 누르면 해당 국가의 인력만 아래 인력 게시판에서 볼 수 있습니다.</p>
+            <div class="wm-detail-meta"><span><b>가장 많은 국가</b> 대한민국 79명 · 미국 37명 · 싱가포르 9명</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="wm-cards-title">
+        <h3>국가별 국기와 인원</h3>
+        <span>13개국 · 154명 · 2026-12-26 기준</span>
+      </div>
+      <div class="wm-cards" role="list">
+        <button type="button" class="wm-card" data-country="kr" aria-pressed="false" aria-label="대한민국 79명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/kr.svg" alt="대한민국 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">대한민국</span><span class="wm-card-en">South Korea</span></span>
+            <span class="wm-card-count">79<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:100.0%"></i></span>
+          <span class="wm-card-meta">서울 44 · 경기 23 · 인천 6 외 5</span>
+          <span class="wm-card-langs">한국어 · 영어 · 중국어 · 일본어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="us" aria-pressed="false" aria-label="미국 37명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/us.svg" alt="미국 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">미국</span><span class="wm-card-en">United States</span></span>
+            <span class="wm-card-count">37<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:46.8%"></i></span>
+          <span class="wm-card-meta">라스베이거스 10 · 솔트레이크시티 6 · 뉴욕 4 외 13</span>
+          <span class="wm-card-langs">한국어 · 영어 · 중국어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="sg" aria-pressed="false" aria-label="싱가포르 9명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/sg.svg" alt="싱가포르 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">싱가포르</span><span class="wm-card-en">Singapore</span></span>
+            <span class="wm-card-count">9<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:11.4%"></i></span>
+          <span class="wm-card-meta">싱가포르 9</span>
+          <span class="wm-card-langs">한국어 · 영어 · 중국어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="de" aria-pressed="false" aria-label="독일 5명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/de.svg" alt="독일 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">독일</span><span class="wm-card-en">Germany</span></span>
+            <span class="wm-card-count">5<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:6.3%"></i></span>
+          <span class="wm-card-meta">함부르크 2 · 뮌헨 1 · 슈투트가르트 1 외 1</span>
+          <span class="wm-card-langs">한국어 · 독일어 · 영어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="ae" aria-pressed="false" aria-label="아랍에미리트 4명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/ae.svg" alt="아랍에미리트 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">아랍에미리트</span><span class="wm-card-en">United Arab Emirates</span></span>
+            <span class="wm-card-count">4<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:5.1%"></i></span>
+          <span class="wm-card-meta">두바이 2 · 아부다비 2</span>
+          <span class="wm-card-langs">한국어 · 아랍어 · 영어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="cn" aria-pressed="false" aria-label="중국 4명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/cn.svg" alt="중국 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">중국</span><span class="wm-card-en">China</span></span>
+            <span class="wm-card-count">4<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:5.1%"></i></span>
+          <span class="wm-card-meta">광저우 1 · 선전 1 · 중국 전역 1 외 1</span>
+          <span class="wm-card-langs">한국어 · 중국어 · 영어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="th" aria-pressed="false" aria-label="태국 4명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/th.svg" alt="태국 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">태국</span><span class="wm-card-en">Thailand</span></span>
+            <span class="wm-card-count">4<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:5.1%"></i></span>
+          <span class="wm-card-meta">방콕 2 · 치앙마이 1 · 코사무이 1</span>
+          <span class="wm-card-langs">한국어 · 태국어 · 영어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="tw" aria-pressed="false" aria-label="대만 3명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/tw.svg" alt="대만 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">대만</span><span class="wm-card-en">Taiwan</span></span>
+            <span class="wm-card-count">3<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:3.8%"></i></span>
+          <span class="wm-card-meta">타이베이 2 · 타이중 1</span>
+          <span class="wm-card-langs">한국어 · 중국어 · 영어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="vn" aria-pressed="false" aria-label="베트남 3명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/vn.svg" alt="베트남 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">베트남</span><span class="wm-card-en">Vietnam</span></span>
+            <span class="wm-card-count">3<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:3.8%"></i></span>
+          <span class="wm-card-meta">호치민 2 · 베트남 1</span>
+          <span class="wm-card-langs">한국어 · 베트남어 · 영어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="es" aria-pressed="false" aria-label="스페인 3명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/es.svg" alt="스페인 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">스페인</span><span class="wm-card-en">Spain</span></span>
+            <span class="wm-card-count">3<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:3.8%"></i></span>
+          <span class="wm-card-meta">마드리드 2 · 바르셀로나 1</span>
+          <span class="wm-card-langs">한국어 · 스페인어 · 영어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="ar" aria-pressed="false" aria-label="아르헨티나 1명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/ar.svg" alt="아르헨티나 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">아르헨티나</span><span class="wm-card-en">Argentina</span></span>
+            <span class="wm-card-count">1<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:1.3%"></i></span>
+          <span class="wm-card-meta">부에노스아이레스 1</span>
+          <span class="wm-card-langs">한국어 · 스페인어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="jp" aria-pressed="false" aria-label="일본 1명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/jp.svg" alt="일본 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">일본</span><span class="wm-card-en">Japan</span></span>
+            <span class="wm-card-count">1<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:1.3%"></i></span>
+          <span class="wm-card-meta">교토·오사카·고베 1</span>
+          <span class="wm-card-langs">한국어 · 일본어</span>
+        </button>
+        <button type="button" class="wm-card" data-country="cz" aria-pressed="false" aria-label="체코 1명 — 인력 게시판에서 보기">
+          <span class="wm-card-head">
+            <img class="wm-flag" src="assets/flags/cz.svg" alt="체코 국기" width="38" height="27" loading="lazy">
+            <span class="wm-card-title"><span class="wm-card-name">체코</span><span class="wm-card-en">Czechia</span></span>
+            <span class="wm-card-count">1<small>명</small></span>
+          </span>
+          <span class="wm-card-bar" aria-hidden="true"><i style="width:1.3%"></i></span>
+          <span class="wm-card-meta">체코 1</span>
+          <span class="wm-card-langs">한국어 · 체코어 · 영어</span>
+        </button>
+      </div>
+      <p class="wm-note">기준일 2026-12-26 · 엑스포메이트에 등록된 코디·통역 인력 154명을 거주 지역으로 나눈 자체 집계입니다. 국내·미주 구분(국내 115명 · 미주 39명)은 인력 게시판의 표를 따릅니다. 이름·연락처 등 개인정보는 표시하지 않습니다.</p>
+    </div>
+  </section>
+
+  <div class="coord-filter" id="coord-filter" data-coord-filter hidden>
+    <div class="container">
+      <div class="coord-filter-inner">
+        <span class="coord-filter-label">선택한 지역</span>
+        <img class="coord-filter-flag" data-filter-flag src="assets/flags/kr.svg" alt="" width="28" height="20">
+        <strong class="coord-filter-name" data-filter-name></strong>
+        <span class="coord-filter-count" data-filter-count></span>
+        <a class="coord-filter-map" href="#network">지도로 돌아가기</a>
+        <button type="button" class="coord-filter-clear" data-filter-clear>전체 보기</button>
+      </div>
+    </div>
+  </div>
+
   <section class="coord-section" id="domestic">
     <div class="container">
-      <h2>국내 인력 <span class="coord-count" data-count-label="domestic">115명</span></h2>
+      <h2>국내 인력 <span class="coord-count" data-count-label="domestic">115명</span><span class="coord-count-sub" data-count-sub="domestic"></span></h2>
       <p class="coord-desc">코엑스·킨텍스 등 국내 전시회 현장에서 부스 방문·통역·상담을 맡을 수 있는 인력입니다.</p>
       <div class="coord-table-wrap">
         <table class="coord-table" data-group="domestic">
@@ -83,691 +281,691 @@
             </tr>
           </thead>
           <tbody>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">강**</span></td>
           <td data-label="지역">인천 (서울·경기 가능)</td>
           <td class="c-years" data-label="경력연수">5년</td>
           <td class="c-career" data-label="경력내용">킨텍스 메가쇼·메가주 부스 통역, 코리아그랜드소싱페어 수출상담회 서기, GM코리아 사장 수행통역, 미국 University of Virginia 응용통계학 졸업</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">최**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">서울 강서구</td>
           <td class="c-years" data-label="경력연수">8년</td>
           <td class="c-career" data-label="경력내용">마케팅·영업·헤드헌팅 8년(비트맥스·스피토 등), SNS·촬영 콘텐츠 제작, 한신대 광고홍보 전공, OPIC IH</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">손**</span></td>
           <td data-label="지역">부산</td>
           <td class="c-years" data-label="경력연수">3년</td>
           <td class="c-career" data-label="경력내용">현대백화점 VIP팀 3년, 부산국제코미디페스티벌 조직위, 경성대 영화전공, TOEIC 850·OPIC IH·TESOL</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">서**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">경기 의왕</td>
           <td class="c-years" data-label="경력연수">14년</td>
           <td class="c-career" data-label="경력내용">일본어 통번역 프리랜서, 전시 통역 다수(도쿄 인터내셔널 기프트쇼·트래블쇼 등), 쏠리드 일본사업팀 통번역, JLPT 1급</td>
         </tr>
-        <tr>
+        <tr data-country="cz">
           <td class="c-name" data-label="이름"><span class="c-name-text">홍**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">체코 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">6년</td>
           <td class="c-career" data-label="경력내용">KLM네덜란드항공 승무원·카타르항공, 프리랜서 영어강사, 체코 MSV 원전기자재 전시 통역, TOEIC 980·OPIC AL</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">서**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">서울 금천구</td>
           <td class="c-years" data-label="경력연수">9년</td>
           <td class="c-career" data-label="경력내용">IT서비스·ERP 9년(진코퍼레이션 대리 등), 말레이시아 IBM 근무, 인천대 일어일문학과·경영학 복수전공, SAP·Tableau</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">한**</span></td>
           <td data-label="지역">서울 은평구</td>
           <td class="c-years" data-label="경력연수">8년</td>
           <td class="c-career" data-label="경력내용">해외 리조트·투어 온라인마케팅 8년(필리핀·대만·마카오 등), SEO·SNS·퍼포먼스 마케팅, 중국어 HSK 5급</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span></td>
           <td data-label="지역">서울·경기·대구</td>
           <td class="c-years" data-label="경력연수">4년</td>
           <td class="c-career" data-label="경력내용">제주국제감귤박람회 수출상담회 운영·통역, ISO 12207 표준 초역, 시스템 엔지니어링 교육 연구, 촬영·CS 3년</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">함**</span></td>
           <td data-label="지역">경남 거제</td>
           <td class="c-years" data-label="경력연수">17년</td>
           <td class="c-career" data-label="경력내용">제조·품질관리 17년, 영국·말레이시아·미국 현장 통역, 삼성중공업 품질경영 대리, FROSIO 국제도장검사관, 방통대 영어영문학과</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">호**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">서울 강남구</td>
           <td class="c-years" data-label="경력연수">2년</td>
           <td class="c-career" data-label="경력내용">SM C&amp;C MICE팀(암웨이 4,000명 세미나 운영), 백화점 안내데스크, 해외 영어캠프 인솔, TOEIC 945·OPIC IH</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">최**</span></td>
           <td data-label="지역">경기 고양</td>
           <td class="c-years" data-label="경력연수">25년</td>
           <td class="c-career" data-label="경력내용">무역·영업관리 25년(삼성제일모직 일본법인·HJ코퍼레이션 등), 일본어·무역영어, 의료기기·복지용구 판매관리, 배화여대 국제무역</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">오**</span></td>
           <td data-label="지역">서울 강남구</td>
           <td class="c-years" data-label="경력연수">1년</td>
           <td class="c-career" data-label="경력내용">병원코디네이터·외국법자문법률사무소 비서 1년, 상해외국어대 중국어·영어 전공, 고객응대·통역·글로벌마케팅</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">문**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">경기 수원</td>
           <td class="c-years" data-label="경력연수">1년</td>
           <td class="c-career" data-label="경력내용">경력 1년: 백화점 CS·호텔 홀서빙·물류, TOEIC 800·TESOL·TOEIC Speaking IM3, 상담·번역·CS 지향</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">강**</span></td>
           <td data-label="지역">경기 양주</td>
           <td class="c-years" data-label="경력연수">3년</td>
           <td class="c-career" data-label="경력내용">캐나다 간호조무사 3년, 천안대 영어학 전공, 의료통역·문서작성, TOEIC 775, 캐나다 거주 경험·First Aid</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">경기 고양 (킨텍스)</td>
           <td class="c-years" data-label="경력연수">2년</td>
           <td class="c-career" data-label="경력내용">킨텍스 행사 진행·매표·경호·물류 2년, 서영대 호텔관광과, 컴퓨터활용능력2급·지게차운전기능사, 킨텍스 인근 거주</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">서울 구로구</td>
           <td class="c-years" data-label="경력연수">28년</td>
           <td class="c-career" data-label="경력내용">중국·홍콩 해외영업 28년, 한중 통역·유통·투자, 중국 길림대 경영학, 유창한 중국어와 영어 비즈니스 회화</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">박**</span></td>
           <td data-label="지역">경기 파주</td>
           <td class="c-years" data-label="경력연수">8년</td>
           <td class="c-career" data-label="경력내용">8년 4개월 근무(더원), 전문계 고졸, 상세 경력·이력서는 섭외 상담 시 확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">경기 고양</td>
           <td class="c-years" data-label="경력연수">5년</td>
           <td class="c-career" data-label="경력내용">전시 주최사 코아미메쎄 5년, CEM 공인전시관리사·컨벤션기획사 2급, 동아대 국제관광학과, 전시 기획·운영</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">정**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">서울 동작구</td>
           <td class="c-years" data-label="경력연수">18년</td>
           <td class="c-career" data-label="경력내용">홍보·광고 대행 18년(애드팜데이즈), 상지대 국어국문·방송영상문화 전공, 홍보물 기획·제작</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">서울 금천구</td>
           <td class="c-years" data-label="경력연수">4개월</td>
           <td class="c-career" data-label="경력내용">경력 4개월(유앤아이 홍대), 이화여대 사회복지학과, 전시·행사 보조 신입</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">정**</span></td>
           <td data-label="지역">서울 관악구</td>
           <td class="c-years" data-label="경력연수">2년</td>
           <td class="c-career" data-label="경력내용">이화여대 통번역대학원 한중통역번역과 석사, 아모레퍼시픽 근무 2년 3개월, 한중 통역·번역 전공</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span></td>
           <td data-label="지역">대전 유성구</td>
           <td class="c-years" data-label="경력연수">18년</td>
           <td class="c-career" data-label="경력내용">기업·대학교 통번역 강의 18년 11개월, 선문대 통역번역대학원 한영과 석사, 한영 통번역</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">경기 고양 (전국·해외 출장 가능)</td>
           <td class="c-years" data-label="경력연수">2년</td>
           <td class="c-career" data-label="경력내용">영한 프리랜서 통역 73건(2024~2026), KOTRA·조달청 수출상담회 테이블미팅, 의료통역 157시간, 국제행사 의전·리에종</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">서울 강남구</td>
           <td class="c-years" data-label="경력연수">7개월</td>
           <td class="c-career" data-label="경력내용">한국표준협회 경영기획·인증지원, 쿠쿠전자 온라인유통 MD, TOEIC Speaking IM2·유통관리사2급</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">경기 수원</td>
           <td class="c-years" data-label="경력연수">3개월</td>
           <td class="c-career" data-label="경력내용">MICE 전문기업 마이스앤컴퍼니 기획팀 인턴 3개월, COMEUP·서울카페쇼·세계한인경제인대회 수출상담회 현장 운영, 컨벤션기획사 2급, 백석대 관광경영학과 졸업</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">권**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">경기 용인</td>
           <td class="c-years" data-label="경력연수">10년 9개월</td>
           <td class="c-career" data-label="경력내용">전시·컨벤션·제약 심포지엄 기획·운영 10년 9개월(서울국제애니메이션페스티벌·나노융합대전·몽골 박람회 총괄), 고려대 대학원 체육교육 석사</td>
         </tr>
-        <tr>
+        <tr data-country="vn">
           <td class="c-name" data-label="이름"><span class="c-name-text">팜**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">베트남 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">베트남 거주 신입, 베트남어 기반 전시 현장 보조 지원, 경력·어학 증빙 미제출</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">정**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">경기 의정부</td>
           <td class="c-years" data-label="경력연수">10년</td>
           <td class="c-career" data-label="경력내용">통역 파트너 언니가이드 10년 8개월, 상해복단대학원 중국어(한어국제교육) 석사, 중국어 통역·가이드 경력 보유</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">서울 동대문</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">석사 학력의 전시·행사 현장 보조 신입 지원, 경력·어학 정보는 추후 확인 예정</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">인천 계양구</td>
           <td class="c-years" data-label="경력연수">5년</td>
           <td class="c-career" data-label="경력내용">일본어 통역 다수 — 킨텍스 K-뷰티 수출박람회, SBS '밴드왕' 녹화현장, KBS e스포츠, 홍콩 코스모 박람회 바이어 통역, 뷰티샵 일본어 상담 2년, 영어 수출통관 통번역 2년5개월</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">황**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">서울</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">중국어 비즈니스 통역·영어 일상회화 가능, 평일 근무 가능, 전시회 통역 다수 경험(이력서는 추후 확인)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">경기 안산</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">한국외국어대 경영학·융합일본지역학 재학 신입. JLPT 1급·TOEIC 960, 전시·통역 경력은 아직 없음</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">유**</span></td>
           <td data-label="지역">경기 고양</td>
           <td class="c-years" data-label="경력연수">11년</td>
           <td class="c-career" data-label="경력내용">비엔에프통상 등 경력 11년 6개월, 일본외국어전문학교 중퇴. JPT 755·HSK 4급, 미용 자격 3종 보유</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">서울 영등포</td>
           <td class="c-years" data-label="경력연수">8년</td>
           <td class="c-career" data-label="경력내용">연금기금 기관 근무 8년 7개월, 동아대 대학원 경영정보학 석사. 어학 자격은 미표기이며 전시회 경력은 아직 확인되지 않음</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">최**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">서울 중구</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">롯데e커머스 4년 6개월, 중앙대 한중 전문통번역학과 석사. HSK 6급·OPIC AL·무역영어2급, 한중 통역 지원</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">최**</span></td>
           <td data-label="지역">서울 성동구</td>
           <td class="c-years" data-label="경력연수">4년</td>
           <td class="c-career" data-label="경력내용">이화여대 통역번역대학원 한일통역 석사 재학, YKK KOREA 재직(2026.09~). 전시·행사 현장 경험은 서면 인터뷰로 확인 예정</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">강**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">서울 강동구</td>
           <td class="c-years" data-label="경력연수">7년</td>
           <td class="c-career" data-label="경력내용">탈무드 영어교실 7년 5개월 재직, 국제언어대학원대 한영통번역 석사 졸업예정. TOEIC 915·OPIC AL</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">정**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">경기 파주 (서울·일산 가능)</td>
           <td class="c-years" data-label="경력연수">6년</td>
           <td class="c-career" data-label="경력내용">한영 비즈니스 통역·기업/VIP 언어 코칭 6년 10개월, 미국 종자산업 CEO 통역 동행·킨텍스 커피 전시 코디. 연세대(원주) 국제관계학, TOEIC 955</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">권**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">서울 성북구</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">지미추코리아 9개월 근무, 연성대 항공서비스과 졸업. TOEIC Speaking IM3·MOS 자격, 전시 현장 경력은 아직 없음</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">최**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">서울 (서울 전지역)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">UNSW 스페인어 전공, 인천 아시안게임 수송 통역·광주 유니버시아드 VIP 수행통역·FINA 국제수영대회 통역. 영어·스페인어 비즈니스 통역</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">경기 안양</td>
           <td class="c-years" data-label="경력연수">6년</td>
           <td class="c-career" data-label="경력내용">한중·중한 동시통역 6년 이상, APEC 선전 프레스센터·G-FAIR KOREA 바이어 영접·2026 서울아트마켓 해외 귀빈 리에종, LG 창원공장 중국 엔지니어 교육 통역</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">원**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">서울 강서구 (부산 벡스코 출장 가능)</td>
           <td class="c-years" data-label="경력연수">20년</td>
           <td class="c-career" data-label="경력내용">한일 통번역 2006년~현재(비즈니스 상담·수출상담회·국제전시회·산업기술·법률). 서울중앙지검·인천지검 수사 통역, 한일기술페어·차세대 반도체 산업전·반도체 특화단지 투자유치 간담회, K-Brand GLOW WEEK·코리아그랜드소싱페어·메가주 수출상담회·지페어·AI산업전·경기국제웹투페어·K-BOOK 저작권 마켓. 특허·법률·비즈니스 수행 통역, 특허명세서·산업기계 매뉴얼·계약서 전문 번역. 서울 강서구 거주·부산 벡스코 출장 가능. 희망 일급 KRW 300,000. 이력서 확인(2026-12-21)</td>
         </tr>
-        <tr>
+        <tr data-country="de">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">독일 함부르크 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">독일 거주 20년, 건축학 디플롬·독일 건축사·전문기술사로 실무 14년. 한-독 단순통역 수회·전문통역 2~3회, 건축·건설·설비 현장 용어 강점</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">무**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">경기 양주</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">파키스탄 출신, 2008년 한국 거주·2013년 귀화. 한국어·영어·인도어 통역 가능, 전시회·박람회 분야 희망, 희망 일급 USD 150</td>
         </tr>
-        <tr>
+        <tr data-country="de">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">독일 쾰른 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">쾰른대 공공역사 석사 과정. 한국어·독일어(C1) 통역, 한독 합작 프로젝트 통역·번역, 박람회 부스·바이어 미팅·문화예술 관심, 희망 일급 EUR 250</td>
         </tr>
-        <tr>
+        <tr data-country="de">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">독일 뮌헨 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">5년 이상</td>
           <td class="c-career" data-label="경력내용">IFA·BAUMA·GAMESCOM·CES·ANUGA 등 국제 박람회와 산업 전시회 통역 5년 이상. 한국어·영어·독일어, 뮌헨 거주</td>
         </tr>
-        <tr>
+        <tr data-country="es">
           <td class="c-name" data-label="이름"><span class="c-name-text">윤**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">스페인 마드리드 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">스페인 현지 전시회·박람회·비즈니스 컨퍼런스 운영요원·통역·번역 경험. 미국변호사 과정(JD·LLM) 수료·미국변호사 시험 합격. 한국어·영어·스페인어, 마드리드 거주</td>
         </tr>
-        <tr>
+        <tr data-country="th">
           <td class="c-name" data-label="이름"><span class="c-name-text">홍**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">태국 방콕 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">20년 이상</td>
           <td class="c-career" data-label="경력내용">태국 방콕 거주 교민, 한-태 통역 20년 이상. THAIFEX-ANUGA ASIA·COSMOPROF CBE ASEAN·K BEAUTY BANGKOK·SEOUL FOOD IN BANGKOK 등 방콕 전시회 통역 다수. 식품·화장품·공장 현장실사·비즈니스 미팅</td>
         </tr>
-        <tr>
+        <tr data-country="tw">
           <td class="c-name" data-label="이름"><span class="c-name-text">오**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">대만 타이중 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">대만 중국의약대학 약학과 3학년(한국·대만 복수국적). 한국어·중국어(HSK 6급)·영어(TOEIC 820). 의약품·의료기기·화장품·건강식품 용어 강점, B2B 상담 통역·요약 보고 가능. 2027-01-09·01-11~02-10 타이중·타이베이·가오슝 가능</td>
         </tr>
-        <tr>
+        <tr data-country="sg">
           <td class="c-name" data-label="이름"><span class="c-name-text">M**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">싱가포르 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">미얀마 출신, 싱가포르 Ngee Ann Polytechnic 간호학 2학년. 합법 아르바이트 비자 소지. Hansan 스튜디오 파트타임 매니저로 한-영 통역·고객 응대. 한국어 듣기·말하기 유창·읽기·쓰기 다소 부족, 영어·미얀마어 원어민, 중국어 중급. 희망 시급 SGD 20</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">손**</span></td>
           <td data-label="지역">서울 송파구</td>
           <td class="c-years" data-label="경력연수">9년</td>
           <td class="c-career" data-label="경력내용">Owlish English 재직(2022.03~), 경력 9년. 미국 School of the Art Institute of Chicago BFA 졸업. 전시·통역 경력은 미확인(서면 인터뷰 예정)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">경기 고양시</td>
           <td class="c-years" data-label="경력연수">2년 7개월</td>
           <td class="c-career" data-label="경력내용">밴스의원 강남점 재직(2026.02~), 경력 2년 7개월. 오사카 스쿨오브뮤직 연기 전공 졸업, JLPT 1급·ITT비즈니스일어번역자격증. 전시 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">박**</span></td>
           <td data-label="지역">경기 성남시 분당구</td>
           <td class="c-years" data-label="경력연수">9년 9개월</td>
           <td class="c-career" data-label="경력내용">렉시케어 재직(2026.06~), 경력 9년 9개월. 아주대학교 의용공학과 박사 졸업(2024.08). 전시·통역 경력은 미확인(서면 인터뷰 예정)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">박**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">서울 동대문구</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">중앙대 전자전기공학과 졸업(4.1/4.5), 신입. TOEIC 975·TOEFL iBT 110·JLPT 1급. 군 복무 중 한미 연합훈련 통역·일본인 투어가이드 경험, 영어·일본어 비즈니스 회화</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">손**</span></td>
           <td data-label="지역">서울 서초구</td>
           <td class="c-years" data-label="경력연수">26년 5개월</td>
           <td class="c-career" data-label="경력내용">리베풀 교육사 2009.03~2026.10, 경력 26년 5개월. 프레이즈예술신학교 컴퓨터음악 학과 자퇴. 전시·통역 경력은 미확인(서면 인터뷰 예정)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">안**</span></td>
           <td data-label="지역">서울 양천구</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">씨엔씨학원 2025.02~05 근무, 신입. 고졸, TOEIC Speaking 160 AL·컴퓨터활용능력 2급·2종보통운전면허. 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">서울 마포구</td>
           <td class="c-years" data-label="경력연수">11년 5개월</td>
           <td class="c-career" data-label="경력내용">슐레터코리아 2025.06~2026.06, 경력 11년 5개월. 평택대 사회복지학과 졸업, 전산회계1급·전산세무2급. 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">서울 서초구</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">연세대 대학원 전기전자공학 석사 재학(2027.02 졸업예정). 스웻브릿지 2024.12~2026.11. 전시·통역 경력은 미확인(서면 인터뷰 예정)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">한**</span></td>
           <td data-label="지역">대구 달서구</td>
           <td class="c-years" data-label="경력연수">3개월</td>
           <td class="c-career" data-label="경력내용">Alibaba 재직(2026.12~), 경력 3개월. 상해동제대 도시계획 휴학중, 新HSK 5급·HSK고급회화. 전시·통역 경력은 미확인(서면 인터뷰 예정)</td>
         </tr>
-        <tr>
+        <tr data-country="vn">
           <td class="c-name" data-label="이름"><span class="c-name-text">홍**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">베트남 호치민 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1~3년</td>
           <td class="c-career" data-label="경력내용">베트남 호치민 거주(한국·베트남 복수국적). 성균관대 경영학과 휴학. TOPIK 6급·IELTS 7.5·베트남어 C1. K-CONTENT EXPO VIETNAM·K-EYEWEAR TRADE SHOW 등 전시·B2B 상담 통역, INNOEX 2026 현장 코디</td>
         </tr>
-        <tr>
+        <tr data-country="vn">
           <td class="c-name" data-label="이름"><span class="c-name-text">레**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">베트남 호치민 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">10년 이상</td>
           <td class="c-career" data-label="경력내용">호치민 거주 현지 통역사. HUFLIT 한국어학과 우등 졸업, TOPIK 6급. 한-베 통역 10년 이상·108건(전시·B2B 상담 57건). 도화엔지니어링 HCMC MRT 2호선·BRT2 상주 통역, 행사 MC·운영 가능</td>
         </tr>
-        <tr>
+        <tr data-country="tw">
           <td class="c-name" data-label="이름"><span class="c-name-text">진**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">대만 타이베이 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">타이베이 거주. 중국문화대학교 한국어문학과 졸업 예정, TOPIK 6급. SEMICON Taiwan·K-Beauty Expo·Meet Taipei·KTE 의료 통역 등. 난강전시장·TWTC 경험, 통역·코디 가능. 희망 일급 NT$6,000(8시간)·코디 협의·타이베이 외 교통·숙박 별도. 2027년 6월 COMPUTEX 희망(입대일 미확정)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">장**</span></td>
           <td data-label="지역">경기 성남시 분당구</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">Newtonbrook Secondary School(고등학교) 졸업(2026.05) 신입. 전시·통역 경력 미확인, 국내 전시회 현장 보조 지원(서면 인터뷰 진행 중)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">최**</span></td>
           <td data-label="지역">인천 연수구</td>
           <td class="c-years" data-label="경력연수">9년 7개월</td>
           <td class="c-career" data-label="경력내용">University of Georgia 조경학 졸업(2014.05). 청라달튼외국인학교 재직(2026.08~), 경력 9년 7개월. TOEIC 955·TESOL·무역영어 1급</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">테**</span></td>
           <td data-label="지역">서울 동작구</td>
           <td class="c-years" data-label="경력연수">1년 4개월</td>
           <td class="c-career" data-label="경력내용">숭실대학교 경영학과 졸업(2023.09). 아모레퍼시픽 근무(2025.03~2026.06), 경력 1년 4개월. 어학 자격 표기 없음, 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">맹**</span></td>
           <td data-label="지역">서울 서초구</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">대학교(4년) 졸업 신입. 경력·어학 자격 표기 없음, 전시·통역 경력 미확인. 국내 전시회 현장 보조 지원(서면 인터뷰 진행 중)</td>
         </tr>
-        <tr>
+        <tr data-country="de">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">독일 함부르크 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">독일 함부르크 거주 15년차 교민. 영어학 전공, 독일어 B2. AlphaChem Europe 영업 담당 9년(유럽 거래처 견적·협상·통관·배송 조율), 프랑크푸르트 디지털 프린팅 전시회 매년 부스 참가·유럽 타 전시회 참가·참관. 함부르크 상시·북독일 숙박·교통 협의, 2027년 1~6월 가능. 희망 일급 EUR 250(1일 8시간 한-영)</td>
         </tr>
-        <tr>
+        <tr data-country="sg">
           <td class="c-name" data-label="이름"><span class="c-name-text">임**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">싱가포르 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1~3년</td>
           <td class="c-career" data-label="경력내용">싱가포르 15년 거주 유학생, SUTD 재학. 수출상담회·전시회·이벤트·콘서트 한영 통역 경험, 서비스·리테일 경력. 희망 일급 USD 300 이상</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">우**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">경기 수원 (서울·코엑스·킨텍스 가능)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">카자흐스탄 출신 고려인 4세(우가이 알리나). F-4 비자, 성균관대 산업공학 석사과정 재학, 경북대 수학과 졸업. 러시아어·카자흐어·영어(IELTS 7.5)·한국어(TOPIK 5급). 국제학교 교사 경험, 국제학생회 행사 운영 지원. 2026년 12월부터 근무 가능</td>
         </tr>
-        <tr>
+        <tr data-country="ar">
           <td class="c-name" data-label="이름"><span class="c-name-text">황**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">아르헨티나 부에노스아이레스 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">20년 이상</td>
           <td class="c-career" data-label="경력내용">20년 넘게 통역·번역. 종교·도서·문서 번역, 국가 교류·비즈니스 미팅, 동시통역. 희망 일급 40만 원</td>
         </tr>
-        <tr>
+        <tr data-country="sg">
           <td class="c-name" data-label="이름"><span class="c-name-text">길**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">싱가포르 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">3~5년</td>
           <td class="c-career" data-label="경력내용">싱가포르 거주 한영 비즈니스 통역사(2022~현재). 스타트업·투자·핀테크·IT 비즈니스 미팅 통역, 2026 싱가포르 핀테크 페스티벌 등 전시회 통역. 쿠팡·프루덴셜·PwC·소니 경력. USC MBA·CISA·CIA</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">서**</span></td>
           <td data-label="지역">서울 노원구</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">대구가톨릭대학교 약학과 재학중, 위드브로코리아 2026.07~08(경력 5개월). 어학·전시 경력 미확인(서면 인터뷰 진행 중)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">서울 서초구</td>
           <td class="c-years" data-label="경력연수">5년 1개월</td>
           <td class="c-career" data-label="경력내용">방송국 재직 2026.04~현재(경력 5년 1개월), 미국 대학교 자유전공학부 졸업. TOEIC 990·TOEFL iBT 110. 코디·통역 모두 가능, 국내·해외 가능, 희망 일급 30만원</td>
         </tr>
-        <tr>
+        <tr data-country="es">
           <td class="c-name" data-label="이름"><span class="c-name-text">전**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">스페인 바르셀로나 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">2027-02-22 스페인 바르셀로나 출국, 실내디자인 학사 진학 준비. 3/8 어학원 개강 전 MWC 2027(3/1~4) 사전 교육 포함 종일 가능, 개강 후 평일 오후 2시 이후·주말 현지 전시회 가능. 영어 소통·스페인어 SIELE B1. 부스 촬영·자료 정리·현지 응대·B2B 상담 보조</td>
         </tr>
-        <tr>
+        <tr data-country="th">
           <td class="c-name" data-label="이름"><span class="c-name-text">윤**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">태국 치앙마이 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">태국 치앙마이 거주 교민. 한국어 모국어·영어 B2·태국어 B1. Preply 온라인 한국어 튜터(2022.08~, 누적 4,500시간), 현대만물 부서장(2011~2019), 조각 디자인 디자이너(2008~2010). 통역 경력 1년 미만, 전문 분야 없음. 치앙마이 활동, 교통비·숙소 지원 시 방콕 등 출장 가능. 2027 상반기 태국 체류 중 상시 가능. 희망 일급 USD 100 / THB 3,500(1일 8시간·한국어–태국어·한국어–영어)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">윤**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">한국 서울</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">중국 연길 출신, 서울 17년 거주. 중국어·한국어 비즈니스 통역 가능(깊이 있는 전문용어 제외). 한중 무역회사 근무, 액세서리·화장품·건강식품·의류 매장·식당에서 중국인 고객 응대·통역. 중국 무역시장·공장 통역 경험</td>
         </tr>
-        <tr>
+        <tr data-country="sg">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">싱가포르 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">3~5년</td>
           <td class="c-career" data-label="경력내용">싱가포르 영주권자·NUS 비즈니스 분석학과 졸업. 한영 순차통역·현장 코디네이터(2022~): Asia Tech x Singapore 2022, Singapore TyreExpo 2024, Invitation to Jeju 2024, Singapore Affordable Art Fair 2024, Bank Art Fair 2024·2025, Gangnam Global IR Singapore 2025, Singapore FinTech Festival 2026(한국 Infiniteblock 부스). 금융·소프트웨어 엔지니어링 실무 경험. 2027년 1월 7일 이후 가능·희망 일급 SGD 350</td>
         </tr>
-        <tr>
+        <tr data-country="tw">
           <td class="c-name" data-label="이름"><span class="c-name-text">변**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">대만 타이베이 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">대만 거주 한국인. 중국어 일상 회화 통역·쿠팡 협력업체 비즈니스 통역 경험, 전시회 통역 경험 없음. 타이베이·타이중·가오슝·타이난 활동 가능(타이베이 외 교통·숙박 지원 시), 주말·평일 가능. 희망 일급 미기재</td>
         </tr>
-        <tr>
+        <tr data-country="cn">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">중국 전역 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">20년 이상</td>
           <td class="c-career" data-label="경력내용">중국 거주 중국 한족 출신 한중 통번역 프리랜서. 수원대 무역학 학사·부산경상대 항공해운무역 전문학사. KOTRA·중소벤처기업진흥공단 상주 통역, LG전자 통역. 중국 공장 방문·기업 미팅·제품 소싱·구매 상담·품질 협의·출장 동행·전시회 통역. 중국 전 지역 출장 가능. 중국어 모국어·한국어 비즈니스 통번역·영어 일상 비즈니스</td>
         </tr>
-        <tr>
+        <tr data-country="sg">
           <td class="c-name" data-label="이름"><span class="c-name-text">유**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">싱가포르 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">3~5년</td>
           <td class="c-career" data-label="경력내용">싱가포르 거주 교민. 한국어·영어 통역, 전시회·박람회 경력 3~5년. 대전시장–NUS 합성생물학 연구협력 MOU 고위급 회의 통역, Merck·SGInnovate·Airbus·A*STAR 행사 지원, Singapore Fintech Festival·Hyundai Innovation Center Tour 통역. 희망 일급 USD 400</td>
         </tr>
-        <tr>
+        <tr data-country="sg">
           <td class="c-name" data-label="이름"><span class="c-name-text">유**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">싱가포르 (해외 거주, 말레이시아 활동 가능)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">싱가포르 거주 교민. 말레이시아·일본 장기 거주 경험. 한국에서 PCO로 14년 근무(1998~2002 PCO 인터컴 — 등록·강연·학술·전시 업무, 2002~2015 PCO 인세션 — 예산·관리 PM). 평일·주말 가능. 한국어·영어 일상 회화 통역 가능. 싱가포르 및 말레이시아 활동 가능. 희망 일급 SGD 180~250(업무·근무시간에 따라 조율 가능)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">정**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">한국 서울</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">서울 성북구 거주, 코엑스·킨텍스·aT센터·SETEC 등 수도권 전시장 가능. 우즈베키스탄 7년 거주·영어 교육, 영어 의사소통·러시아어 간단 회화. 국제문화외교포럼 운영·관광객 가이드 경험, 티랩스 MICE 행사 운영팀 인턴. 무역영어 1급·국제무역사 1급. 현재 주말만 가능, 2027.1.9~3월 개학 전 평일·주말 모두 가능</td>
         </tr>
-        <tr>
+        <tr data-country="ae">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">아랍에미리트 두바이 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">아랍에미리트 두바이 거주 교민. 한국어·영어 통역, 전시회·박람회 경력 1년 미만. 두바이 현지 활동 가능. 희망 일급 미기재</td>
         </tr>
-        <tr>
+        <tr data-country="ae">
           <td class="c-name" data-label="이름"><span class="c-name-text">최**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">아랍에미리트 두바이 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">10년 이상</td>
           <td class="c-career" data-label="경력내용">아랍에미리트 두바이(Media City) 거주 교민. 한국어·영어 통역·전시 코디. 국제 전시회·B2B 수출상담회 통역, 국제행사 운영, 해외 비즈니스 업무. 2015 마카오 트래블 마트 인 부산 통역, 2016 한국전자전 글로벌 바이어 상담회 통역, 2023 G20 뉴델리 정상회의 청와대 홍보수석 수행, 2024 한국·인도 중소기업 세미나·수출상담회 통역, 2026 K-SS DAY·KoINDEX·인도 통포 간담회 운영요원. (주)맨티움 인도법인 주재원 인사·총무 총괄(2021~2023), (주)버테코·블루컴즈·YBM 외국어 교육·영어 교사(2014~2021). 민주평화통일자문회의 서남아협의회 자문위원(2026.06~), 「실전 인도 생활」 공동 기획·편저. 학점은행제 영어영문학 학사. 평일·주말·전시 기간 상시 가능</td>
         </tr>
-        <tr>
+        <tr data-country="ae">
           <td class="c-name" data-label="이름"><span class="c-name-text">신**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">아랍에미리트 아부다비 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">5년 이상</td>
           <td class="c-career" data-label="경력내용">아랍에미리트 아부다비 거주 교민. 한국어·영어 통역, 전시회·박람회 경력 5년 이상. 희망 일급 USD 350</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">남**</span></td>
           <td data-label="지역">서울 성북구</td>
           <td class="c-years" data-label="경력연수">6개월</td>
           <td class="c-career" data-label="경력내용">홍콩중문대 에너지환경공학과 졸업예정(2026.12), Anverio ESG Consulting 2024.12~2025.01(6개월). OPIC IH. 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">전**</span></td>
           <td data-label="지역">서울 종로구</td>
           <td class="c-years" data-label="경력연수">4년 4개월</td>
           <td class="c-career" data-label="경력내용">안양대 러시아언어문화 졸업(2025.02), 프레플리 2025.02~2026.07(4년 4개월). 희망연봉 3,800~4,000만원, 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">박**</span></td>
           <td data-label="지역">인천 영종구</td>
           <td class="c-years" data-label="경력연수">10개월</td>
           <td class="c-career" data-label="경력내용">수원과학대 증권금융 졸업, G1230 2024.08~2025.07(10개월). TOEIC 825·TOEIC Speaking 150, 관광통역안내사(영어). 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">경기 안산시 단원구</td>
           <td class="c-years" data-label="경력연수">1년 1개월</td>
           <td class="c-career" data-label="경력내용">관산중학교 졸업. 온누리병원 2024.09~2025.09(경력 1년 1개월). 어학 자격 표기 없음, 전시·통역 경력 미확인. 희망연봉 면접 후 결정(서면 인터뷰 안내 발송)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">레**</span></td>
           <td data-label="지역">전북 전주시 완산구</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">전주대학교 중국어중국학과 졸업, 신입. 어학 자격 표기 없음, 전시·통역 경력 미확인. 희망연봉 회사내규(서면 인터뷰 안내 발송)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">박**</span></td>
           <td data-label="지역">경기 성남시 분당구</td>
           <td class="c-years" data-label="경력연수">5년 5개월</td>
           <td class="c-career" data-label="경력내용">숙명여대 법학부 졸업(2022.08), 법무법인(유한) 세종 2026.04~2026.08(경력 5년 5개월). OPIC IH·HSK 6급(262점). 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">서울 양천구</td>
           <td class="c-years" data-label="경력연수">2개월</td>
           <td class="c-career" data-label="경력내용">미국 펜실베이니아주립대 영어 전공 졸업(2020.05), 듀크영어학원 2022.04~2022.05(2개월). 희망연봉 2,600~2,800만원, 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="sg">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">싱가포르 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">싱가포르국립대학교(NUS) 경영대학 석사과정 재학 중. 이전 싱가포르에서 약 5년간 글로벌 B2B 영업. 학부 시절 전시회·KOTRA 무역박람회에서 한·영 비즈니스 통역(파트타임). 비즈니스 미팅·현지 방문 일정 조율·현장 동행·사무실 미팅 경험. 한국어·영어 비즈니스 통역 가능. 평일 유연 조율·주말 가능. 희망 일급 미기재</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">N**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">서울 금천구</td>
           <td class="c-years" data-label="경력연수">17년 3개월</td>
           <td class="c-career" data-label="경력내용">동북재경대학원 경제학과 석사(2007.03), 북경가휘광흥투자컨설팅 2017.04~2026.12(경력 17년 3개월). 중국어 원어민 수준, 코엑스 의료기기 전시회 중국 고객 통역 연속 5년. 국내·해외(한국·중국) 가능, 희망 일급 17만원(식사·숙박·교통비 별도)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">서울 서대문구</td>
           <td class="c-years" data-label="경력연수">2년 1개월</td>
           <td class="c-career" data-label="경력내용">서울외국어대학원대학교 통번역대학원 한영통번역 석사(2014.02), 법무부 2014.07~2016.07(경력 2년 1개월). 한영통역 전공, 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="jp">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">일본 교토·오사카·고베 (간사이 전역, 해외 거주)</td>
           <td class="c-years" data-label="경력연수">1~3년</td>
           <td class="c-career" data-label="경력내용">일본 교토 거주, 도시샤대학교 상학부 3학년(2028년 3월 졸업 예정). 한국어 원어민·JLPT N1 180/180, 한일 비즈니스 통역 가능. 2026.12 한일 기업 비즈니스 미팅 통역(WAIEN)·프로야구 스포츠 통역(JUMP UP TRIP)·오사카·교토 단체 관광 인솔·현장 운영 지원(JAPAN NOW). 2026.07~ 일본 M&amp;A 기업 장기 인턴(기업 리서치·재무자료 정리·분석). 2025.08 한일친선 소년스포츠대회(약 70~80명) 유급 통역. 교토·오사카·고베 중심 간사이 전역, 학기 중 평일·주말 조율 가능. 학기 중 주 28시간·방학 중 주 40시간(자격외활동허가 범위). 희망 일급(1일 8시간·교통비 별도, JPY): 관광·행사 운영 지원 25,000~30,000 / 전시회·박람회 30,000~35,000 / 비즈니스 미팅 40,000 이상, 전문 분야 별도 협의. 2027년 상반기 수임 가능(건별 협의). 이력서 확인(2026-12-25)</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">전**</span></td>
           <td data-label="지역">인천 미추홀구</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">인천대학교 동북아국제통상전공 재학 중(신입). 어학 자격 표기 없음, 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">R**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">한국 서울 (코엑스·킨텍스)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">서울 거주. 이화여대 국어국문학과 졸업 예정(2027.02). 중국어 모국어·한국어 TOPIK 6급·영어 비즈니스 통역. 2023~24 아동 학습센터 수학·영어 강사. 전시회 경험 없음.</td>
         </tr>
-        <tr>
+        <tr data-country="cn">
           <td class="c-name" data-label="이름"><span class="c-name-text">Q**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">중국 선전 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">중국 선전 거주, 영상 편집·후반 제작 경험 2년 이상. 전시회 운영·대리참관 실적 없음. 지정 부스 방문·사진·영상 기록·자료 정리·영문 요약 가능. 중국 내 현장만 가능, 희망 일급 USD 199부터</td>
         </tr>
-        <tr>
+        <tr data-country="th">
           <td class="c-name" data-label="이름"><span class="c-name-text">최**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">태국 코사무이 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1~3년</td>
           <td class="c-career" data-label="경력내용">태국 코사무이 거주 현지 거주자. 한국어·태국어 통역 가능(태국어 말하기 원활, 태국어 문자는 학습 중이라 문자·문서 번역은 제한적). 한국에서 태국인 대상 통역 경험, 태국 현지 여행업 장기 종사. 영어-한국어 관광통역사 자격증 취득(과거). 전시회·박람회 통역 경력 1~3년. 희망 요금은 기본 3시간 KRW 200,000·추가 1시간당 KRW 50,000. 이력서 미첨부</td>
         </tr>
-        <tr>
+        <tr data-country="es">
           <td class="c-name" data-label="이름"><span class="c-name-text">박**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">스페인 마드리드 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">스페인 마드리드 거주 유학생. 마드리드 콤플루텐세 대학교 경영학과 1학년 재학 중, 스페인 톨레도 IB 국제학교 졸업. 한국어·영어·스페인어 가능. 전시회·박람회 통역 경력 1년 미만. 희망 일급 미기재(통화 단위 EUR). 이력서 미첨부</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">한국 인천</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">대한민국 인천 거주 현지인. 중국어↔한국어 통역. 자기소개에 2018년 플라스틱 포장제조업체(한)-대만 연구원 수행통역, 2013년 국책연구기관 국외출장 지원, 2012년 KOTRA 한중 동반성장 고위포럼 행사지원, 2010~2011년 서울지방경찰청 민간 통역사(송파경찰서·국제범죄수사대), 2010년 출입국 관공서 통역, 2008년 청주지방법원 제천지청 조사통역, 2007~2009년 제천경찰서 통역 경력 기재. 가능 시간 월~금·주말 09:00~18:00. 희망 일급 KRW 180,000. 폼 경력 구간은 1년 미만 선택(확인 필요). 이력서 미첨부</td>
         </tr>
-        <tr>
+        <tr data-country="cn">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">중국 칭다오 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">중국 산둥성 칭다오 9년째 거주. 초·중·고 모두 국제학교 졸업. 영어 TOEFL 118·중국어 HSK 6급, 한국어·영어·중국어 가능. 교내 행사·지역 축제 통역 봉사와 한국어·영어·중국어 사회 경험. 전시회·박람회 통역 경력 1년 미만. 희망 일급 미기재. 이력서 미첨부</td>
         </tr>
-        <tr>
+        <tr data-country="ae">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">아랍에미리트 아부다비 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">UAE 아부다비 거주. 서강대학교 경영학과 졸업. 싱가포르·UAE에서 사업개발 직무 근무, 한국어·영어 비즈니스 커뮤니케이션 이력 8년. 비즈니스 미팅 통역 경력 1년 미만. 희망 일급 250(통화 단위 미기재). 이력서 미첨부</td>
         </tr>
-        <tr>
+        <tr data-country="sg">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">싱가포르 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">5년 이상</td>
           <td class="c-career" data-label="경력내용">싱가포르 거주. 한국어↔영어 통역. 방송통신·전자, 방송 코디, 도서관 정기 교류 행사, 의료(장비 포함), 기계, 해양, 오일·가스, 화장품, 식음료·수산, 금융(핀테크) 등 분야의 전시회·박람회·기관 방문·수출상담 경험 다수. 전시회·박람회 통역 경력 5년 이상. 희망 일급 USD 350. 이력서 미첨부</td>
         </tr>
-        <tr>
+        <tr data-country="th">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">태국 방콕·빠툼타니 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">1~3년</td>
           <td class="c-career" data-label="경력내용">태국 방콕·빠툼타니 거주 현지 학생. 태국 현지 학교에서 초·중·고를 졸업하고 현재 태국 대학교에 재학 중. 한국어·태국어 통역. 중학생 때부터 선교·비즈니스·의료·부스 통역 경험. 전시회·박람회 통역 경력 1~3년. 희망 요금 KRW 기본 3시간 200,000·추가 1시간당 100,000. 이력서 미첨부</td>
         </tr>
-        <tr>
+        <tr data-country="sg">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">싱가포르 (해외 거주)</td>
           <td class="c-years" data-label="경력연수">3~5년</td>
           <td class="c-career" data-label="경력내용">싱가포르 10년 이상 거주 현지 거주자. 현지 중·고교와 싱가포르경영대(SMU) 졸업. 한국어↔영어 통역 (한국어 원어민·영어 원어민 수준 TOEIC 970·중국어 기초 회화). SWITCH 2026, TOC Asia 2026, Medical Fair Asia 2026, Seafood Expo Asia 2026(해양수산부 한국관), Food &amp; Hospitality Asia, CommunicAsia, Asia TV Forum 2025 부스 통역. 수출상담회·바이어 1:1 상담과 상담일지 작성, 식약처의 싱가포르 식품청(SFA) 방문 등 정부기관 방문 통역, 공연·팬사인회 통역 경험. 전시회·박람회 통역 경력 3~5년. 희망 요금 SGD 기본 3시간 200·추가 1시간당 60. 이력서 미첨부</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">정**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">부산 (벡스코)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">부산 거주·벡스코 활동. 미국 대학 졸업 후 문구 제조업체 해외영업·마케팅 약 2년. 해외 무역 전시회 부스 운영·바이어 상담·수출 계약. 현재 영어교육 운영. 희망 일급 코디 20만원·통역 25만원</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">문**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">경기 (전국·해외 출장 가능)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">경기 거주·전국·해외 가능. 건국대 경영·영문, 연세대 영어교육 TEE, 런던 2년+. 삼성전자 글로벌마케팅연구소 3년. 기업 한영 통역·바이어 응대·영어강의. 영어학원 운영·자차. 일급 미기재</td>
         </tr>
-        <tr>
+        <tr data-country="cn">
           <td class="c-name" data-label="이름"><span class="c-name-text">장**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">중국 광저우 (광둥성 광저우·선전·포산)</td>
           <td class="c-years" data-label="경력연수">8년</td>
           <td class="c-career" data-label="경력내용">중국 광저우 거주·광둥성(광저우·선전·포산) 활동. 8년간 무역·공장 미팅·계약 협의·전시회·브랜드 런칭 한중 통역·실무. 온라인 쇼핑몰 셀러(소싱·검수·물류). 희망 일급 미기재, 이력서 미첨부</td>
         </tr>
-        <tr>
+        <tr data-country="de">
           <td class="c-name" data-label="이름"><span class="c-name-text">박**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">독일 슈투트가르트 (독일 전역)</td>
           <td class="c-years" data-label="경력연수">4년</td>
           <td class="c-career" data-label="경력내용">독일 슈투트가르트 거주·독일 전역. 한독·한영 통역 4년. HANNOVER MESSE·MEDICA·CES 등 전시회 통역. LS ELECTRIC·크래프톤·삼성SDI 기업 통역. TestDaF C1·OPIc IH. 이력서 첨부</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">배**</span></td>
           <td data-label="지역">서울 강동구</td>
           <td class="c-years" data-label="경력연수">7년</td>
           <td class="c-career" data-label="경력내용">신구대 섬유의상코디과 졸업(2016.02), 국립현대미술관 2026.08~2026.11(경력 7년). 희망연봉 3,200~3,400만원. 어학 자격 없음, 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">안**</span></td>
           <td data-label="지역">서울 금천구</td>
           <td class="c-years" data-label="경력연수">4년 2개월</td>
           <td class="c-career" data-label="경력내용">동국대(서울)대학원 일본학과 박사(2026.02), 전시산업 2026.11(경력 4년 2개월). TOPIK 5급·2종보통운전면허. 희망연봉 면접 후 결정, 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span></td>
           <td data-label="지역">서울 은평구</td>
           <td class="c-years" data-label="경력연수">4년 6개월</td>
           <td class="c-career" data-label="경력내용">계명대학교 일본어문학과 졸업(2016.08), 학산문화사 2025.11~재직 중(경력 4년 6개월). JLPT N1·웹디자인기능사·GTQ포토샵 1급. 전시·통역 경력 미확인</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">서울 (코엑스·킨텍스)</td>
           <td class="c-years" data-label="경력연수">미상</td>
@@ -781,7 +979,7 @@
 
   <section class="coord-section" id="us">
     <div class="container">
-      <h2>미주 현지 인력 <span class="coord-count" data-count-label="us">39명</span></h2>
+      <h2>미주 현지 인력 <span class="coord-count" data-count-label="us">39명</span><span class="coord-count-sub" data-count-sub="us"></span></h2>
       <p class="coord-desc">CES 2027을 비롯한 미주 전시회 현장에서 통역·바이어 상담·참관을 맡을 수 있는 현지 인력입니다.</p>
       <div class="coord-table-wrap">
         <table class="coord-table" data-group="us">
@@ -795,235 +993,235 @@
             </tr>
           </thead>
           <tbody>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">P**</span></td>
           <td data-label="지역">미국 뉴욕 권역</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">전시 바이어 상담·리포트 다수(IAAPA Expo·SmallSat·COTERIE NY), KOTRA·KITA·aT 행사 바이어 상담, 영주권·W-9 가능</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">미국 로스앤젤레스</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">방송·영상 프로덕션 코디네이터·프로듀서, CES 2022·2024~2026 현장 통역, SK·LG·Apple 등 수행, 한영 동시통역</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">K**</span></td>
           <td data-label="지역">미국</td>
           <td class="c-years" data-label="경력연수">10년 이상</td>
           <td class="c-career" data-label="경력내용">통역 10년 이상(부업), 2024년부터 매년 라스베이거스 CES 현장 통역(로봇·기계), 참관 리포트 직접 작성, 바이오 분야 종사</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">표**</span></td>
           <td data-label="지역">미국 캘리포니아</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">CES 2026 라스베이거스 통역, ASD 라스베이거스 부스 운영, 미국 서부·멕시코 전시 영업, UCLA 경제학</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">지**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 뉴욕</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">KOTRA 미주 수출상담회·GNYDM 치과박람회·KBEE 뉴욕 등 한영 순차통역, B2B 바이어 상담, Baruch College 인적자원관리</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">L**</span></td>
           <td data-label="지역">미국 라스베이거스</td>
           <td class="c-years" data-label="경력연수">4년</td>
           <td class="c-career" data-label="경력내용">CES 2023~2025 한영 통역, MWC·AAPEX·ASD·Cosmoprof 부스 통역, 라스베이거스 현지 상주</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">한**</span></td>
           <td data-label="지역">미국 캘리포니아 샌디에이고</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">CES 여러 해 현장 참여, 한영 순차통역, 부스 방문객 응대·제품 설명·현장 사무 보조, 전 기간 라스베이거스 체류 가능</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">전**</span></td>
           <td data-label="지역">미국 일리노이 시카고</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">CES 2025·2026 한영 통역, KOTRA 컨벤션 통역 2회, 육군 통역병 복무, LG CNS 글로벌 고객사 미팅 담당</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">서울 / CES 기간 미국 라스베이거스</td>
           <td class="c-years" data-label="경력연수">10년</td>
           <td class="c-career" data-label="경력내용">CES 2018·2025·2026 부스 통역·운영, MWC·MEDICA·유로사토리·비바테크 국제 전시 통역, 베어플레인 전시 운영 2년, 퀸즐랜드대 마케팅 석사</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">C**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 라스베이거스</td>
           <td class="c-years" data-label="경력연수">16년</td>
           <td class="c-career" data-label="경력내용">CES 통역 2010~2026, ASD 통역 2020~2023, 라스베이거스 현지 상주, 이커머스 리셀 사업 운영(2019~), 레스토랑 운영·세일즈 경력</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span></td>
           <td data-label="지역">미국 캘리포니아 오렌지카운티</td>
           <td class="c-years" data-label="경력연수">6년</td>
           <td class="c-career" data-label="경력내용">삼성전자 아메리카 로스컨트롤 팀장 6년, CES 2026 KOCCA관 한영 통역, KCON LA·코리아엑스포 LA·SEMICON West 운영·통역, 한양대 경영학</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">황**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 유타</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">유타대 컴퓨터공학 재학, CES 2026 라스베이거스 현장 통역, 해병대 복무 중 통역 담당, IT 기업 인턴 경험, 한·영·중 3개 언어 구사</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">조**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 라스베이거스</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">UNLV 호텔경영 졸업, 현 MGM 호텔 VIP 라운지 근무, CES·Cosmoprof·ASD 등 라스베이거스 국제 컨벤션 통역·보조 다수, 1/8~9 이틀 가능</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">C**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 뉴저지</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">CES 등 전시회 2~3회 참여해 행사 운영·준비·통역 담당. 미국 시민권, 1/6~9 전일 가능, 영상 촬영·편집 가능</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">P**</span></td>
           <td data-label="지역">미국 라스베이거스</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">ASD Show 컨시어지·프런트, 24 Hour Fitness 영업·고객서비스. 라스베이거스 현지 거주, 영어 일상회화 수준</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">최**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 네바다 헨더슨 (라스베이거스 인접)</td>
           <td class="c-years" data-label="경력연수">20년 이상</td>
           <td class="c-career" data-label="경력내용">CES 2026 한국관 한영 통역·현장 코디, LG CNS 해외영업·국제 프로젝트 코디네이터, Deloitte ERP 컨설턴트, 국방정보본부 한영 통역. 미국 영주권자, 라스베이거스 현지 근무 가능</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">송**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 캘리포니아 롱비치</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">CES 2026 에르고윤 부스 통역, 내추럴프로덕츠엑스포·그룸엑스포·해퍼스바자 K-뷰티 통역·제품 설명, 캘스테이트 롱비치 스포츠심리 석사, EAD 보유</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 네바다 헨더슨 (라스베이거스 인접)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">2022~2026 CES 매년 통역(반도체·AI·메타버스·휴머노이드 로봇), MWC·SEMA·AAPEX·G2E·코스모프로프·ASD 등 라스베이거스 전시 통역, 현지 상주</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 유타 솔트레이크시티</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">CES 2026 LG디스플레이 부스 통역, CES 2025 메타빌드 AI·임원 미팅 통역, 미 육군 한영 통역병 복무, 유타대 경영학부 재학</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 미시간 출생 (연세대 재학)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">연세대 산업공학·응용통계 전공, 조지아텍 수업·연구, 삼성 오스틴 데이터 분석 인턴, XRP Seoul·Midwest Blockchain 부스 통역, 미국 시민권·한영 원어민</td>
         </tr>
-        <tr>
+        <tr data-country="kr">
           <td class="c-name" data-label="이름"><span class="c-name-text">장**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">서울 / CES 기간 미국 라스베이거스</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">미국 법인 '너랑' 공동대표·한영 통역사, 킨텍스·코엑스 전시 통역과 수출상담회 통역, 연세대 생명과학공학 전공, W-8BEN 근무, 1/6~9 전일 가능</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">황**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 로스앤젤레스</td>
           <td class="c-years" data-label="경력연수">2년</td>
           <td class="c-career" data-label="경력내용">한국문화원 LA 전시·방문객 한영 안내·통역, 고객운영·데이터 2년, 삼성전자 SW 인턴, UC버클리 데이터사이언스 졸업</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">변**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 뉴저지·뉴욕 (Javits Center)</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">뉴욕 Javits Center 한-영 부스·바이어 상담 통역(GNYDM 2026 한국관, COTERIE·NYCC B2B, K-Food·K-Beauty, HSPA), 상담일지 정리, 작업치료사(OTR/L)</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 샌프란시스코 베이 지역</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">CES 라스베이거스 전시 스태프·통역 2회, IFT Food Expo 삼양사 전시관 통역, 바이오제약 GMP 제조 리드 9년, 웨이크포레스트 생물학 석사</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 뉴욕 퀸스</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">CCNY 화학공학 학사·Hunter College 컴퓨터과학 석사, ISC East·NY Techspo 한영 전시 통역, 의료 통역, VICE News 한영 번역, KOOM Festival 운영</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 라스베이거스</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">라스베이거스 거주, 네바다대(UNLV) 전기공학 재학. CES 2026 한-영 통역, ASD Market Week 2026 부스 통역·제품 판촉·바이어 응대. 한국어·영어·중국어</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">P**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 텍사스 댈러스-포트워스</td>
           <td class="c-years" data-label="경력연수">5년</td>
           <td class="c-career" data-label="경력내용">한-영 전문 통역 2021년~. CES 2026 전남·광주 대표단 부스·회의 통역, CJ Cup 올리브영 파빌리온 팀 리드, WEFTEC·Gastech·삼성 테일러 등</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">한**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 라스베이거스</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">미국 라스베이거스 거주. 네바다대(UNLV) 호스피탈리티 매니지먼트 재학(2029년 졸업 예정). KCON LA 2024 NAVER WEBTOON 부스 한-영 통역·부스 운영, 하루 200명 이상 응대. 1/8~9 가능(일정 변경)·자차 출퇴근</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">양**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 조지아주 로렌스빌</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">미국 조지아주 거주·미국 시민권. 서브원(SERVEONE) 미국 법인 B2B 영업·고객사 관리. 한화큐셀 등 제조기업 신제품 소싱·공급업체 발굴·시장조사·기술 사양·가격 비교·거래 조건 협의. 한영 비즈니스 커뮤니케이션. CES 2027 1/6~9 전일 가능</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">장**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 네바다주 라스베이거스</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">라스베이거스 거주. 미국 헬스케어·보험계리 컨설팅 20년 이상(UnitedHealth Group·Mercer). 서울대 수학·교육 학사·석사, 조지아주립대 보험계리학 석사, ASA. 한영 비즈니스 커뮤니케이션</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">여**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 캘리포니아주 로스앤젤레스</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">로스앤젤레스 거주. USC 영화·미디어학 BFA(2025, Magna Cum Laude). KOTRA LA 마케팅 스페셜리스트로 K-뷰티 팝업 리테일러 발굴·바이어 미팅 통역·미팅 리포트. K-컬처 행사 코디·영상 제작 경험. 한국어·영어</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">김**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 조지아주 로렌스빌 (애틀랜타 인근)</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">미국 조지아주 로렌스빌 거주·영주권자. 조지아주립대 그래픽디자인 학사(2026). World Korean Business Convention 2025 통역·현장 운영, 브랜딩·UI/UX 디자인·콘텐츠 제작. 1/6~9 전일 가능·희망 $400</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">하**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 유타주 솔트레이크시티</td>
           <td class="c-years" data-label="경력연수">1~3년</td>
           <td class="c-career" data-label="경력내용">미국 유타주 솔트레이크시티 거주. 유타대 정보시스템 재학(2028 졸업 예정). 육군 제3보병사단 한영 통역병(2022~2024)·한미 연합훈련 통역, 유타대 수업 조교. 1/6~9 가능·라스베이거스 숙박 예정</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">신**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">미국 유타주 솔트레이크시티</td>
           <td class="c-years" data-label="경력연수">미상</td>
           <td class="c-career" data-label="경력내용">미국 유타주 솔트레이크시티 거주. 유타대학교 Communication 전공·Art 부전공(2022~2027). F-1 유학생(교외 근로 허가 학교 확인 필요). Adobe Student Ambassador, 유타대 아시아캠퍼스 CIDC 프리랜서 사진가, 청심국제중고등학교 영어캠프 미디어팀, 육군 UNIFIL 레바논 평화유지군 파병(2024.09~2025.03), 성신여대 프리랜서 사진가(2022~2025). Nikon ZR·Zf, GoPro HERO13, DJI RS5·Mic 3, Adobe Premiere Pro 보유. CES 2027 1/6~9 전일 희망</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">박**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 조지아주 로렌스빌</td>
           <td class="c-years" data-label="경력연수">1~3년</td>
           <td class="c-career" data-label="경력내용">미국 조지아주 로렌스빌 거주·미국 시민권(귀화). Auburn University 항공우주공학 휴학. 한영 통역: Hyundai Transys(2016 여름), Hans America(2022~2023). NIFCO KOREA USA 영업 매니저(2023~2024.04, 금형 개발비·제조 단가 협상, 견적·원가 분석), Hansin E&amp;C America Admin(2024.05~). 한국어·영어 유창, CES 2027 한영 비즈니스 통역 지원</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">송**</span><span class="role-badge">통역</span></td>
           <td data-label="지역">미국 유타주 솔트레이크시티</td>
           <td class="c-years" data-label="경력연수">1~3년</td>
           <td class="c-career" data-label="경력내용">미국 유타주 솔트레이크시티 거주. University of Utah 영상영화학과 재학. 육군 통역병 복무(2023~2024.12, 병장 전역)·한영 소통 업무. 프리랜서 영상 제작: 멀티캠 촬영·편집(Sony FX30·FX3, Final Cut Pro). CES 2027 1/6~9 4일 전일 가능</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">B**</span><span class="role-badge">코디</span></td>
           <td data-label="지역">미국 오리건주 비버턴</td>
           <td class="c-years" data-label="경력연수">20년 이상</td>
           <td class="c-career" data-label="경력내용">미국 오리건주 비버턴 거주(이력서에 인도 하리아나 칼카 주소 병기). Sochtek India 매니저(2005~현재), 이커머스·앱 마케팅·SEO·퍼널 마케팅. Reliance Communications 사업개발(2002~2005). CES 2024 Top Right·Sochtek India, CES 2023 Gamma-Point 전시 대표. COEX(한국)·캐나다·인도 전시회. CES 2014·2023~2026 참관(메일). 전시회 리서치·부스 방문·자료 수집·보고서. MBA·PMP 준비. 한국어 수준·희망 일급 미기재</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">이**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 유타주 솔트레이크시티</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
           <td class="c-career" data-label="경력내용">미국 유타대 영화·미디어아트 전공·디자인 부전공. Gen.G 게이밍컵 행사 코디·촬영, 청년의 날 서포터즈 관리·동선 안내(우수상). 한국어·영어 유창, 1/6~9 4일 가능</td>
         </tr>
-        <tr>
+        <tr data-country="us">
           <td class="c-name" data-label="이름"><span class="c-name-text">A**</span><span class="role-badge">코디·통역</span></td>
           <td data-label="지역">미국 네바다주 라스베이거스</td>
           <td class="c-years" data-label="경력연수">1년 미만</td>
@@ -1075,7 +1273,11 @@
   </div>
 </footer>
 
+<script src="assets/vendor/d3-array.min.js?v=20261226a" defer></script>
+<script src="assets/vendor/d3-geo.min.js?v=20261226a" defer></script>
+<script src="assets/vendor/topojson-client.min.js?v=20261226a" defer></script>
+<script src="assets/js/network.js?v=20261226a" defer></script>
 <script src="assets/js/main.js?v=20261208c" defer></script>
-<script src="assets/js/coordinators.js?v=20261208b" defer></script>
+<script src="assets/js/coordinators.js?v=20261226a" defer></script>
 </body>
 </html>

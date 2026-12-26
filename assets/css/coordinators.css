@@ -178,6 +178,82 @@
   color: var(--slate);
 }
 
+/* ---------- 국가 필터 바 (세계 지도 연동) ---------- */
+.coord-count-sub {
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.coord-filter {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  margin: 18px 0 4px;
+  padding: 10px 0;
+  background: rgba(255, 255, 255, .94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.coord-filter-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.coord-filter-label {
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: .01em;
+}
+.coord-filter-flag {
+  width: 28px;
+  height: 20px;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, .1);
+}
+.coord-filter-name {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.coord-filter-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+  border-radius: 999px;
+}
+.coord-filter-map {
+  margin-left: auto;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+.coord-filter-map:hover { text-decoration: underline; }
+.coord-filter-clear {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.coord-filter-clear:hover { border-color: #cbd5e1; background: var(--bg-alt); }
+
+.coord-filter[hidden],
+.coord-section[hidden],
+.coord-table tbody tr[hidden] { display: none !important; }
+
 /* ---------- 모바일: 표를 카드로 ---------- */
 @media (max-width: 760px) {
   .coord-hero { padding: 104px 0 30px; }
@@ -260,4 +336,6 @@
   .coord-table .c-years::before { content: none; }
   .coord-table .c-career { color: var(--slate); font-size: .87rem; }
   .coord-cta { margin-top: 44px; padding: 40px 0 88px; }
+  .coord-filter { top: var(--header-h); }
+  .coord-filter-name { font-size: .94rem; }
 }

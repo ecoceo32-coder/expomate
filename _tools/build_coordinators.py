@@ -19,6 +19,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_network  # noqa: E402  (같은 _tools 폴더의 국가 집계·세계 지도 섹션 생성기)
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "coordinators.json"
 OUT = ROOT / "coordinators.html"
@@ -94,8 +97,10 @@ def role_badge(p):
 
 
 def row_html(p):
+    code = build_network.country_code(p.get("region", ""))
+    attr = f' data-country="{code}"' if code else ""
     return (
-        "        <tr>\n"
+        f"        <tr{attr}>\n"
         f'          <td class="c-name" data-label="이름"><span class="c-name-text">{esc(p["name"])}</span>{role_badge(p)}</td>\n'
         f'          <td data-label="지역">{esc(p["region"])}</td>\n'
         f'          <td class="c-years" data-label="경력연수">{esc(p["years"])}</td>\n'
@@ -121,7 +126,7 @@ def render(data):
         sections.append(
             f'''  <section class="coord-section" id="{gid}">
     <div class="container">
-      <h2>{title} <span class="coord-count" data-count-label="{gid}">{counts[gid]}명</span></h2>
+      <h2>{title} <span class="coord-count" data-count-label="{gid}">{counts[gid]}명</span><span class="coord-count-sub" data-count-sub="{gid}"></span></h2>
       <p class="coord-desc">{desc}</p>
       <div class="coord-table-wrap">
         <table class="coord-table" data-group="{gid}">
@@ -142,7 +147,7 @@ def render(data):
   </section>'''
         )
 
-    return TEMPLATE.format(stats=stats, sections="\n\n".join(sections), updated=esc(data.get("updated", "")))
+    return TEMPLATE.format(stats=stats, sections="\n\n".join(sections), updated=esc(data.get("updated", "")), network=NETWORK_PLACEHOLDER, filterbar=FILTER_BAR)
 
 
 TEMPLATE = """<!DOCTYPE html>
@@ -174,7 +179,8 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/style.css?v=20261224a">
-<link rel="stylesheet" href="assets/css/coordinators.css?v=20261208b">
+<link rel="stylesheet" href="assets/css/coordinators.css?v=20261226a">
+<link rel="stylesheet" href="assets/css/network.css?v=20261226a">
 </head>
 <body id="top">
 
@@ -213,6 +219,10 @@ TEMPLATE = """<!DOCTYPE html>
       <p class="coord-updated">기준일 {updated} · 이름은 개인정보 보호를 위해 성만 표기했습니다. 지원 희망 분야가 확인된 인력은 이름 아래에 표기했습니다.</p>
     </div>
   </section>
+
+{network}
+
+{filterbar}
 
 {sections}
 
@@ -256,11 +266,30 @@ TEMPLATE = """<!DOCTYPE html>
   </div>
 </footer>
 
+<script src="assets/vendor/d3-array.min.js?v=20261226a" defer></script>
+<script src="assets/vendor/d3-geo.min.js?v=20261226a" defer></script>
+<script src="assets/vendor/topojson-client.min.js?v=20261226a" defer></script>
+<script src="assets/js/network.js?v=20261226a" defer></script>
 <script src="assets/js/main.js?v=20261208c" defer></script>
-<script src="assets/js/coordinators.js?v=20261208b" defer></script>
+<script src="assets/js/coordinators.js?v=20261226a" defer></script>
 </body>
 </html>
 """
+
+NETWORK_PLACEHOLDER = "<!-- NETWORK_SECTION -->"
+
+FILTER_BAR = """  <div class="coord-filter" id="coord-filter" data-coord-filter hidden>
+    <div class="container">
+      <div class="coord-filter-inner">
+        <span class="coord-filter-label">선택한 지역</span>
+        <img class="coord-filter-flag" data-filter-flag src="assets/flags/kr.svg" alt="" width="28" height="20">
+        <strong class="coord-filter-name" data-filter-name></strong>
+        <span class="coord-filter-count" data-filter-count></span>
+        <a class="coord-filter-map" href="#network">지도로 돌아가기</a>
+        <button type="button" class="coord-filter-clear" data-filter-clear>전체 보기</button>
+      </div>
+    </div>
+  </div>"""
 
 
 def main():
@@ -273,10 +302,17 @@ def main():
             print("FAIL " + p)
         print(f"\n{len(problems)} 문제 — HTML을 만들지 않았습니다.")
         return 1
-    html = render(data)
+
+    net = build_network.build(data)
+    build_network.write_json(net)
+    section = build_network.section_html(net, "filter")
+    html = render(data).replace(NETWORK_PLACEHOLDER, section.rstrip("\n"))
     OUT.write_text(html, encoding="utf-8")
+    build_network.inject_index(net)
+
     counts = {g: sum(1 for p in data["people"] if p["group"] == g) for g, _, _ in GROUPS}
     print(f"OK coordinators.html 생성: 국내 {counts['domestic']}명 · 미주 {counts['us']}명 · 합계 {len(data['people'])}명")
+    print(f"OK data/network.json 갱신: {net['countryCount']}개국 · {net['cityCount']}개 지역")
     return 0
 
 
