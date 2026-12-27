@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
- "total": 306,
- "registeredTotal": 424,
+ "total": 317,
+ "registeredTotal": 445,
  "countryCount": 28,
  "cityCount": 74,
  "languageCount": 26,
- "boardTotal": 159,
- "localTotal": 266,
+ "boardTotal": 163,
+ "localTotal": 285,
  "dedupe": {
-  "expomateRegistered": 196,
-  "localinterpRegistered": 266,
-  "shared": 156,
-  "unique": 306
+  "expomateRegistered": 207,
+  "localinterpRegistered": 285,
+  "shared": 175,
+  "unique": 317
  },
  "groups": {
-  "domestic": 120,
+  "domestic": 124,
   "us": 39
  },
  "roles": {
   "코디": 17,
   "통역": 53,
-  "코디·통역": 35,
-  "미구분": 54
+  "코디·통역": 37,
+  "미구분": 56
  },
- "roleKnown": 105,
+ "roleKnown": 107,
  "countries": [
   {
    "code": "kr",
@@ -37,14 +37,14 @@
     36.4
    ],
    "flag": "assets/flags/kr.svg",
-   "total": 185,
-   "boardTotal": 83,
-   "localCount": 102,
+   "total": 197,
+   "boardTotal": 87,
+   "localCount": 110,
    "hasBoard": true,
    "cities": [
     {
      "name": "서울",
-     "count": 93
+     "count": 104
     },
     {
      "name": "경기",
@@ -52,7 +52,7 @@
     },
     {
      "name": "인천",
-     "count": 10
+     "count": 11
     },
     {
      "name": "부산",
@@ -86,15 +86,15 @@
    "languages": [
     "한국어",
     "영어",
-    "중국어",
     "일본어",
+    "중국어",
     "스페인어"
    ],
    "roles": {
     "코디": 13,
     "통역": 10,
-    "코디·통역": 16,
-    "미구분": 44
+    "코디·통역": 18,
+    "미구분": 46
    }
   },
   {
@@ -107,18 +107,18 @@
     39.5
    ],
    "flag": "assets/flags/us.svg",
-   "total": 76,
+   "total": 82,
    "boardTotal": 37,
-   "localCount": 39,
+   "localCount": 45,
    "hasBoard": true,
    "cities": [
     {
      "name": "라스베이거스",
-     "count": 19
+     "count": 20
     },
     {
      "name": "솔트레이크시티",
-     "count": 11
+     "count": 12
     },
     {
      "name": "뉴욕",
@@ -126,14 +126,14 @@
     },
     {
      "name": "로스앤젤레스",
-     "count": 7
-    },
-    {
-     "name": "댈러스",
-     "count": 5
+     "count": 8
     },
     {
      "name": "애틀랜타",
+     "count": 6
+    },
+    {
+     "name": "댈러스",
      "count": 5
     },
     {
@@ -146,6 +146,10 @@
     },
     {
      "name": "샌디에이고",
+     "count": 2
+    },
+    {
+     "name": "샌프란시스코",
      "count": 2
     },
     {
@@ -162,10 +166,6 @@
     },
     {
      "name": "미시간",
-     "count": 1
-    },
-    {
-     "name": "샌프란시스코",
      "count": 1
     },
     {
@@ -200,14 +200,14 @@
     1.35
    ],
    "flag": "assets/flags/sg.svg",
-   "total": 26,
+   "total": 28,
    "boardTotal": 9,
-   "localCount": 17,
+   "localCount": 19,
    "hasBoard": true,
    "cities": [
     {
      "name": "싱가포르",
-     "count": 26
+     "count": 28
     }
    ],
    "languages": [
@@ -382,6 +382,51 @@
    }
   },
   {
+   "code": "tw",
+   "name": "대만",
+   "nameEn": "Taiwan",
+   "iso": "158",
+   "anchor": [
+    121.0,
+    23.8
+   ],
+   "flag": "assets/flags/tw.svg",
+   "total": 12,
+   "boardTotal": 3,
+   "localCount": 9,
+   "hasBoard": true,
+   "cities": [
+    {
+     "name": "타이베이",
+     "count": 6
+    },
+    {
+     "name": "타이중",
+     "count": 3
+    },
+    {
+     "name": "대만 전역",
+     "count": 2
+    },
+    {
+     "name": "가오슝",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "중국어",
+    "영어",
+    "대만어"
+   ],
+   "roles": {
+    "코디": 0,
+    "통역": 2,
+    "코디·통역": 1,
+    "미구분": 0
+   }
+  },
+  {
    "code": "vn",
    "name": "베트남",
    "nameEn": "Vietnam",
@@ -414,51 +459,6 @@
     "베트남어",
     "영어",
     "일본어"
-   ],
-   "roles": {
-    "코디": 0,
-    "통역": 2,
-    "코디·통역": 1,
-    "미구분": 0
-   }
-  },
-  {
-   "code": "tw",
-   "name": "대만",
-   "nameEn": "Taiwan",
-   "iso": "158",
-   "anchor": [
-    121.0,
-    23.8
-   ],
-   "flag": "assets/flags/tw.svg",
-   "total": 11,
-   "boardTotal": 3,
-   "localCount": 8,
-   "hasBoard": true,
-   "cities": [
-    {
-     "name": "타이베이",
-     "count": 6
-    },
-    {
-     "name": "대만 전역",
-     "count": 2
-    },
-    {
-     "name": "타이중",
-     "count": 2
-    },
-    {
-     "name": "가오슝",
-     "count": 1
-    }
-   ],
-   "languages": [
-    "한국어",
-    "중국어",
-    "영어",
-    "대만어"
    ],
    "roles": {
     "코디": 0,
