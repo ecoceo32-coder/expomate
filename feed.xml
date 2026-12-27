@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Sun, 27 Dec 2026 13:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 02:00:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,16 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>물류·공급망 대표기업 DHL Group — 국제특송부터 항공·해상 운송, 계약물류까지, 전시회에서 볼 것</title>
+      <link>https://expomate.co.kr/blog/dhl-group-logistics-leader/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/dhl-group-logistics-leader/</guid>
+      <pubDate>Mon, 28 Dec 2026 02:00:00 +0900</pubDate>
+      <category>산업 대표기업</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>1969년 샌프란시스코에서 세 명이 세운 DHL, 지금은 220개 국가·약 58만 4,000명이 일하는 DHL Group. 2025년 매출 829억 유로와 DHL Express(국제특송)·DHL Global Forwarding(항공·해상)·DHL Supply Chain(계약물류)·eCommerce·Post &amp; Parcel Germany 다섯 사업부문, Logistics Trend Radar 8.0, transport logistic 2025·LogiMAT 2026·CES 2026·Manifest 2027 참가를 비전공자도 이해할 수 있게 풀었습니다.</description>
+    </item>
 
     <item>
       <title>체코 전시회 바이어 미팅 후, 현지 법인·지사 설립까지 이어가는 순서</title>
