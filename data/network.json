@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
- "total": 317,
- "registeredTotal": 445,
+ "total": 336,
+ "registeredTotal": 463,
  "countryCount": 28,
  "cityCount": 74,
  "languageCount": 26,
- "boardTotal": 163,
- "localTotal": 285,
+ "boardTotal": 173,
+ "localTotal": 294,
  "dedupe": {
-  "expomateRegistered": 207,
-  "localinterpRegistered": 285,
-  "shared": 175,
-  "unique": 317
+  "expomateRegistered": 225,
+  "localinterpRegistered": 294,
+  "shared": 183,
+  "unique": 336
  },
  "groups": {
-  "domestic": 124,
+  "domestic": 134,
   "us": 39
  },
  "roles": {
-  "코디": 17,
-  "통역": 53,
-  "코디·통역": 37,
-  "미구분": 56
+  "코디": 16,
+  "통역": 54,
+  "코디·통역": 38,
+  "미구분": 65
  },
- "roleKnown": 107,
+ "roleKnown": 108,
  "countries": [
   {
    "code": "kr",
@@ -37,22 +37,22 @@
     36.4
    ],
    "flag": "assets/flags/kr.svg",
-   "total": 197,
-   "boardTotal": 87,
-   "localCount": 110,
+   "total": 212,
+   "boardTotal": 97,
+   "localCount": 115,
    "hasBoard": true,
    "cities": [
     {
      "name": "서울",
-     "count": 104
+     "count": 111
     },
     {
      "name": "경기",
-     "count": 59
+     "count": 66
     },
     {
      "name": "인천",
-     "count": 11
+     "count": 12
     },
     {
      "name": "부산",
@@ -92,9 +92,9 @@
    ],
    "roles": {
     "코디": 13,
-    "통역": 10,
+    "통역": 11,
     "코디·통역": 18,
-    "미구분": 46
+    "미구분": 55
    }
   },
   {
@@ -107,14 +107,14 @@
     39.5
    ],
    "flag": "assets/flags/us.svg",
-   "total": 82,
+   "total": 83,
    "boardTotal": 37,
-   "localCount": 45,
+   "localCount": 46,
    "hasBoard": true,
    "cities": [
     {
      "name": "라스베이거스",
-     "count": 20
+     "count": 21
     },
     {
      "name": "솔트레이크시티",
@@ -375,9 +375,50 @@
     "이탈리아어"
    ],
    "roles": {
-    "코디": 1,
+    "코디": 0,
     "통역": 2,
-    "코디·통역": 0,
+    "코디·통역": 1,
+    "미구분": 0
+   }
+  },
+  {
+   "code": "vn",
+   "name": "베트남",
+   "nameEn": "Vietnam",
+   "iso": "704",
+   "anchor": [
+    106.6,
+    16.5
+   ],
+   "flag": "assets/flags/vn.svg",
+   "total": 13,
+   "boardTotal": 3,
+   "localCount": 10,
+   "hasBoard": true,
+   "cities": [
+    {
+     "name": "호치민",
+     "count": 10
+    },
+    {
+     "name": "하노이",
+     "count": 2
+    },
+    {
+     "name": "베트남",
+     "count": 1
+    }
+   ],
+   "languages": [
+    "한국어",
+    "베트남어",
+    "영어",
+    "일본어"
+   ],
+   "roles": {
+    "코디": 0,
+    "통역": 2,
+    "코디·통역": 1,
     "미구분": 0
    }
   },
@@ -427,43 +468,42 @@
    }
   },
   {
-   "code": "vn",
-   "name": "베트남",
-   "nameEn": "Vietnam",
-   "iso": "704",
+   "code": "th",
+   "name": "태국",
+   "nameEn": "Thailand",
+   "iso": "764",
    "anchor": [
-    106.6,
-    16.5
+    101.0,
+    15.2
    ],
-   "flag": "assets/flags/vn.svg",
-   "total": 12,
-   "boardTotal": 3,
-   "localCount": 9,
+   "flag": "assets/flags/th.svg",
+   "total": 11,
+   "boardTotal": 4,
+   "localCount": 7,
    "hasBoard": true,
    "cities": [
     {
-     "name": "호치민",
-     "count": 10
+     "name": "방콕",
+     "count": 6
     },
     {
-     "name": "베트남",
-     "count": 1
+     "name": "치앙마이",
+     "count": 3
     },
     {
-     "name": "하노이",
-     "count": 1
+     "name": "코사무이",
+     "count": 2
     }
    ],
    "languages": [
     "한국어",
-    "베트남어",
-    "영어",
-    "일본어"
+    "태국어",
+    "영어"
    ],
    "roles": {
     "코디": 0,
-    "통역": 2,
-    "코디·통역": 1,
+    "통역": 4,
+    "코디·통역": 0,
     "미구분": 0
    }
   },
@@ -512,46 +552,6 @@
    "roles": {
     "코디": 1,
     "통역": 3,
-    "코디·통역": 0,
-    "미구분": 0
-   }
-  },
-  {
-   "code": "th",
-   "name": "태국",
-   "nameEn": "Thailand",
-   "iso": "764",
-   "anchor": [
-    101.0,
-    15.2
-   ],
-   "flag": "assets/flags/th.svg",
-   "total": 10,
-   "boardTotal": 4,
-   "localCount": 6,
-   "hasBoard": true,
-   "cities": [
-    {
-     "name": "방콕",
-     "count": 6
-    },
-    {
-     "name": "치앙마이",
-     "count": 2
-    },
-    {
-     "name": "코사무이",
-     "count": 2
-    }
-   ],
-   "languages": [
-    "한국어",
-    "태국어",
-    "영어"
-   ],
-   "roles": {
-    "코디": 0,
-    "통역": 4,
     "코디·통역": 0,
     "미구분": 0
    }
