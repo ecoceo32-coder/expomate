@@ -2,4 +2,29 @@ User-agent: *
 Allow: /
 Disallow: /_tools/
 
+# AI 검색·답변 크롤러 명시 허용
+User-agent: GPTBot
+Allow: /
+Disallow: /_tools/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /_tools/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /_tools/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /_tools/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /_tools/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /_tools/
+
 Sitemap: https://expomate.co.kr/sitemap.xml
