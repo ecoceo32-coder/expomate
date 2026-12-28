@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Mon, 28 Dec 2026 13:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 01:30:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,16 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>소비자 가전·디스플레이 대표기업 삼성전자 — AI 가전·TV·Galaxy·HBM 반도체까지, 전시회에서 볼 것</title>
+      <link>https://expomate.co.kr/blog/samsung-electronics-consumer-tech-leader/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/samsung-electronics-consumer-tech-leader/</guid>
+      <pubDate>Tue, 29 Dec 2026 01:30:00 +0900</pubDate>
+      <category>산업 대표기업</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>1969년 설립, 76개국 221개 거점, 2025년 매출 333.6조원의 삼성전자. 2026년 3분기 매출 195.3조원·영업이익 107.4조원과 DX(AI 가전·TV·갤럭시)·DS(HBM4·파운드리)·삼성디스플레이·하만 네 축, CES 2026·CES 2027·IFA 2025·IFA 2026·MWC 2026 참가를 비전공자도 이해할 수 있게 풀었습니다.</description>
+    </item>
 
     <item>
       <title>폴란드 전시회 바이어 미팅 후, 현지 법인·지사 설립까지 이어가는 순서</title>
