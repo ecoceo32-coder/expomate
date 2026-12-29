@@ -3,11 +3,11 @@
  "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
  "total": 365,
- "registeredTotal": 496,
+ "registeredTotal": 497,
  "countryCount": 28,
  "cityCount": 74,
  "languageCount": 26,
- "boardTotal": 180,
+ "boardTotal": 181,
  "localTotal": 320,
  "dedupe": {
   "expomateRegistered": 234,
@@ -17,15 +17,15 @@
  },
  "groups": {
   "domestic": 142,
-  "us": 39
+  "us": 40
  },
  "roles": {
   "코디": 16,
   "통역": 57,
-  "코디·통역": 40,
+  "코디·통역": 41,
   "미구분": 67
  },
- "roleKnown": 113,
+ "roleKnown": 114,
  "countries": [
   {
    "code": "kr",
@@ -107,8 +107,8 @@
     39.5
    ],
    "flag": "assets/flags/us.svg",
-   "total": 83,
-   "boardTotal": 37,
+   "total": 84,
+   "boardTotal": 38,
    "localCount": 46,
    "hasBoard": true,
    "cities": [
@@ -137,12 +137,12 @@
      "count": 5
     },
     {
-     "name": "오렌지카운티",
+     "name": "뉴저지",
      "count": 3
     },
     {
-     "name": "뉴저지",
-     "count": 2
+     "name": "오렌지카운티",
+     "count": 3
     },
     {
      "name": "샌디에이고",
@@ -186,7 +186,7 @@
    "roles": {
     "코디": 2,
     "통역": 11,
-    "코디·통역": 15,
+    "코디·통역": 16,
     "미구분": 9
    }
   },
