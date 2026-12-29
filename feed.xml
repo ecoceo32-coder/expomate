@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Tue, 29 Dec 2026 13:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:30:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,16 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>AI·반도체 대표기업 TSMC — 2나노·CoWoS 첨단 패키징부터 애리조나·텍사스 팹까지, 전시회에서 볼 것</title>
+      <link>https://expomate.co.kr/blog/tsmc-semiconductor-foundry-leader/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/tsmc-semiconductor-foundry-leader/</guid>
+      <pubDate>Wed, 30 Dec 2026 01:30:00 +0900</pubDate>
+      <category>산업 대표기업</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>1987년 설립, 2025년 매출 3조 8,090억 대만달러(약 1,224억 달러)의 TSMC. 2026년 3분기 매출 1조 4,942억 대만달러·영업이익률 58.7%와 2나노·3나노·CoWoS 첨단 패키징, 애리조나·텍사스 팹, Technology Symposium·OIP Ecosystem Forum·SEMICON Taiwan 2026 참가를 비전공자도 이해할 수 있게 풀었습니다.</description>
+    </item>
 
     <item>
       <title>루마니아 전시회 바이어 미팅 후, 현지 법인·지사 설립까지 이어가는 순서</title>
