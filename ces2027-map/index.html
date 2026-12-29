@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- Google tag (gtag.js) GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H2X9TV93GW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-H2X9TV93GW');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CES 2027 10개국 참가 기업 부스 가이드 | ExpoMate</title>
@@ -183,5 +191,15 @@
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>
+/* GA4: 국가별 PDF 다운로드 클릭 이벤트 (동작·UI 변경 없음) */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href$=".pdf"]') : null;
+  if (!a || typeof gtag !== 'function') return;
+  var name = a.getAttribute('href').split('/').pop();
+  try { name = decodeURIComponent(name); } catch (err) {}
+  gtag('event', 'ces2027_pdf_download', { file_name: name, link_url: a.href });
+}, true);
+</script>
 </body>
 </html>
