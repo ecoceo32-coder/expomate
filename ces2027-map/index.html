@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CES 2027 10개국 참가 기업 부스 가이드 | ExpoMate</title>
+<meta name="description" content="CES 2027 한국 721개사를 포함한 10개국 3,791개사 부스 번호 가이드. 홀별 구역 지도와 전체 참가사 색인, 나라별 PDF 무료 다운로드.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-in">
+    <a class="brand" href="#top" aria-label="ExpoMate">
+      <img src="assets/expomate_light.png" alt="CNS ExpoMate">
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="#downloads">PDF 다운로드</a>
+      <a href="#halls">홀별 지도</a>
+      <a href="#search">참가사 검색</a>
+    </nav>
+    <a class="top-cta" href="https://expomate.co.kr/#ces" target="_blank" rel="noopener">현장 리포트 보기</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="container hero-in">
+    <div class="hero-kicker">CES 2027 · 2027. 1. 6 – 1. 9 · Las Vegas · LVCC · Venetian Expo</div>
+    <h1>CES 2027 참가 기업<br><span>부스 가이드</span> · 10개국 무료 배포</h1>
+    <p class="hero-sub">한국 721개사를 포함한 10개국 3,791개사의 홀·부스 번호를 홀별 구역 지도와 전체 색인으로 정리했습니다. 나라별 PDF로 바로 내려받아 현장에서 검색하세요.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" id="hero-download" href="pdf/CES2027_Korea_Booth_Guide_ExpoMate.pdf" download>
+        <span class="btn-k">한국판 PDF 무료 다운로드</span>
+        <span class="btn-s">721개사 · 19쪽 · 2.0MB</span>
+      </a>
+      <a class="btn btn-ghost" href="#halls">홀별 구역 지도 보기</a>
+    </div>
+    <div class="hero-stats" id="hero-stats"></div>
+  </div>
+</section>
+
+<div class="country-sticky" id="country-sticky">
+  <div class="container">
+    <div class="country-bar" id="country-bar" role="tablist" aria-label="국가 선택"></div>
+  </div>
+</div>
+
+<!-- 국가별 PDF 다운로드 -->
+<section class="section section-downloads" id="downloads">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">COUNTRY TABS · 10 COUNTRIES</div>
+        <h2>나라를 고르고, 부스 가이드를 내려받으세요</h2>
+      </div>
+      <p class="sec-desc">위 탭을 바꾸면 홀별 지도와 참가사 검색이 선택한 국가 기준으로 바뀝니다. PDF는 10개국 모두 같은 양식이고, 한국어판 1종과 해외 9개국 현지 언어판(English · 简体中文 · 繁體中文 · 日本語 · Français · Deutsch · Türkçe)으로 준비되어 있습니다. 카드의 언어 표기를 보고 내려받으세요.</p>
+    </div>
+
+    <div class="dl-panel">
+      <div class="dl-current">
+        <div class="dl-cur-l">
+          <div class="dl-cur-k">선택한 국가</div>
+          <div class="dl-cur-name" id="dl-cur-name">전체</div>
+          <div class="dl-cur-meta" id="dl-cur-meta"></div>
+        </div>
+        <a class="btn btn-primary btn-sm" id="dl-cur-btn" href="pdf/CES2027_Korea_Booth_Guide_ExpoMate.pdf" download>한국판 PDF 다운로드</a>
+      </div>
+      <div class="dl-grid" id="dl-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 홀별 지도 -->
+<section class="section section-halls" id="halls">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">HALL MAP · BOOTH NUMBER ZONES</div>
+        <h2>홀별 한눈에 보기</h2>
+      </div>
+      <p class="sec-desc">부스 번호 범위(1,000단위)로 나눈 구역도입니다. 실제 통로 배치와는 다르며, 정확한 위치는 CES 공식 인터랙티브 플로어플랜에서 확인하세요.</p>
+    </div>
+
+    <div class="hall-tabs" id="hall-tabs" role="tablist" aria-label="홀 필터"></div>
+    <div class="hall-cards" id="hall-cards"></div>
+    <div class="hall-note">
+      부스 번호 범위는 CES 2027 공식 캠퍼스 맵(2026-09-29) 기준 ·
+      <a href="https://exhibitors.ces.tech/floorplan" target="_blank" rel="noopener">CES 공식 플로어플랜에서 위치 확인</a>
+    </div>
+  </div>
+</section>
+
+<!-- 검색 -->
+<section class="section section-search" id="search">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">SEARCH · ALL EXHIBITORS</div>
+        <h2>전체 참가사 부스 검색</h2>
+      </div>
+      <p class="sec-desc">기업명, 부스 번호, 카테고리로 실시간 검색합니다. 공개 정보(기업명·홀·부스·카테고리·공식 웹사이트)만 수록했습니다.</p>
+    </div>
+
+    <div class="search-box">
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="기업명 또는 부스 번호 검색 (예: LG, 21108)">
+      <button id="q-clear" class="q-clear" type="button" aria-label="검색어 지우기" hidden>지우기</button>
+    </div>
+    <div class="search-filters">
+      <label class="sf"><span>국가</span><select id="sel-country" aria-label="국가 필터"></select></label>
+      <label class="sf"><span>홀</span><select id="sel-hall" aria-label="홀 필터"></select></label>
+      <button id="reset-filters" class="sf-reset" type="button">필터 초기화</button>
+    </div>
+
+    <div class="result-line">
+      <div id="result-summary"></div>
+      <div class="result-hint">검색 결과 <b id="result-count">0</b>개사</div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="ex-table" id="ex-table">
+        <thead>
+          <tr>
+            <th class="c-name">기업명</th>
+            <th class="c-country">국가</th>
+            <th class="c-hall">홀</th>
+            <th class="c-booth">부스</th>
+            <th class="c-cat">공식 카테고리</th>
+            <th class="c-web">공식 웹사이트</th>
+          </tr>
+        </thead>
+        <tbody id="ex-tbody"></tbody>
+      </table>
+      <div class="m-list" id="m-list"></div>
+      <div class="empty" id="empty" hidden>검색 결과가 없습니다. 다른 기업명이나 부스 번호로 검색해 보세요.</div>
+      <div class="more-wrap" id="more-wrap" hidden>
+        <button class="btn btn-more" id="more-btn" type="button">더 보기</button>
+        <span id="more-count"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="assets/expomate_dark.png" alt="CNS ExpoMate">
+        <p>전시회 대리참관 · 현장 리포트<br><b>expomate.co.kr/#ces</b> · info@expomate.co.kr</p>
+      </div>
+      <div class="foot-brand">
+        <img src="assets/localinterp_dark.png" alt="CNS Local Interpreter">
+        <p>해외 현지 전문 통역 매칭<br><b>localinterp.com</b> · info@localinterp.com</p>
+      </div>
+      <div class="foot-links">
+        <a href="#downloads">PDF 다운로드</a>
+        <a href="#halls">홀별 지도</a>
+        <a href="#search">참가사 검색</a>
+        <a href="https://expomate.co.kr/#ces" target="_blank" rel="noopener">ExpoMate CES 2027</a>
+        <a href="https://localinterp.com" target="_blank" rel="noopener">LOCAL INTERP</a>
+      </div>
+    </div>
+    <div class="foot-disc">
+      본 페이지는 CES 2027 공개 참가사 디렉터리(2026-12-10 스냅샷)와 공개 전시장 안내(2026-12-14), CES 공식 캠퍼스 맵(2026-09-29)을 바탕으로 엑스포메이트가 정리한 참고 자료입니다.
+      CES·CTA와 공식 제휴 관계가 아니며, 부스 번호·위치는 변경될 수 있습니다.
+      기업명·홀·부스 번호·공식 카테고리·공식 웹사이트만 수록했으며, 담당자 이름·이메일·전화번호 등 개인정보는 포함하지 않았습니다.
+      발행일 2026.12.29 · Provided by ExpoMate (expomate.co.kr) · LOCAL INTERP (localinterp.com)
+    </div>
+  </div>
+</footer>
+
+<!-- 하단 고정 CTA -->
+<div class="cta-bar" role="complementary" aria-label="CES 2027 안내">
+  <div class="container cta-in">
+    <div class="cta-text"><b>현장 리포트 10만 원</b> · 대리참관 · 현지 통역 연결</div>
+    <div class="cta-links">
+      <a href="https://expomate.co.kr/#ces" target="_blank" rel="noopener"><span>ExpoMate</span> expomate.co.kr/#ces <i>→</i></a>
+      <a href="https://localinterp.com" target="_blank" rel="noopener"><span>LOCAL INTERP</span> localinterp.com <i>→</i></a>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
