@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
- "total": 336,
- "registeredTotal": 463,
+ "total": 365,
+ "registeredTotal": 496,
  "countryCount": 28,
  "cityCount": 74,
  "languageCount": 26,
- "boardTotal": 173,
- "localTotal": 294,
+ "boardTotal": 180,
+ "localTotal": 320,
  "dedupe": {
-  "expomateRegistered": 225,
-  "localinterpRegistered": 294,
-  "shared": 183,
-  "unique": 336
+  "expomateRegistered": 234,
+  "localinterpRegistered": 320,
+  "shared": 189,
+  "unique": 365
  },
  "groups": {
-  "domestic": 134,
+  "domestic": 142,
   "us": 39
  },
  "roles": {
   "코디": 16,
-  "통역": 54,
-  "코디·통역": 38,
-  "미구분": 65
+  "통역": 57,
+  "코디·통역": 40,
+  "미구분": 67
  },
- "roleKnown": 108,
+ "roleKnown": 113,
  "countries": [
   {
    "code": "kr",
@@ -37,22 +37,22 @@
     36.4
    ],
    "flag": "assets/flags/kr.svg",
-   "total": 212,
-   "boardTotal": 97,
-   "localCount": 115,
+   "total": 244,
+   "boardTotal": 104,
+   "localCount": 140,
    "hasBoard": true,
    "cities": [
     {
      "name": "서울",
-     "count": 111
+     "count": 126
     },
     {
      "name": "경기",
-     "count": 66
+     "count": 77
     },
     {
      "name": "인천",
-     "count": 12
+     "count": 15
     },
     {
      "name": "부산",
@@ -64,18 +64,18 @@
     },
     {
      "name": "대구",
-     "count": 2
+     "count": 3
     },
     {
      "name": "대전",
+     "count": 3
+    },
+    {
+     "name": "전북",
      "count": 2
     },
     {
      "name": "경북",
-     "count": 1
-    },
-    {
-     "name": "전북",
      "count": 1
     },
     {
@@ -92,9 +92,9 @@
    ],
    "roles": {
     "코디": 13,
-    "통역": 11,
-    "코디·통역": 18,
-    "미구분": 55
+    "통역": 14,
+    "코디·통역": 20,
+    "미구분": 57
    }
   },
   {
@@ -711,6 +711,33 @@
    "roles": {}
   },
   {
+   "code": "hk",
+   "name": "홍콩",
+   "nameEn": "Hong Kong",
+   "iso": "344",
+   "anchor": [
+    114.17,
+    22.32
+   ],
+   "flag": "assets/flags/hk.svg",
+   "total": 2,
+   "boardTotal": 0,
+   "localCount": 2,
+   "hasBoard": false,
+   "cities": [
+    {
+     "name": "홍콩",
+     "count": 2
+    }
+   ],
+   "languages": [
+    "한국어",
+    "중국어",
+    "영어"
+   ],
+   "roles": {}
+  },
+  {
    "code": "bd",
    "name": "방글라데시",
    "nameEn": "Bangladesh",
@@ -1001,33 +1028,6 @@
    "languages": [
     "한국어",
     "헝가리어"
-   ],
-   "roles": {}
-  },
-  {
-   "code": "hk",
-   "name": "홍콩",
-   "nameEn": "Hong Kong",
-   "iso": "344",
-   "anchor": [
-    114.17,
-    22.32
-   ],
-   "flag": "assets/flags/hk.svg",
-   "total": 1,
-   "boardTotal": 0,
-   "localCount": 1,
-   "hasBoard": false,
-   "cities": [
-    {
-     "name": "홍콩",
-     "count": 1
-    }
-   ],
-   "languages": [
-    "한국어",
-    "중국어",
-    "영어"
    ],
    "roles": {}
   }
