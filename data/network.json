@@ -2,30 +2,30 @@
  "updated": "2026-12-31",
  "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
- "total": 403,
- "registeredTotal": 542,
+ "total": 409,
+ "registeredTotal": 548,
  "countryCount": 28,
  "cityCount": 76,
  "languageCount": 26,
- "boardTotal": 190,
- "localTotal": 356,
+ "boardTotal": 191,
+ "localTotal": 361,
  "dedupe": {
-  "expomateRegistered": 247,
-  "localinterpRegistered": 356,
-  "shared": 200,
-  "unique": 403
+  "expomateRegistered": 253,
+  "localinterpRegistered": 361,
+  "shared": 205,
+  "unique": 409
  },
  "groups": {
   "domestic": 150,
-  "us": 40
+  "us": 41
  },
  "roles": {
   "코디": 18,
   "통역": 56,
-  "코디·통역": 48,
+  "코디·통역": 49,
   "미구분": 68
  },
- "roleKnown": 122,
+ "roleKnown": 123,
  "countries": [
   {
    "code": "kr",
@@ -37,18 +37,18 @@
     36.4
    ],
    "flag": "assets/flags/kr.svg",
-   "total": 287,
+   "total": 289,
    "boardTotal": 113,
-   "localCount": 174,
+   "localCount": 176,
    "hasBoard": true,
    "cities": [
     {
      "name": "서울",
-     "count": 146
+     "count": 147
     },
     {
      "name": "경기",
-     "count": 89
+     "count": 90
     },
     {
      "name": "인천",
@@ -115,9 +115,9 @@
     39.5
    ],
    "flag": "assets/flags/us.svg",
-   "total": 86,
-   "boardTotal": 38,
-   "localCount": 48,
+   "total": 88,
+   "boardTotal": 39,
+   "localCount": 49,
    "hasBoard": true,
    "cities": [
     {
@@ -194,7 +194,7 @@
    "roles": {
     "코디": 2,
     "통역": 11,
-    "코디·통역": 16,
+    "코디·통역": 17,
     "미구분": 9
    }
   },
@@ -278,14 +278,14 @@
     23.9
    ],
    "flag": "assets/flags/ae.svg",
-   "total": 17,
+   "total": 19,
    "boardTotal": 4,
-   "localCount": 13,
+   "localCount": 15,
    "hasBoard": true,
    "cities": [
     {
      "name": "두바이",
-     "count": 12
+     "count": 14
     },
     {
      "name": "아부다비",
@@ -299,7 +299,9 @@
    "languages": [
     "한국어",
     "아랍어",
-    "영어"
+    "영어",
+    "독일어",
+    "중국어"
    ],
    "roles": {
     "코디": 0,
