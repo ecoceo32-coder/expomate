@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
- "total": 365,
- "registeredTotal": 497,
+ "total": 403,
+ "registeredTotal": 542,
  "countryCount": 28,
- "cityCount": 74,
+ "cityCount": 76,
  "languageCount": 26,
- "boardTotal": 181,
- "localTotal": 320,
+ "boardTotal": 190,
+ "localTotal": 356,
  "dedupe": {
-  "expomateRegistered": 234,
-  "localinterpRegistered": 320,
-  "shared": 189,
-  "unique": 365
+  "expomateRegistered": 247,
+  "localinterpRegistered": 356,
+  "shared": 200,
+  "unique": 403
  },
  "groups": {
-  "domestic": 142,
+  "domestic": 150,
   "us": 40
  },
  "roles": {
-  "코디": 16,
-  "통역": 57,
-  "코디·통역": 41,
-  "미구분": 67
+  "코디": 18,
+  "통역": 56,
+  "코디·통역": 48,
+  "미구분": 68
  },
- "roleKnown": 114,
+ "roleKnown": 122,
  "countries": [
   {
    "code": "kr",
@@ -37,30 +37,34 @@
     36.4
    ],
    "flag": "assets/flags/kr.svg",
-   "total": 244,
-   "boardTotal": 104,
-   "localCount": 140,
+   "total": 287,
+   "boardTotal": 113,
+   "localCount": 174,
    "hasBoard": true,
    "cities": [
     {
      "name": "서울",
-     "count": 126
+     "count": 146
     },
     {
      "name": "경기",
-     "count": 77
+     "count": 89
     },
     {
      "name": "인천",
-     "count": 15
+     "count": 17
     },
     {
      "name": "부산",
-     "count": 8
+     "count": 10
     },
     {
      "name": "경남",
-     "count": 4
+     "count": 6
+    },
+    {
+     "name": "경북",
+     "count": 3
     },
     {
      "name": "대구",
@@ -68,14 +72,18 @@
     },
     {
      "name": "대전",
-     "count": 3
+     "count": 2
     },
     {
      "name": "전북",
      "count": 2
     },
     {
-     "name": "경북",
+     "name": "광주",
+     "count": 1
+    },
+    {
+     "name": "제주",
      "count": 1
     },
     {
@@ -86,15 +94,15 @@
    "languages": [
     "한국어",
     "영어",
-    "일본어",
     "중국어",
-    "스페인어"
+    "일본어",
+    "베트남어"
    ],
    "roles": {
-    "코디": 13,
-    "통역": 14,
-    "코디·통역": 20,
-    "미구분": 57
+    "코디": 15,
+    "통역": 13,
+    "코디·통역": 27,
+    "미구분": 58
    }
   },
   {
@@ -107,14 +115,14 @@
     39.5
    ],
    "flag": "assets/flags/us.svg",
-   "total": 84,
+   "total": 86,
    "boardTotal": 38,
-   "localCount": 46,
+   "localCount": 48,
    "hasBoard": true,
    "cities": [
     {
      "name": "라스베이거스",
-     "count": 21
+     "count": 22
     },
     {
      "name": "솔트레이크시티",
@@ -138,7 +146,7 @@
     },
     {
      "name": "뉴저지",
-     "count": 3
+     "count": 4
     },
     {
      "name": "오렌지카운티",
