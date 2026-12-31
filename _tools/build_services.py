@@ -33,9 +33,9 @@ GA = """<!-- Google tag (gtag.js) GA4 -->
 # (slug, 메뉴 짧은 이름, 정식 서비스명, 요금 요약, 메뉴 설명, 모바일바 요금)
 SERVICES = [
     ("follow-up-sales", "해외 바이어 발굴·영업 대행", "해외 바이어 발굴·영업 대행", "100만 원부터",
-     "바이어 DB 조사 → 현지어 영업 접촉 → 미팅 주선 → 전시회 후속", "1건 100만 원부터"),
+     "해외 바이어 조사 → 현지어 영업 접촉 → 미팅 주선 → 전시회 후속", "1건 100만 원부터"),
     ("local-branch", "월 구독형 현지 지사 대행", "월 구독형 현지 지사 대행", "월 120만 원",
-     "이미 확보한 해외 거점에서 정기 오프라인 활동 · 월 20시간", "월 120만 원"),
+     "해외 거점에서 정기 오프라인 활동 · 월 20시간", "월 120만 원"),
     ("factory-audit", "해외 공장 실사·제품 소싱 대행", "해외 공장 실사·제품 소싱 대행", "건당 150만~500만 원",
      "계약·송금 전 1회성 현장 실재·시설 확인과 조사 보고서", "건당 150만 원부터"),
     ("korea-concierge", "한국 대리참관·방한 의전", "해외기업 한국 대리참관·방한 의전", "일 70만~100만 원",
@@ -89,11 +89,16 @@ def head(title, desc, keywords, path, og_image, og_title, extra_head=""):
 """
 
 
-def header(current_slug, cta_href="#inquiry", cta_label="문의하기"):
+PARTNER_MENU_BLURB = "해외 70% · 국내 50% · 현장 대행 파트너 상시 모집"
+
+
+def header(current_slug, cta_href="#inquiry", cta_label="문의하기", partner_current=False):
     items = []
     for slug, _short, _full, _price, blurb, _m in SERVICES:
         cur = ' aria-current="page"' if slug == current_slug else ""
         items.append(f'          <a href="/{slug}/"{cur}>{esc(_full)}<small>{esc(blurb)}</small></a>')
+    pcur = ' aria-current="page"' if partner_current else ""
+    items.append(f'          <a href="/partner/"{pcur}>파트너 모집<small>{esc(PARTNER_MENU_BLURB)}</small></a>')
     submenu = "\n".join(items)
     return f"""<header class="site-header" id="header">
   <div class="container header-inner">
@@ -140,7 +145,8 @@ def header(current_slug, cta_href="#inquiry", cta_label="문의하기"):
 
 def footer():
     svc_links = "\n".join(
-        f'      <a href="/{slug}/">{short}</a>' for slug, short, _f, _p, _b, _m in SERVICES
+        [f'      <a href="/{slug}/">{short}</a>' for slug, short, _f, _p, _b, _m in SERVICES]
+        + ['      <a href="/partner/">파트너 모집</a>']
     )
     return f"""<footer class="site-footer">
   <div class="container footer-inner">
@@ -349,6 +355,7 @@ def related_block(current_slug):
       <div class="sp-cards">
 {chr(10).join(cards)}
       </div>
+      <p class="sp-meta" style="text-align:center">이 서비스를 직접 맡을 현장 대행 파트너를 상시 모집합니다. <a href="/partner/" style="color:var(--brand);font-weight:700">파트너 모집·지원 보기</a></p>
     </div>
   </section>
 """

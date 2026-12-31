@@ -9,10 +9,11 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SERVICE_DIRS = {"follow-up-sales", "local-branch", "factory-audit", "korea-concierge"}
+SERVICE_DIRS = {"follow-up-sales", "local-branch", "factory-audit", "korea-concierge", "partner"}
+PARTNER_BLURB = "해외 70% · 국내 50% · 현장 대행 파트너 상시 모집"
 SERVICES = [
-    ("follow-up-sales", "해외 바이어 발굴·영업 대행", "바이어 DB 조사 → 현지어 영업 접촉 → 미팅 주선 → 전시회 후속"),
-    ("local-branch", "월 구독형 현지 지사 대행", "이미 확보한 해외 거점에서 정기 오프라인 활동 · 월 20시간"),
+    ("follow-up-sales", "해외 바이어 발굴·영업 대행", "해외 바이어 조사 → 현지어 영업 접촉 → 미팅 주선 → 전시회 후속"),
+    ("local-branch", "월 구독형 현지 지사 대행", "해외 거점에서 정기 오프라인 활동 · 월 20시간"),
     ("factory-audit", "해외 공장 실사·제품 소싱 대행", "계약·송금 전 1회성 현장 실재·시설 확인과 조사 보고서"),
     ("korea-concierge", "한국 대리참관·방한 의전", "해외 기업 대상 COEX·KINTEX·BEXCO 대리참관·방한 동행"),
 ]
@@ -34,6 +35,7 @@ def dropdown(indent):
              f'{pad}  <div class="nav-drop-menu">']
     for slug, name, blurb in SERVICES:
         lines.append(f'{pad}    <a href="/{slug}/">{name}<small>{blurb}</small></a>')
+    lines.append(f'{pad}    <a href="/partner/">파트너 모집<small>{PARTNER_BLURB}</small></a>')
     lines += [f'{pad}  </div>', f'{indent}</details>']
     return "\n".join(lines)
 
@@ -63,6 +65,7 @@ def sync_footer(text):
     for slug in SERVICE_DIRS:
         tail = re.sub(r'\n[ \t]*<a href="/' + re.escape(slug) + r'/"[^>]*>[^<]*</a>', '', tail)
     add = "".join(f'\n{indent}<a href="/{slug}/">{SHORT[slug]}</a>' for slug, _, _ in SERVICES)
+    add += f'\n{indent}<a href="/partner/">파트너 모집</a>'
     new_inner = inner[:s.end()] + add + tail
     if new_inner == inner:
         return text, False
