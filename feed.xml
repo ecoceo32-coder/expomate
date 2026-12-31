@@ -9,13 +9,24 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Thu, 31 Dec 2026 20:55:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 01:30:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
       <title>엑스포메이트 블로그</title>
       <link>https://expomate.co.kr/blog/</link>
     </image>
+
+    <item>
+      <title>소비자 가전·디스플레이 대표기업 LG전자 — AI 홈·OLED·CLOiD·전장까지, 전시회에서 볼 것</title>
+      <link>https://expomate.co.kr/blog/lg-electronics-home-appliance-ai-leader/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/lg-electronics-home-appliance-ai-leader/</guid>
+      <pubDate>Fri, 01 Jan 2027 01:30:00 +0900</pubDate>
+      <category>산업 대표기업</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>1958년 금성사로 출발해 2025년 매출 89.2조 원을 낸 LG전자. 2025년 영업이익 2.48조 원과 2026년 3분기 매출 23.82조 원·영업이익 7,819억 원, 생활가전(HS)·미디어(MS)·전장(VS)·에코솔루션(ES) 4대 사업과 AI 홈(씽큐)·LG SIGNATURE OLED T6·CLOiD 로봇, CES 2027(1월 6~9일)·IFA 2026·MWC 2026 참가를 비전공자도 이해할 수 있게 풀었습니다.</description>
+    </item>
+
 
 
     <item>
