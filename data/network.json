@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
- "total": 411,
- "registeredTotal": 549,
+ "total": 433,
+ "registeredTotal": 577,
  "countryCount": 28,
- "cityCount": 76,
+ "cityCount": 77,
  "languageCount": 26,
- "boardTotal": 191,
- "localTotal": 363,
+ "boardTotal": 199,
+ "localTotal": 383,
  "dedupe": {
-  "expomateRegistered": 255,
-  "localinterpRegistered": 363,
-  "shared": 207,
-  "unique": 411
+  "expomateRegistered": 261,
+  "localinterpRegistered": 383,
+  "shared": 211,
+  "unique": 433
  },
  "groups": {
-  "domestic": 150,
-  "us": 41
+  "domestic": 157,
+  "us": 42
  },
  "roles": {
-  "코디": 18,
+  "코디": 20,
   "통역": 56,
-  "코디·통역": 49,
-  "미구분": 68
+  "코디·통역": 54,
+  "미구분": 69
  },
- "roleKnown": 123,
+ "roleKnown": 130,
  "countries": [
   {
    "code": "kr",
@@ -37,18 +37,18 @@
     36.4
    ],
    "flag": "assets/flags/kr.svg",
-   "total": 289,
-   "boardTotal": 113,
-   "localCount": 176,
+   "total": 316,
+   "boardTotal": 120,
+   "localCount": 196,
    "hasBoard": true,
    "cities": [
     {
      "name": "서울",
-     "count": 147
+     "count": 166
     },
     {
      "name": "경기",
-     "count": 90
+     "count": 92
     },
     {
      "name": "인천",
@@ -56,7 +56,7 @@
     },
     {
      "name": "부산",
-     "count": 10
+     "count": 13
     },
     {
      "name": "경남",
@@ -72,14 +72,18 @@
     },
     {
      "name": "대전",
-     "count": 2
+     "count": 3
     },
     {
      "name": "전북",
-     "count": 2
+     "count": 3
     },
     {
      "name": "광주",
+     "count": 1
+    },
+    {
+     "name": "세종",
      "count": 1
     },
     {
@@ -99,10 +103,10 @@
     "베트남어"
    ],
    "roles": {
-    "코디": 15,
+    "코디": 17,
     "통역": 13,
-    "코디·통역": 27,
-    "미구분": 58
+    "코디·통역": 31,
+    "미구분": 59
    }
   },
   {
@@ -115,8 +119,8 @@
     39.5
    ],
    "flag": "assets/flags/us.svg",
-   "total": 89,
-   "boardTotal": 39,
+   "total": 90,
+   "boardTotal": 40,
    "localCount": 50,
    "hasBoard": true,
    "cities": [
@@ -153,6 +157,10 @@
      "count": 3
     },
     {
+     "name": "캘리포니아",
+     "count": 3
+    },
+    {
      "name": "샌디에이고",
      "count": 2
     },
@@ -162,10 +170,6 @@
     },
     {
      "name": "시카고",
-     "count": 2
-    },
-    {
-     "name": "캘리포니아",
      "count": 2
     },
     {
@@ -194,7 +198,7 @@
    "roles": {
     "코디": 2,
     "통역": 11,
-    "코디·통역": 17,
+    "코디·통역": 18,
     "미구분": 9
    }
   },
