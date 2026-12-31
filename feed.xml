@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Thu, 31 Dec 2026 13:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 19:15:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,46 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>해외 바이어 발굴 대행 — 전시회 명함 후속영업·B2B 해외영업 아웃바운드</title>
+      <link>https://expomate.co.kr/blog/overseas-buyer-outreach/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/overseas-buyer-outreach/</guid>
+      <pubDate>Thu, 31 Dec 2026 19:00:00 +0900</pubDate>
+      <category>해외영업</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>해외 바이어 발굴 대행과 전시회 명함 후속영업을 온라인·원격으로 진행합니다. 바이어 50곳 조사 100만 원, 100곳 조사+1차 접촉 200만 원, 월간 해외영업·전시회 후속 대행 300만 원(VAT 별도). B2B 해외영업 아웃바운드 4단계 절차, 포함·불포함 범위, 업종별 활용 사례, FAQ까지.</description>
+    </item>
+
+    <item>
+      <title>월 구독형 현지 지사 대행 — 해외 지사 대행 월 120만 원, 월 20시간 현장 활동</title>
+      <link>https://expomate.co.kr/blog/local-branch-subscription/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/local-branch-subscription/</guid>
+      <pubDate>Thu, 31 Dec 2026 19:05:00 +0900</pubDate>
+      <category>현지 관리</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>해외 지사 대행과 해외 거래처 현장 관리를 월 구독형으로 맡기는 방법을 정리했습니다. 월 120만 원(VAT 별도), 월 20시간 오프라인 활동(샘플 전달·매장·전시장 방문·기존 거래처 확인·월간 리포트), 미국·일본·싱가포르·아랍에미리트 4개 거점, 신규 바이어 발굴 서비스와의 차이, FAQ까지.</description>
+    </item>
+
+    <item>
+      <title>해외 공장 실사 대행 — 해외 공급사 검증, 건당 150만~500만 원 현장 확인</title>
+      <link>https://expomate.co.kr/blog/factory-audit-sourcing/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/factory-audit-sourcing/</guid>
+      <pubDate>Thu, 31 Dec 2026 19:10:00 +0900</pubDate>
+      <category>공장 실사</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>해외 공장 실사 대행과 해외 공급사 검증을 1회성 현장 방문으로 정리했습니다. 건당 150만~500만 원(VAT·출장 실비 별도), 즉시 진행 가능 5개국(한국·미국·일본·싱가포르·아랍에미리트), 중국·베트남·독일 등은 일정·현지 인력 확인 후 진행. 품질 인증·합격 판정·제조 보증이 아니라 현장 실재·시설 확인 및 조사 보고서 제공입니다.</description>
+    </item>
+
+    <item>
+      <title>한국 전시회 대리참관·해외 바이어 방한 의전 — COEX·KINTEX·BEXCO, 일 70만~100만 원</title>
+      <link>https://expomate.co.kr/blog/korea-concierge-proxy-visit/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/korea-concierge-proxy-visit/</guid>
+      <pubDate>Thu, 31 Dec 2026 19:15:00 +0900</pubDate>
+      <category>방한 의전</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>한국 전시회 대리참관(COEX·KINTEX·BEXCO)과 해외 바이어 방한 의전을 정리했습니다. 일 70만~100만 원(약 USD 490~700, 환율 1,432원/달러 기준, VAT·실비 별도). 부스 방문·자료 수거·사진·영상·요약 리포트, 공항 안내·공장·본사 동행·순차통역·회의록, 영문 요약과 FAQ 포함.</description>
+    </item>
 
     <item>
       <title>영국 전시회 바이어 미팅 후, 현지 법인·지사 설립까지 이어가는 순서</title>
