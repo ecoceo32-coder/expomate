@@ -9,7 +9,7 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Thu, 31 Dec 2026 01:30:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:00:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
@@ -17,6 +17,16 @@
       <link>https://expomate.co.kr/blog/</link>
     </image>
 
+
+    <item>
+      <title>영국 전시회 바이어 미팅 후, 현지 법인·지사 설립까지 이어가는 순서</title>
+      <link>https://expomate.co.kr/blog/uk-incorporation-after-exhibition/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/uk-incorporation-after-exhibition/</guid>
+      <pubDate>Thu, 31 Dec 2026 13:00:00 +0900</pubDate>
+      <category>해외 진출</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>영국 전시회에서 바이어 미팅과 견적 요청이 오간 뒤 현지 법인·지사 설립으로 이어가는 순서를 정리했습니다. 전시 전 준비할 공증·아포스티유 서류, 미팅 후 6단계, Ltd·LLP와 지사 OS IN01 선택, Companies House 신원확인·PSC·HMRC 체크리스트까지.</description>
+    </item>
 
     <item>
       <title>에너지·배터리 대표기업 LG에너지솔루션 — 46시리즈·ESS·LFP·전고체까지, 전시회에서 볼 것</title>
