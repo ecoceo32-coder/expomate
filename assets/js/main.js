@@ -42,6 +42,25 @@
     });
   }
 
+  /* ---------------- Nav dropdown (서비스) ---------------- */
+  var navDrops = $$(".nav-drop");
+  if (navDrops.length) {
+    navDrops.forEach(function (drop) {
+      drop.addEventListener("toggle", function () {
+        if (!drop.open) return;
+        navDrops.forEach(function (other) { if (other !== drop) other.open = false; });
+      });
+    });
+    document.addEventListener("click", function (e) {
+      navDrops.forEach(function (drop) {
+        if (drop.open && !drop.contains(e.target)) drop.open = false;
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") navDrops.forEach(function (drop) { drop.open = false; });
+    });
+  }
+
   /* ---------------- Reveal on scroll ---------------- */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {

@@ -2681,3 +2681,83 @@ html[data-svc="tint"] .svc-inline .svc-card--apostille { padding-left: 15px; }
   .ces-deadline-meta { font-size: .78rem; }
   .ces-deadline { padding: 15px 16px; border-radius: 14px; }
 }
+
+/* =========================================================
+   Header — 서비스 드롭다운 (전시회 후속영업 · 현지 지사 대행 · 한국 대리참관·의전)
+   ========================================================= */
+.nav-drop { position: relative; }
+.nav-drop > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 8px;
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: inherit;
+  color: #334155;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .15s, background .15s;
+}
+.nav-drop > summary::-webkit-details-marker { display: none; }
+.nav-drop > summary::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  opacity: .6;
+  transition: transform .15s ease;
+}
+.nav-drop[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.nav-drop > summary:hover,
+.nav-drop[open] > summary { color: var(--brand); background: var(--brand-50); }
+.nav-drop-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 70;
+  min-width: 300px;
+  padding: 8px;
+  display: grid;
+  gap: 2px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+}
+.nav-drop-menu a {
+  display: block;
+  padding: 10px 12px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #334155;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+.nav-drop-menu a:hover { color: var(--brand); background: var(--brand-50); }
+.nav-drop-menu a[aria-current="page"] { color: var(--brand); background: var(--brand-50); }
+.nav-drop-menu a small {
+  display: block;
+  margin-top: 2px;
+  font-size: .74rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: normal;
+}
+@media (max-width: 1180px) {
+  .nav-drop > summary { padding: 13px 10px; font-size: 1rem; }
+  .nav-drop-menu {
+    position: static;
+    min-width: 0;
+    padding: 2px 0 6px 12px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .nav-drop-menu a { padding: 11px 10px; font-size: .95rem; }
+  .nav-drop-menu a small { font-size: .78rem; }
+}

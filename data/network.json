@@ -2,18 +2,18 @@
  "updated": "2026-12-31",
  "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
- "total": 409,
- "registeredTotal": 548,
+ "total": 411,
+ "registeredTotal": 549,
  "countryCount": 28,
  "cityCount": 76,
  "languageCount": 26,
  "boardTotal": 191,
- "localTotal": 361,
+ "localTotal": 363,
  "dedupe": {
-  "expomateRegistered": 253,
-  "localinterpRegistered": 361,
-  "shared": 205,
-  "unique": 409
+  "expomateRegistered": 255,
+  "localinterpRegistered": 363,
+  "shared": 207,
+  "unique": 411
  },
  "groups": {
   "domestic": 150,
@@ -115,9 +115,9 @@
     39.5
    ],
    "flag": "assets/flags/us.svg",
-   "total": 88,
+   "total": 89,
    "boardTotal": 39,
-   "localCount": 49,
+   "localCount": 50,
    "hasBoard": true,
    "cities": [
     {
@@ -165,6 +165,10 @@
      "count": 2
     },
     {
+     "name": "캘리포니아",
+     "count": 2
+    },
+    {
      "name": "포틀랜드",
      "count": 2
     },
@@ -174,10 +178,6 @@
     },
     {
      "name": "미시간",
-     "count": 1
-    },
-    {
-     "name": "캘리포니아",
      "count": 1
     },
     {
