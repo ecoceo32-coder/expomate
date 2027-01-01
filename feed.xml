@@ -9,13 +9,23 @@
     <managingEditor>info@expomate.co.kr (정주필)</managingEditor>
     <webMaster>info@expomate.co.kr (정주필)</webMaster>
     <generator>ExpoMate</generator>
-    <lastBuildDate>Fri, 01 Jan 2027 13:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 01:30:00 +0900</lastBuildDate>
     <atom:link href="https://expomate.co.kr/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://expomate.co.kr/assets/hero.jpg</url>
       <title>엑스포메이트 블로그</title>
       <link>https://expomate.co.kr/blog/</link>
     </image>
+
+    <item>
+      <title>헬스케어 대표기업 Siemens Healthineers — 광자계수 CT·MRI·AI·방사선치료까지, 전시회에서 볼 것</title>
+      <link>https://expomate.co.kr/blog/siemens-healthineers-medtech-leader/</link>
+      <guid isPermaLink="true">https://expomate.co.kr/blog/siemens-healthineers-medtech-leader/</guid>
+      <pubDate>Sat, 02 Jan 2027 01:30:00 +0900</pubDate>
+      <category>산업 대표기업</category>
+      <dc:creator>글로벌씨엔에스</dc:creator>
+      <description>1896년 첫 의료용 X선 장치에서 출발해 2016년 지멘스 의료사업 분사로 출범한 Siemens Healthineers. 2026 회계연도 매출 약 236억 유로·임직원 약 7만 5,000명, 2027년 4월 지멘스에서 완전 분사와 Healthineers 사명 전환 예정, 광자계수 CT 내오톰 알파.퓨어·시니온·팀플레이 AI·Varian 아셀라 방사선치료, RSNA 2026(Booth #2529)과 WHX Dubai·ECR 2027 참가를 비전공자도 이해할 수 있게 풀었습니다.</description>
+    </item>
 
     <item>
       <title>스페인 전시회 바이어 미팅 후, 현지 법인·지사 설립까지 이어가는 순서</title>
