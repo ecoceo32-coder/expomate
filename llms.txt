@@ -63,12 +63,24 @@
 - 해외: CES 2027(미국 라스베이거스) 등 주요 국제 전시회.
 - 전시회 일정과 장소는 전시회 일정 페이지에서 확인할 수 있습니다: https://expomate.co.kr/exhibitions/
 
+## 2027 한국 전시회 일정 (코엑스·킨텍스·벡스코)
+
+- 페이지: https://expomate.co.kr/korea-exhibitions/ — 2027년 코엑스(COEX)·킨텍스(KINTEX)·벡스코(BEXCO) 전시회 일정을 월간 캘린더·목록·상세 팝업으로 보여 줍니다. 전시회를 고르면 대리참관·통역 신청서(https://expomate.co.kr/#apply)에 전시회명이 ?expo= 파라미터로 자동으로 들어갑니다.
+- 데이터(JSON): https://expomate.co.kr/data/korea-exhibitions-2027.json
+- 출처: 코엑스 행사 일정(https://www.coex.co.kr/event/full-schedules/), 킨텍스 전체 일정(https://www.kintex.com/web/ko/event/clist.do), 벡스코 행사일정(https://www.bexco.co.kr/kor/CMS/EventScheduleMgr/list.do?mCode=MN214) — 각 전시장 공식 홈페이지가 공개한 일정만 수록하며, 날짜를 추정하지 않습니다.
+- 기준일 2027-01-01 공개분: 모두 97건 — 코엑스 69건, 킨텍스 2건, 벡스코 26건. 월별로는 1월 15건, 2월 6건, 3월 5건, 4월 14건, 5월 7건, 6월 13건, 7월 3건, 8월 8건, 9월 9건, 10월 7건, 11월 6건, 12월 4건.
+- 수록 기준: 각 전시장 공식 분류가 전시회인 일정만 담고 공연·회의·문화행사는 뺐습니다. 2027년에 시작하는 전시회만 담습니다.
+- 공개 범위: 코엑스·벡스코는 1~12월 일정이 모두 공개되어 있으나, 킨텍스는 1월 1건(마이펫페어2027 일산 part1)과 4월 1건(2027 대한민국라면박람회)만 공개되어 있고 나머지 월은 아직 공식 사이트에 올라오지 않았습니다. 공개되지 않은 일정은 비워 두고 매주 월요일 갱신합니다.
+- 분류: 산업 / IT·AI / 뷰티·식품 / 의료·바이오 / 모빌리티·에너지 / 소비재·기타.
+- 항목 필드: id, venue(COEX·KINTEX·BEXCO), title, start_date, end_date, hall, category, url(전시장 공식 행사 페이지), homepage(주최 측 홈페이지), host(주최).
+
 ## 주요 페이지
 
 - 홈: https://expomate.co.kr/
 - CES 2027 카테고리별 사전예약: https://expomate.co.kr/#ces
 - CES 2027 10개국 참가 기업 부스 가이드(3,791개사, 한국어·English·简体中文·繁體中文·日本語·Français·Deutsch·Türkçe PDF 무료 다운로드, 홀별 지도·참가사 검색): https://expomate.co.kr/ces2027-map/
 - 전시회 일정: https://expomate.co.kr/exhibitions/
+- 2027 한국 전시회 일정(코엑스·킨텍스·벡스코 월간 캘린더): https://expomate.co.kr/korea-exhibitions/
 - 블로그: https://expomate.co.kr/blog/
 - 상해 AGIBOT·AI MATRIX STORE로 본 피지컬 AI 현주소(현장 사진, 2단계 도입 순서): https://expomate.co.kr/blog/physical-ai-shanghai-agibot/
 - K-DEX 2026 마감, 501개사 중 주목할 기업 TOP 3(킨텍스 제2전시장·파이버프로·웨이브피아·이오에스티): https://expomate.co.kr/blog/kdex-2026-top3-companies/

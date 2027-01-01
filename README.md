@@ -131,3 +131,24 @@ python3 _tools/build_top10.py --check  # 최신인지 확인
 python3 _tools/fetch_exhibitions.py --top10-only   # DB만 다시 합치기(수집 없음)
 python3 _tools/verify_top10.py         # 10건 노출·카운트·중복·레이아웃 검증
 ```
+
+## 2027 한국 전시회 캘린더 (`/korea-exhibitions/`)
+
+코엑스(COEX)·킨텍스(KINTEX)·벡스코(BEXCO) 공식 홈페이지가 공개한 **2027년 전시회 일정**을 월간 캘린더·목록·상세 팝업으로 보여 주는 페이지입니다. 상세 팝업의 `이 전시회 대리참관·통역 신청`은 `/?expo=<전시회명>&utm_source=한국전시회일정#apply` 로 이어져 메인 신청서에 전시회명이 자동으로 채워집니다.
+
+| 구성 | 파일 |
+|---|---|
+| 화면 | `korea-exhibitions/index.html`, `assets/css/korea-exhibitions.css`, `assets/js/korea-exhibitions.js` |
+| 데이터 | `data/korea-exhibitions-2027.json` (`items[]` — id·venue·title·start_date·end_date·hall·category·url·homepage·host, `counts`, `months`, `as_of`, `updated_at`) |
+| 수집 | `_tools/fetch_korea_exhibitions.py` (표준 라이브러리만 사용) |
+| 정적 블록 | `_tools/build_korea_exhibitions.py` — `korea-exhibitions/index.html`의 `KX_JSONLD`(ItemList/Event JSON-LD)·`KX_STATUS`(기준일 공개 범위 문단) 재생성 |
+
+- 출처: 코엑스 행사 일정(`coex.co.kr/event/full-schedules/`, 분류 Exhibition만), 킨텍스 전체 일정(`kintex.com/web/ko/event/list.do`, 분류 전시회만), 벡스코 행사일정(`bexco.co.kr/.../EventScheduleMgr/list.do`, 분류 전시만). 공연·회의·문화행사는 넣지 않습니다.
+- 날짜를 추정하지 않습니다. 전시장이 아직 공개하지 않은 월은 비워 두고, 그 사실을 페이지의 `지금 공개된 2027년 일정 범위` 문단에 그대로 적습니다(예: 2027-01-01 기준 킨텍스는 1월·4월 2건만 공개).
+- 분류 6종(산업 / IT·AI / 뷰티·식품 / 의료·바이오 / 모빌리티·에너지 / 소비재·기타)은 코엑스 공식 분야 태그를 우선 쓰고, 없으면 제목·소개글 키워드로 정합니다(`OVERRIDES`·`KEYWORD_RULES`).
+- 갱신:
+
+```bash
+python3 _tools/fetch_korea_exhibitions.py      # 세 전시장 다시 수집 → data/korea-exhibitions-2027.json
+python3 _tools/build_korea_exhibitions.py      # JSON-LD·공개 범위 문단 다시 쓰기
+```
