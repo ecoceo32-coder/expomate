@@ -1,31 +1,31 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "source": "글로벌씨엔스 — 엑스포메이트 인력 게시판(data/coordinators.json) + LOCAL INTERP 통역사 등록 자료",
  "basis": "거주 지역 기준 · 개인정보 미포함(국가·도시·인원·언어·역할 통계만)",
- "total": 433,
- "registeredTotal": 577,
+ "total": 448,
+ "registeredTotal": 595,
  "countryCount": 28,
  "cityCount": 77,
  "languageCount": 26,
- "boardTotal": 199,
- "localTotal": 383,
+ "boardTotal": 203,
+ "localTotal": 397,
  "dedupe": {
-  "expomateRegistered": 261,
-  "localinterpRegistered": 383,
-  "shared": 211,
-  "unique": 433
+  "expomateRegistered": 265,
+  "localinterpRegistered": 397,
+  "shared": 214,
+  "unique": 448
  },
  "groups": {
-  "domestic": 157,
+  "domestic": 161,
   "us": 42
  },
  "roles": {
   "코디": 20,
   "통역": 56,
-  "코디·통역": 54,
-  "미구분": 69
+  "코디·통역": 55,
+  "미구분": 72
  },
- "roleKnown": 130,
+ "roleKnown": 131,
  "countries": [
   {
    "code": "kr",
@@ -37,18 +37,18 @@
     36.4
    ],
    "flag": "assets/flags/kr.svg",
-   "total": 316,
-   "boardTotal": 120,
-   "localCount": 196,
+   "total": 334,
+   "boardTotal": 124,
+   "localCount": 210,
    "hasBoard": true,
    "cities": [
     {
      "name": "서울",
-     "count": 166
+     "count": 180
     },
     {
      "name": "경기",
-     "count": 92
+     "count": 94
     },
     {
      "name": "인천",
@@ -56,11 +56,15 @@
     },
     {
      "name": "부산",
-     "count": 13
+     "count": 14
     },
     {
      "name": "경남",
      "count": 6
+    },
+    {
+     "name": "대전",
+     "count": 4
     },
     {
      "name": "경북",
@@ -68,10 +72,6 @@
     },
     {
      "name": "대구",
-     "count": 3
-    },
-    {
-     "name": "대전",
      "count": 3
     },
     {
@@ -105,8 +105,8 @@
    "roles": {
     "코디": 17,
     "통역": 13,
-    "코디·통역": 31,
-    "미구분": 59
+    "코디·통역": 32,
+    "미구분": 62
    }
   },
   {
